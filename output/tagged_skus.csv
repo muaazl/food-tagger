@@ -1,0 +1,88 @@
+Name,RefID,Description,Price,Category,Individually Sellable,Brands,Categories,Generic keywords,Promotions,Special Properties and Ingredients,Uncategrized,basictype,dietarypreference,foodstate,mealtime,other,region,suggested_gk,gk_confidence,gk_status,suggested_bt,bt_confidence,bt_status,bt_source,suggested_region,region_confidence,region_status,region_source
+Fish Patty,1,,127.760000,SAVOURY,Yes,,,,,,,,,,,,,"Patty, Patties, Short Eats, Fish Patty",0.738,AUTO,Patty,1.0,AUTO,keyword,Sri Lankan,1.0,AUTO,default
+Chicken Roll,2,,166.090000,SAVOURY,Yes,,,,,,,,,,,,,"Rolls, Short Eats, Chicken Roll",0.719,REVIEW,Rolls,1.0,AUTO,keyword,Sri Lankan,1.0,AUTO,default
+Egg & Fish Roll,3,,255.520000,SAVOURY,Yes,,,,,,,,,,,,,"Rolls, Short Eats, Egg Roll, Fish Roll",0.705,REVIEW,Rolls,1.0,AUTO,keyword,Sri Lankan,1.0,AUTO,default
+Fish Roll,4,,204.420000,SAVOURY,Yes,,,,,,,,,,,,,"Rolls, Short Eats, Fish Roll",0.704,REVIEW,Rolls,1.0,AUTO,keyword,Sri Lankan,1.0,AUTO,default
+Chicken Rotty,5,,281.070000,SAVOURY,Yes,,,,,,,,,,,,,Chicken Roti,0.676,REVIEW,Stuffed Roti,0.596,REVIEW,semantic,Sri Lankan,1.0,AUTO,default
+Veg Roll,6,,229.970000,SAVOURY,Yes,,,,,,,,,,,,,,0.677,LOW,Salad Roll,0.666,REVIEW,semantic,Sri Lankan,1.0,AUTO,default
+Veg Roti,7,,204.420000,SAVOURY,Yes,,,,,,,,,,,,,Roti,0.695,REVIEW,Roti,0.668,REVIEW,semantic,Sri Lankan,1.0,AUTO,default
+Fish Roti,8,,242.750000,SAVOURY,Yes,,,,,,,,,,,,,"Fish Roti, Roti",0.729,AUTO,Roti,0.691,REVIEW,semantic,Sri Lankan,1.0,AUTO,default
+Chicken Cornish,9,,229.970000,SAVOURY,Yes,,,,,,,,,,,,,Doughnut,0.445,LOW,Savoury Doughnut,0.605,REVIEW,semantic,Sri Lankan,1.0,AUTO,default
+Veg Patty,10,,166.090000,SAVOURY,Yes,,,,,,,,,,,,,"Patty, Patties, Short Eats",0.702,REVIEW,Patty,1.0,AUTO,keyword,Sri Lankan,1.0,AUTO,default
+Fish Cutlet,11,,217.190000,SAVOURY,Yes,,,,,,,,,,,,,Fish Cutlet,0.721,AUTO,Cutlets,0.636,REVIEW,semantic,Sri Lankan,1.0,AUTO,default
+Chicken Creamy Puff,12,,229.970000,PASTRY,Yes,,,,,,,,,,,,,"Short Eats, Chicken Puff",0.691,REVIEW,Puff,1.0,AUTO,keyword,Sri Lankan,1.0,AUTO,default
+Fish Pastry,13,,178.870000,PASTRY,Yes,,,,,,,,,,,,,Fish Pastry,0.736,AUTO,Pastry,0.68,REVIEW,semantic,Sri Lankan,1.0,AUTO,default
+Chicken Puff,14,,217.190000,PASTRY,Yes,,,,,,,,,,,,,"Short Eats, Chicken Puff",0.754,AUTO,Puff,1.0,AUTO,keyword,Sri Lankan,1.0,AUTO,default
+Chicken Sausage Pastry,15,,178.870000,PASTRY,Yes,,,,,,,,,,,,,"Chicken Pastry, Chicken Sausage Pastry, Sausage Pastry",0.738,AUTO,Pastry,0.664,REVIEW,semantic,Sri Lankan,1.0,AUTO,default
+Egg & Seeni Sambol Pastry,16,,178.870000,PASTRY,Yes,,,,,,,,,,,,,Seeni Sambol,0.644,REVIEW,Sambol,0.544,REVIEW,semantic,Sri Lankan,1.0,AUTO,keyword
+Chicken Bacon & Egg Pastry,17,,306.630000,PASTRY,Yes,,,,,,,,,,,,,"Bacon and Egg Pastry, Chicken Bacon and Egg Pastry, Chicken Pastry, Egg Pastry",0.752,AUTO,Pastry,0.637,REVIEW,semantic,Sri Lankan,1.0,AUTO,default
+Vegetable Pastry,18,,191.640000,PASTRY,Yes,,,,,,,,,,,,,Vegetable Pastry,0.759,AUTO,Vegetable Rice,0.661,REVIEW,semantic,Sri Lankan,1.0,AUTO,default
+Fish Bun,19,,140.540000,BUN,Yes,,,,,,,,,,,,,"Bun, Short Eats, Fish Bun",0.767,AUTO,Savoury Bun,1.0,AUTO,keyword,Sri Lankan,1.0,AUTO,default
+Sultana Bun,20,,102.210000,BUN,Yes,,,,,,,,,,,,,"Bun, Bakery",0.561,REVIEW,Bun,1.0,AUTO,keyword,Sri Lankan,1.0,AUTO,default
+Chicken Mayonnaise Bun,21,,229.970000,BUN,Yes,,,,,,,,,,,,,"Bun, Bakery, Chicken Bun",0.711,REVIEW,Bun,1.0,AUTO,keyword,Sri Lankan,1.0,AUTO,default
+Sausage Bun,22,,166.090000,BUN,Yes,,,,,,,,,,,,,"Bun, Short Eats, Sausage Bun",0.738,AUTO,Savoury Bun,1.0,AUTO,keyword,Sri Lankan,1.0,AUTO,default
+Egg Bun,23,,166.090000,BUN,Yes,,,,,,,,,,,,,"Bun, Short Eats, Egg Bun",0.725,AUTO,Savoury Bun,1.0,AUTO,keyword,Sri Lankan,1.0,AUTO,default
+Seeni Sambol Bun,24,,140.540000,BUN,Yes,,,,,,,,,,,,,"Bun, Bakery",0.564,REVIEW,Bun,1.0,AUTO,keyword,Sri Lankan,1.0,AUTO,keyword
+Chicken Submarine - Small,25,,383.280000,BUN,Yes,,,,,,,,,,,,,"Mini Submarine, Mini Chicken Submarine",0.822,AUTO,Mini Submarine,1.0,AUTO,keyword,Sri Lankan,1.0,AUTO,default
+Lunch Sandwich (Beef),26,,536.600000,BUN,Yes,,,,,,,,,,,,,,0.681,LOW,Sandwiches,1.0,AUTO,keyword,Sri Lankan,1.0,AUTO,default
+Fish Hot Dog,27,,229.970000,BUN,Yes,,,,,,,,,,,,,"Mini Hot Dog, Short Eats, Hot Dog",0.642,REVIEW,Mini Hot Dog,1.0,AUTO,keyword,Sri Lankan,1.0,AUTO,default
+Strawberry Bun,28,,178.870000,BUN,Yes,,,,,,,,,,,,,"Bun, Bakery",0.643,REVIEW,Bun,1.0,AUTO,keyword,Sri Lankan,1.0,AUTO,default
+Kimbula Bun,29,,114.980000,BUN,Yes,,,,,,,,,,,,,"Bun, Bakery, Kimbula Bun",0.712,REVIEW,Sweet Bun,1.0,AUTO,keyword,Sri Lankan,1.0,AUTO,keyword
+Beef Bun,30,,229.970000,BUN,Yes,,,,,,,,,,,,,"Bun, Short Eats, Beef Bun",0.746,AUTO,Savoury Bun,1.0,AUTO,keyword,Sri Lankan,1.0,AUTO,default
+Chicken Jumbo Hotdog,31,,396.060000,BUN,Yes,,,,,,,,,,,,,Hot Butter Chicken,0.643,REVIEW,Hot Butter Chicken,0.643,REVIEW,semantic,Sri Lankan,1.0,AUTO,default
+Chicken Bun,32,,191.640000,BUN,Yes,,,,,,,,,,,,,"Bun, Short Eats, Chicken Bun",0.75,AUTO,Savoury Bun,1.0,AUTO,keyword,Sri Lankan,1.0,AUTO,default
+Ribbon Square Piece,33,,166.090000,CAKES,Yes,,,,,,,,,,,,,"Pie, Short Eats",0.542,REVIEW,Pie,1.0,AUTO,keyword,Sri Lankan,1.0,AUTO,default
+Chocolate Roll,34,,894.330000,CAKES,Yes,,,,,,,,,,,,,"Rolls, Short Eats",0.686,REVIEW,Rolls,0.686,REVIEW,semantic,Sri Lankan,1.0,AUTO,default
+Domino Piece,35,,255.520000,CAKES,Yes,,,,,,,,,,,,,"Pie, Short Eats",0.609,REVIEW,Pie,1.0,AUTO,keyword,Sri Lankan,1.0,AUTO,default
+Chocolate Square Piece,36,,166.090000,CAKES,Yes,,,,,,,,,,,,,"Pie, Short Eats",0.55,REVIEW,Pie,1.0,AUTO,keyword,Sri Lankan,1.0,AUTO,default
+Chocolate Ganache Piece,37,,229.970000,CAKES,Yes,,,,,,,,,,,,,"Pie, Short Eats",0.537,REVIEW,Pie,1.0,AUTO,keyword,Sri Lankan,1.0,AUTO,default
+Chocolate Cake - 400g,38,,1277.610000,CAKES,Yes,,,,,,,,,,,,,,0.318,LOW,Fish Cake,0.602,REVIEW,semantic,Sri Lankan,1.0,AUTO,default
+Special Chocolate Cake - 1Kg,39,,3194.020000,CAKES,Yes,,,,,,,,,,,,,Chocolate Cake,0.695,REVIEW,Cakes,0.56,REVIEW,semantic,Sri Lankan,1.0,AUTO,default
+Chocolate Ganache - 350g,40,,1533.130000,CAKES,Yes,,,,,,,,,,,,,,0.542,LOW,Chocolate Dosa,0.549,REVIEW,semantic,Sri Lankan,1.0,AUTO,default
+Chocolate Ganache - 500g,41,,1916.410000,CAKES,Yes,,,,,,,,,,,,,,0.521,LOW,Chocolate Dosa,0.548,REVIEW,semantic,Sri Lankan,1.0,AUTO,default
+Chocolate Gateaux - 500g,42,,1660.890000,CAKES,Yes,,,,,,,,,,,,,Hot Chocolate,0.478,LOW,Hot Chocolate,0.562,REVIEW,semantic,Sri Lankan,1.0,AUTO,default
+Nougat Gateaux - 350g,43,,1085.970000,CAKES,Yes,,,,,,,,,,,,,Desserts,0.546,REVIEW,Desserts,0.559,REVIEW,semantic,Sri Lankan,1.0,AUTO,default
+Nougat Gateaux - 500g,44,,1660.890000,CAKES,Yes,,,,,,,,,,,,,Desserts,0.545,REVIEW,Desserts,0.543,REVIEW,semantic,Sri Lankan,1.0,AUTO,default
+Coffee Gateaux - 500g,45,,1660.890000,CAKES,Yes,,,,,,,,,,,,,Coffee,0.557,REVIEW,Coffee,0.607,REVIEW,semantic,Sri Lankan,1.0,AUTO,default
+Fruit Cake - 400g,46,,1149.850000,CAKES,Yes,,,,,,,,,,,,,"Fresh Fruit Juice, Fresh Juice, Juice, Beverage",0.6,REVIEW,Fruit Juice,0.643,REVIEW,semantic,Sri Lankan,1.0,AUTO,default
+Date Cake Special - 500g,47,,1788.650000,CAKES,Yes,,,,,,,,,,,,,,0.344,LOW,Fish Cake,0.572,REVIEW,semantic,Sri Lankan,1.0,AUTO,default
+Vanilla Cake - 400g,48,,1022.090000,CAKES,Yes,,,,,,,,,,,,,,0.412,LOW,Hot Vanilla,0.58,REVIEW,semantic,Sri Lankan,1.0,AUTO,default
+Vanilla Cake - 1Kg,49,,2171.940000,CAKES,Yes,,,,,,,,,,,,,,0.408,LOW,Hot Vanilla,0.593,REVIEW,semantic,Sri Lankan,1.0,AUTO,default
+Chocolate Forest Cake - 600g,50,,2555.220000,CAKES,Yes,,,,,,,,,,,,,,0.531,LOW,Chocolate Dosa,0.532,REVIEW,semantic,Sri Lankan,1.0,AUTO,default
+Chocolate Forest Cake - 1.2Kg,51,,4727.150000,CAKES,Yes,,,,,,,,,,,,,Chocolate Cake,0.676,REVIEW,Cakes,0.553,REVIEW,semantic,Sri Lankan,1.0,AUTO,default
+Cheese Cake,52,,127.760000,SWEET TREATS,Yes,,,,,,,,,,,,,Cheesecake,0.687,REVIEW,Cheesecake,0.678,REVIEW,semantic,Sri Lankan,1.0,AUTO,default
+Chocolate Doughnut,53,,217.190000,SWEET TREATS,Yes,,,,,,,,,,,,,"Doughnut, Desserts, Chocolate Doughnut",0.726,AUTO,Doughnut,1.0,AUTO,keyword,Sri Lankan,1.0,AUTO,default
+Doughnut,54,,178.870000,SWEET TREATS,Yes,,,,,,,,,,,,,"Doughnut, Desserts",0.725,AUTO,Doughnut,1.0,AUTO,keyword,Sri Lankan,1.0,AUTO,default
+Coffee Doughnut,55,,204.420000,SWEET TREATS,Yes,,,,,,,,,,,,,"Doughnut, Desserts, Coffee Doughnut",0.742,AUTO,Doughnut,1.0,AUTO,keyword,Sri Lankan,1.0,AUTO,default
+Apple Cake,56,,127.760000,SWEET TREATS,Yes,,,,,,,,,,,,,,0.363,LOW,Prawn Cake,0.641,REVIEW,semantic,Sri Lankan,1.0,AUTO,default
+Chocolate Eclair,57,,191.640000,SWEET TREATS,Yes,,,,,,,,,,,,,"Chocolate Eclair, Eclair",0.75,AUTO,Eclair,0.703,REVIEW,semantic,Sri Lankan,1.0,AUTO,default
+Coffee Eclair,58,,191.640000,SWEET TREATS,Yes,,,,,,,,,,,,,Coffee Eclair,0.733,AUTO,Eclair,0.711,REVIEW,semantic,Sri Lankan,1.0,AUTO,default
+Almond Tart,59,,178.870000,SWEET TREATS,Yes,,,,,,,,,,,,,Tart,0.664,REVIEW,Savoury Tart,0.667,REVIEW,semantic,Sri Lankan,1.0,AUTO,default
+Chocolate Chip Muffin,60,,242.750000,SWEET TREATS,Yes,,,,,,,,,,,,,"Muffin, Desserts, Chocolate Chip Muffin, Chocolate Muffin",0.771,AUTO,Muffin,1.0,AUTO,keyword,Sri Lankan,1.0,AUTO,default
+Date Muffin,61,,191.640000,SWEET TREATS,Yes,,,,,,,,,,,,,"Muffin, Desserts, Date Muffin",0.746,AUTO,Muffin,1.0,AUTO,keyword,Sri Lankan,1.0,AUTO,default
+Vanilla Muffin,62,,229.970000,SWEET TREATS,Yes,,,,,,,,,,,,,"Muffin, Desserts, Vanilla Muffin",0.725,AUTO,Muffin,1.0,AUTO,keyword,Sri Lankan,1.0,AUTO,default
+Queen Cake,63,,217.190000,SWEET TREATS,Yes,,,,,,,,,,,,,,0.651,LOW,Cakes,0.638,REVIEW,semantic,Sri Lankan,1.0,AUTO,default
+Choco Pie,64,,140.540000,SWEET TREATS,Yes,,,,,,,,,,,,,"Pie, Short Eats",0.582,REVIEW,Pie,1.0,AUTO,keyword,Sri Lankan,1.0,AUTO,default
+Chocolate Ganache Delight,65,,114.980000,SWEET TREATS,Yes,,,,,,,,,,,,,Chocolate Ganache,0.786,AUTO,Desserts,0.579,REVIEW,semantic,Sri Lankan,1.0,AUTO,default
+Chicken Sandwich,66,,319.400000,SANDWICH,Yes,,,,,,,,,,,,,Chicken Sandwich,0.768,AUTO,Sandwiches,1.0,AUTO,keyword,Sri Lankan,1.0,AUTO,default
+Cheese Sandwich,67,,306.630000,SANDWICH,Yes,,,,,,,,,,,,,Cheese Sandwich,0.782,AUTO,Sandwiches,1.0,AUTO,keyword,Sri Lankan,1.0,AUTO,default
+Fish Sandwich,68,,281.070000,SANDWICH,Yes,,,,,,,,,,,,,Sandwich,0.713,REVIEW,Sandwiches,1.0,AUTO,keyword,Sri Lankan,1.0,AUTO,default
+Egg Sandwich,69,,217.190000,SANDWICH,Yes,,,,,,,,,,,,,"Egg Sandwich, Sandwich",0.762,AUTO,Sandwiches,1.0,AUTO,keyword,Sri Lankan,1.0,AUTO,default
+Sliced Sandwich Bread,70,,357.730000,SANDWICH,Yes,,,,,,,,,,,,,"Sandwich Bread, White Sandwich Bread, Bakery, Sliced Bread",0.76,AUTO,Sandwich Bread,1.0,AUTO,keyword,Sri Lankan,1.0,AUTO,default
+Kurakkan Bread - 450g,71,,344.950000,SANDWICH,Yes,,,,,,,,,,,,,"Bread, Bakery, Kurakkan Bread",0.801,AUTO,Bread,1.0,AUTO,keyword,Sri Lankan,1.0,AUTO,keyword
+Chicken Rice & Curry,72,,702.690000,RICE,Yes,,,,,,,,,,,,,"Chicken Rice and Curry, Rice and Curry",0.765,AUTO,Rice and Curry,0.743,AUTO,semantic,Sri Lankan,1.0,AUTO,default
+Fish Rice & Curry,73,,702.690000,RICE,Yes,,,,,,,,,,,,,"Fish Curry, Fish Rice and Curry, Rice and Curry",0.764,AUTO,Fish Rice,0.781,AUTO,semantic,Sri Lankan,1.0,AUTO,default
+Veg Rice & Curry,74,,626.030000,RICE,Yes,,,,,,,,,,,,,Rice and Curry,0.751,AUTO,Rice and Curry,0.713,REVIEW,semantic,Sri Lankan,1.0,AUTO,default
+Egg Rice & Curry,75,,651.580000,RICE,Yes,,,,,,,,,,,,,"Egg Curry, Egg Rice and Curry, Rice and Curry",0.758,AUTO,Egg Rice,0.767,AUTO,semantic,Sri Lankan,1.0,AUTO,default
+Chicken Lamprais,76,,1213.730000,RICE,Yes,,,,,,,,,,,,,"Chicken Lamprais, Chicken Rice",0.736,AUTO,Chicken Rice,0.688,REVIEW,semantic,Sri Lankan,1.0,AUTO,keyword
+Chicken Fried Rice,77,,1149.850000,RICE,Yes,,,,,,,,,,,,,"Chicken Rice, Fried Chicken, Chicken Fried Rice, Fried Rice",0.78,AUTO,Chicken Rice,0.786,AUTO,semantic,Sri Lankan,1.0,AUTO,default
+Fish Fried Rice,78,,1149.850000,RICE,Yes,,,,,,,,,,,,,"Fried Fish, Fish Fried Rice, Fried Rice",0.755,AUTO,Fish Rice,0.846,AUTO,semantic,Sri Lankan,1.0,AUTO,default
+Vegetable Fried Rice,79,,958.210000,RICE,Yes,,,,,,,,,,,,,"Fried Rice, Vegetable Fried Rice, Vegetable Rice",0.793,AUTO,Vegetable Rice,0.808,AUTO,semantic,Sri Lankan,1.0,AUTO,default
+Egg Fried Rice,80,,1022.090000,RICE,Yes,,,,,,,,,,,,,"Fried Egg, Egg Fried Rice, Fried Rice",0.771,AUTO,Egg Rice,0.806,AUTO,semantic,Sri Lankan,1.0,AUTO,default
+Seafood Fried Rice,81,,1341.490000,RICE,Yes,,,,,,,,,,,,,Seafood,0.537,REVIEW,Fried Seafood,0.721,AUTO,semantic,Sri Lankan,1.0,AUTO,default
+Iced Coffee (500ml),82,,702.690000,BEVERAGES,Yes,,,,,,,,,,,,,"Iced Coffee, Beverage",0.73,AUTO,Iced Coffee,1.0,AUTO,keyword,Sri Lankan,1.0,AUTO,default
+Iced Coffee Cup,83,,268.300000,BEVERAGES,Yes,,,,,,,,,,,,,"Iced Coffee, Beverage",0.775,AUTO,Iced Coffee,1.0,AUTO,keyword,Sri Lankan,1.0,AUTO,default
+Lime Juice Cup,84,,204.420000,BEVERAGES,Yes,,,,,,,,,,,,,"Fresh Fruit Juice, Fresh Juice, Juice, Beverage, Lime Juice",0.683,REVIEW,Fruit Juice,1.0,AUTO,keyword,Sri Lankan,1.0,AUTO,default
+Orange Juice Cup,85,,204.420000,BEVERAGES,Yes,,,,,,,,,,,,,"Fresh Fruit Juice, Fresh Juice, Juice, Beverage, Orange Juice",0.706,REVIEW,Fruit Juice,1.0,AUTO,keyword,Sri Lankan,1.0,AUTO,default
+Garlic Bread - Heat & Eat,86,Heat & Eat,383.280000,HEAT & EAT,Yes,,,,,,,,,,,,,"Bread, Bakery, Garlic Bread",0.823,AUTO,Bread,1.0,AUTO,keyword,Sri Lankan,1.0,AUTO,default
+Parata Pack (4 Nos In A Pack) - Heat & Eat,87,Heat & Eat,408.830000,HEAT & EAT,Yes,,,,,,,,,,,,,,0.609,LOW,Parata,0.566,REVIEW,semantic,Sri Lankan,1.0,AUTO,default
