@@ -54,12 +54,33 @@ This is the most complex part. Once the BT is known (e.g., "Rolls"), the system:
 
 ## 4. The AI Model: BAAI/bge-m3
 
-The system uses a state-of-the-art embedding model called **BGE-M3**.
+The system uses a state-of-the-art embedding model called **BGE-M3**. This is the "brain" that allows the tagger to understand food concepts rather than just matching letters.
 
--   **What it does:** It converts text into a mathematical vector (a list of 1024 numbers).
--   **Why it's good:** It understands *meaning*, not just spelling. It knows that "Latte" and "Coffee" are related.
--   **Local & Free:** The model runs entirely on your machine. There are no API costs (like OpenAI) and no data leaves your computer.
--   **Multilingual:** While optimized for English, it handles multiple languages well, which is useful for varied SKU data.
+### 🧠 Behind the Scenes: How the AI "Thinks"
+
+To explain this to a manager, you can use the **"GPS for Language"** analogy.
+
+#### 1. Vector Embeddings (Turning Text into Coordinates)
+The AI doesn't see words; it sees numbers. When the model processes a SKU like *"Iced Latte"*, it converts it into a **Vector**—a list of 1024 precise numbers.
+Think of these numbers as a **GPS coordinate** in a massive, 1024-dimensional map of all human food concepts.
+
+#### 2. The Semantic Vector Space (The "Food Map")
+In this "Food Map":
+-   **Nearby points** represent similar concepts. "Latte" will be physically very close to "Cappuccino" and "Coffee," but very far from "Pizza."
+-   **Relationships** are preserved. The distance between "Chicken" and "Chicken Burger" is understood by the model as a "has-ingredient" or "type-of" relationship.
+
+#### 3. Cosine Similarity (Measuring the Distance)
+When the tagger runs, it calculates the "distance" between the coordinate of your **SKU** and the coordinates of every **Tag** in your dictionary.
+-   If the coordinates are almost identical, the **Similarity Score** is high (e.g., 0.95).
+-   If they are in completely different neighborhoods of the map, the score is low (e.g., 0.10).
+
+#### 4. Why this is better than "Search" (Keyword Matching)
+-   **Keyword Search:** If you search for "Cola" but the SKU says "Coke," a standard search fails because the letters don't match.
+-   **AI Semantic Match:** The AI knows that "Coke" and "Cola" occupy the same spot on the map. It will suggest the "Soft Drink" tag even if the exact word isn't there.
+
+#### 5. Performance & Privacy
+-   **Local Execution:** Because we use the BGE-M3 model locally, the "coordinate calculation" happens on our own servers.
+-   **Speed:** We use **Batching** and **Caching**. Once we calculate the coordinate for a tag in your dictionary, we save it (in the `cache/` folder) so we never have to calculate it again unless the dictionary changes.
 
 ---
 
