@@ -14,12 +14,15 @@ from config import (
 from loader import build_sku_query
 from embedder import load_model, embed_dictionary, embed_queries
 from matcher import tag_all_skus, _build_bt_gk_index
+from classifier import ZeroShotClassifier
 
 app = FastAPI(title="PickMe SKU Tagger API")
 
 # --- Persistent State ---
 MODEL = None
+CLASSIFIER = None
 EMBEDDINGS_CACHE = {}  # {dict_key: {"hash": str, "embeddings": np.ndarray, "keywords": list}}
+BT_GK_INDEX_CACHE = {"hash": "", "index": {}}
 
 # --- API Security ---
 API_KEY = "bismillah" # User should change this
@@ -34,16 +37,21 @@ class TagRequest(BaseModel):
     dict_gk: List[str]
     dict_bt: List[str]
     dict_region: List[str]
-    bt_gk_map: List[Dict[str, str]] # List of {"basictype": "...", "generic keywords": "..."}
+    bt_gk_map: List[Dict[str, str]] # List of {"BasicType": "...", "GenericKeywords": "..."}
     api_key: str
 
 @app.on_event("startup")
 async def startup_event():
-    global MODEL
+    global MODEL, CLASSIFIER
     MODEL = load_model()
+    CLASSIFIER = ZeroShotClassifier(MODEL, cache_dir="cache")
 
 def get_content_hash(data: List[str]) -> str:
     return hashlib.md5("".join(data).encode()).hexdigest()
+
+def get_dict_hash(d: List[Dict[str, str]]) -> str:
+    content = "".join([f"{k}:{v}" for row in d for k, v in row.items()])
+    return hashlib.md5(content.encode()).hexdigest()
 
 @app.post("/tag")
 async def tag_endpoint(req: TagRequest):
@@ -51,32 +59,44 @@ async def tag_endpoint(req: TagRequest):
         raise HTTPException(status_code=401, detail="Invalid API Key")
 
     start_time = time.time()
+    global EMBEDDINGS_CACHE, BT_GK_INDEX_CACHE
 
-    # 1. Process Dictionaries & Embeddings
+    # 1. Process Dictionaries & Embeddings with memory caching
     dicts = {
         "gk": req.dict_gk,
         "bt": req.dict_bt,
         "region": req.dict_region
     }
     
-    # Mapping for internal consistency
-    bt_gk_map_dict = {}
-    for entry in req.bt_gk_map:
-        bt = entry.get("basictype", "").strip()
-        gks = entry.get("generic keywords", "").strip()
-        if bt and gks:
-            bt_gk_map_dict[bt] = [k.strip() for k in gks.split(",") if k.strip()]
-
     dict_embeddings = {}
     for key, keywords in dicts.items():
-        # Using the existing embed_dictionary but we'll modify it to handle list input
-        # For now, let's just use it. We'll modify embedder.py next.
-        dict_embeddings[key] = embed_dictionary(
-            MODEL, key, keywords
-        )
+        curr_hash = get_content_hash(keywords)
+        if key in EMBEDDINGS_CACHE and EMBEDDINGS_CACHE[key]["hash"] == curr_hash:
+            dict_embeddings[key] = EMBEDDINGS_CACHE[key]["embeddings"]
+        else:
+            embs = embed_dictionary(MODEL, key, keywords)
+            EMBEDDINGS_CACHE[key] = {"hash": curr_hash, "embeddings": embs, "keywords": keywords}
+            dict_embeddings[key] = embs
 
-    # 2. Build BT->GK Index
-    bt_gk_index = _build_bt_gk_index(bt_gk_map_dict, dicts["gk"])
+    # 2. Build BT->GK Index with memory caching
+    bt_gk_hash = get_dict_hash(req.bt_gk_map)
+    gk_hash = get_content_hash(req.dict_gk)
+    combined_hash = f"{bt_gk_hash}_{gk_hash}"
+
+    if BT_GK_INDEX_CACHE["hash"] == combined_hash:
+        bt_gk_index = BT_GK_INDEX_CACHE["index"]
+    else:
+        bt_gk_map_dict = {}
+        for entry in req.bt_gk_map:
+            # Fallback to lowercased keys if exact match fails
+            bt = entry.get("BasicType", entry.get("basictype", "")).strip()
+            gks = entry.get("GenericKeywords", entry.get("generic keywords", "")).strip()
+            if bt and gks:
+                bt_gk_map_dict[bt] = [k.strip() for k in gks.split(",") if k.strip()]
+        
+        bt_gk_index = _build_bt_gk_index(bt_gk_map_dict, dicts["gk"])
+        BT_GK_INDEX_CACHE["hash"] = combined_hash
+        BT_GK_INDEX_CACHE["index"] = bt_gk_index
 
     # 3. Process SKUs
     sku_data = []
@@ -103,6 +123,7 @@ async def tag_endpoint(req: TagRequest):
         sku_names, sku_categories,
         query_embeddings, dict_embeddings, dicts,
         bt_gk_index=bt_gk_index,
+        classifier=CLASSIFIER,
         sku_descriptions=sku_descriptions # New param
     )
 

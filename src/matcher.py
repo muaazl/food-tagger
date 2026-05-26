@@ -1,11 +1,24 @@
+# ─────────────────────────────────────────────────────────────
+#  matcher.py  —  Tag matching pipeline
+# ─────────────────────────────────────────────────────────────
+
 import numpy as np
 from config import AUTO_THRESHOLD, REVIEW_THRESHOLD, GK_MIN_SCORE, GK_MAX_TAGS
-from rules import detect_region, detect_bt, get_guaranteed_gk_from_bt, boost_gk_from_name
+
 
 def get_status(confidence, has_tags, source=""):
     if not has_tags:
         return "LOW"
-    if source in ("keyword", "category", "default"):
+    if source in ("override", "trained", "zero-shot", "category", "default"):
+        # trained / zero-shot confidence is a probability (0–1); use thresholds
+        if source == "override":
+            return "AUTO"
+        if confidence >= AUTO_THRESHOLD:
+            return "AUTO"
+        if confidence >= REVIEW_THRESHOLD:
+            return "REVIEW"
+        return "LOW"
+    if source == "keyword":
         return "AUTO"
     if confidence >= AUTO_THRESHOLD:
         return "AUTO"
@@ -25,16 +38,14 @@ def _get_pool(bt: str, bt_gk_index: dict, dict_embeddings: np.ndarray,
     Falls back to the full GK dict if BT has no mapping entry.
     """
     bt_lower = bt.strip().lower()
-    # Case-insensitive lookup
     matched_bt = next((k for k in bt_gk_index if k.strip().lower() == bt_lower), None)
 
     if matched_bt and bt_gk_index[matched_bt]:
-        indices     = bt_gk_index[matched_bt]
-        pool_emb    = dict_embeddings[indices]
-        pool_kw     = [dict_keywords[i] for i in indices]
+        indices  = bt_gk_index[matched_bt]
+        pool_emb = dict_embeddings[indices]
+        pool_kw  = [dict_keywords[i] for i in indices]
         return pool_emb, pool_kw
 
-    # Fallback: full GK dict (BT not yet in the mapping)
     return dict_embeddings, dict_keywords
 
 
@@ -44,8 +55,8 @@ def _build_bt_gk_index(bt_gk_map: dict, gk_keywords: list[str]) -> dict[str, lis
     Keywords in the map but not in the GK dict are warned and skipped.
     Call this once after loading dictionaries.
     """
-    kw_to_idx = {kw.strip().lower(): i for i, kw in enumerate(gk_keywords)}
-    index     = {}
+    kw_to_idx     = {kw.strip().lower(): i for i, kw in enumerate(gk_keywords)}
+    index         = {}
     missing_total = 0
 
     for bt, keywords in bt_gk_map.items():
@@ -72,7 +83,6 @@ def _intersect_gk(sku_name: str, pool_keywords: list[str], bt: str) -> list[str]
     Find pool keywords where every significant word appears in the SKU name.
     Subset deduplication: if keyword A's words are a strict subset of
     keyword B's words AND A doesn't contain the BT word, drop A.
-    (Stops "Chicken" surviving alongside "Chicken Pizza" for a pizza SKU.)
     """
     STOP = {'a', 'an', 'the', 'and', 'with', 'for', 'of'}
     name_words = set(_normalise(sku_name).split())
@@ -110,23 +120,19 @@ def _semantic_multi(query_vec, pool_emb: np.ndarray, pool_kw: list[str]) -> tupl
     Semantic search within the constrained BT pool.
     Near-duplicate filter (0.90) and redundancy filter (0.85) still apply.
     """
-    scores = query_vec @ pool_emb.T
-
+    scores     = query_vec @ pool_emb.T
     qualifying = np.where(scores >= GK_MIN_SCORE)[0]
 
     if len(qualifying) == 0:
-        # Pool too restrictive — return top 3 as low-confidence hints
         top = np.argsort(scores)[::-1][:3]
         return [pool_kw[i] for i in top], float(np.mean(scores[top]))
 
-    # Near-duplicate filter: skip tags that are essentially the SKU name itself
     filtered = np.array([i for i in qualifying if scores[i] < 0.90])
     if len(filtered) == 0:
         filtered = qualifying
 
     sorted_idx = filtered[np.argsort(scores[filtered])[::-1]]
 
-    # Redundancy filter: don't pick two tags that are semantically near-identical
     selected, selected_vecs = [], []
     for idx in sorted_idx:
         if len(selected) >= GK_MAX_TAGS:
@@ -143,25 +149,13 @@ def _semantic_multi(query_vec, pool_emb: np.ndarray, pool_kw: list[str]) -> tupl
     return [pool_kw[i] for i in selected], float(np.mean(scores[selected]))
 
 
-def match_bt(sku_name, description, query_vec, dict_embeddings, dict_keywords):
-    bt_rule, source = detect_bt(sku_name, description)
-    if bt_rule:
-        return bt_rule, 1.0, source
-    bt_tag, score = _semantic_single(query_vec, dict_embeddings, dict_keywords)
-    return bt_tag, score, "semantic"
-
-
-def match_region(sku_name, description, category, query_vec, dict_embeddings, dict_keywords):
-    region, source = detect_region(sku_name, description, category)
-    return region, 1.0, source
-
 def _specificity_filter(sku_name: str, tags: list[str], bt: str) -> list[str]:
     """
     Reject any tag where a specific word (not a BT word, not a stop word)
     does not appear in the SKU name.
     Stops "Orange Juice" leaking into "Avocado Juice" results etc.
     """
-    STOP     = {'a', 'an', 'the', 'and', 'with', 'for', 'of', '&', '-'}
+    STOP       = {'a', 'an', 'the', 'and', 'with', 'for', 'of', '&', '-'}
     name_words = set(_normalise(sku_name).split())
     bt_words   = set(_normalise(bt).split()) if bt else set()
     skip       = STOP | bt_words
@@ -175,30 +169,54 @@ def _specificity_filter(sku_name: str, tags: list[str], bt: str) -> list[str]:
     return kept
 
 
-def match_gk(sku_name, description, category, query_vec, dict_embeddings, dict_keywords,
-             bt: str, bt_gk_index: dict) -> tuple[list[str], float]:
+# ─────────────────────────────────────────────────────────────
+#  BT matching
+# ─────────────────────────────────────────────────────────────
+
+def match_bt(sku_name, description, classifier) -> tuple[str, float, str]:
     """
-    GK matching fully constrained to the BT's keyword pool.
+    Uses the ZeroShotClassifier to predict BT.
+    Falls back to empty string if confidence is below REVIEW_THRESHOLD.
+    """
+    bt_tag, confidence, source = classifier.predict_bt(sku_name, description)
 
-    Layers (in priority order):
-      1. Keyword intersection  — multi-word matches from SKU name within pool
-      2. Name-level boosts     — Seafood, Avurudu, Set Menu
-      3. Semantic              — best matches within pool
+    # For zero-shot mode, scores are cosine similarities — apply threshold
+    if source == "zero-shot" and confidence < REVIEW_THRESHOLD:
+        return "", confidence, source
 
-    Because the pool only contains keywords valid for this BT,
-    cross-type noise (Lime Mojito for Juice, Devilled Chicken for Pizza)
-    is structurally impossible.
+    return bt_tag, confidence, source
+
+
+# ─────────────────────────────────────────────────────────────
+#  Region matching
+# ─────────────────────────────────────────────────────────────
+
+def match_region(sku_name, description, category, classifier) -> tuple[str, float, str]:
+    """Uses the ZeroShotClassifier (with overrides) to predict Region."""
+    return classifier.predict_region(sku_name, description, category)
+
+
+# ─────────────────────────────────────────────────────────────
+#  GK matching
+# ─────────────────────────────────────────────────────────────
+
+def match_gk(sku_name, description, category, query_vec, dict_embeddings, dict_keywords,
+             bt: str, bt_gk_index: dict, classifier) -> tuple[list[str], float]:
+    """
+    GK matching — three layers merged in priority order:
+      1. Umbrella/category tags from BT  (Beverage, Desserts, Short Eats…)
+      2. Keyword intersection from SKU name within BT pool
+      3. Semantic similarity within BT pool, filtered for specificity
     """
     pool_emb, pool_kw = _get_pool(bt, bt_gk_index, dict_embeddings, dict_keywords)
 
-    guaranteed        = get_guaranteed_gk_from_bt(bt)
-    intersected       = _intersect_gk(sku_name, pool_kw, bt)
-    boosted           = boost_gk_from_name(sku_name, description, category)
+    guaranteed   = classifier.get_guaranteed_gk(bt)
+    intersected  = _intersect_gk(sku_name, pool_kw, bt)
     semantic_raw, conf = _semantic_multi(query_vec, pool_emb, pool_kw)
-    semantic = _specificity_filter(sku_name, semantic_raw, bt)
+    semantic     = _specificity_filter(sku_name, semantic_raw, bt)
 
     seen, merged = set(), []
-    for tag in guaranteed + intersected + boosted + semantic:
+    for tag in guaranteed + intersected + semantic:
         key = tag.lower().strip()
         if key not in seen:
             seen.add(key)
@@ -207,9 +225,13 @@ def match_gk(sku_name, description, category, query_vec, dict_embeddings, dict_k
     return merged[:GK_MAX_TAGS + 4], conf
 
 
+# ─────────────────────────────────────────────────────────────
+#  Full tagging loop
+# ─────────────────────────────────────────────────────────────
+
 def tag_all_skus(sku_names, sku_categories, query_embeddings,
                  dict_embeddings, dict_keywords, bt_gk_index: dict,
-                 sku_descriptions=None):
+                 classifier, sku_descriptions=None):
     results = []
     if sku_descriptions is None:
         sku_descriptions = [""] * len(sku_names)
@@ -219,17 +241,18 @@ def tag_all_skus(sku_names, sku_categories, query_embeddings,
         desc     = sku_descriptions[i]
         category = sku_categories[i]
 
-        bt_tag, bt_conf, bt_source = match_bt(
-            name, desc, qvec, dict_embeddings["bt"], dict_keywords["bt"])
+        bt_tag, bt_conf, bt_source = match_bt(name, desc, classifier)
 
         gk_tags, gk_conf = match_gk(
             name, desc, category, qvec,
             dict_embeddings["gk"], dict_keywords["gk"],
-            bt=bt_tag, bt_gk_index=bt_gk_index)
+            bt=bt_tag, bt_gk_index=bt_gk_index,
+            classifier=classifier,
+        )
 
         region_tag, region_conf, region_source = match_region(
-            name, desc, category, qvec,
-            dict_embeddings["region"], dict_keywords["region"])
+            name, desc, category, classifier
+        )
 
         results.append({
             "suggested_gk":      ", ".join(gk_tags),

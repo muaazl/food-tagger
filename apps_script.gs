@@ -14,13 +14,19 @@ const CONFIG = {
   BASE_URL: "http://localhost:8000", 
   
   // Replace with the API Key you set in src/server.py
-  API_KEY: "YOUR_SECRET_API_KEY_HERE",
+  API_KEY: "bismillah",
   
-  // Column Names in your SKU tab
+  // Column Names in your active SKU tab
   COLS: {
     NAME: "Name",
     DESCRIPTION: "Description",
-    CATEGORY: "Category"
+    CATEGORY: "Category",
+    ORIG_GK: "Generic Keywords",
+    ORIG_BT: "Basic Type",
+    ORIG_REGION: "Region",
+    GK_OUT: "Suggested Generic Keywords",
+    BT_OUT: "Suggested Basic Type",      
+    REGION_OUT: "Suggested Region"       
   },
   
   // Sheet Names for Dictionaries
@@ -50,16 +56,42 @@ function onOpen() {
 function runTagging() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   const currentSheet = ss.getActiveSheet();
+  
+  // We need to setup columns FIRST before reading all data, 
+  // because insertColumnAfter shifts data around.
+  let headers = currentSheet.getRange(1, 1, 1, currentSheet.getLastColumn()).getValues()[0];
+  
+  const setupColumn = (origName, suggName) => {
+    let suggIdx = headers.indexOf(suggName);
+    if (suggIdx !== -1) return suggIdx; // Already exists
+    
+    let origIdx = headers.indexOf(origName);
+    if (origIdx !== -1) {
+      currentSheet.insertColumnAfter(origIdx + 1); // +1 for 1-based index
+      currentSheet.getRange(1, origIdx + 2).setValue(suggName);
+    } else {
+      let lastCol = headers.length;
+      currentSheet.getRange(1, lastCol + 1).setValue(suggName);
+    }
+    // Re-read headers to account for shifting
+    headers = currentSheet.getRange(1, 1, 1, currentSheet.getLastColumn()).getValues()[0];
+    return headers.indexOf(suggName);
+  };
+
+  const gkOutIdx = setupColumn(CONFIG.COLS.ORIG_GK, CONFIG.COLS.GK_OUT);
+  const btOutIdx = setupColumn(CONFIG.COLS.ORIG_BT, CONFIG.COLS.BT_OUT);
+  const regionOutIdx = setupColumn(CONFIG.COLS.ORIG_REGION, CONFIG.COLS.REGION_OUT);
+
+  // Now read the full data with the correct layout
   const data = currentSheet.getDataRange().getValues();
-  const headers = data[0];
   
   // 1. Map Headers to indices
   const nameIdx = headers.indexOf(CONFIG.COLS.NAME);
   const descIdx = headers.indexOf(CONFIG.COLS.DESCRIPTION);
   const catIdx = headers.indexOf(CONFIG.COLS.CATEGORY);
   
-  if (nameIdx === -1 || descIdx === -1) {
-    SpreadsheetApp.getUi().alert(`Could not find columns "${CONFIG.COLS.NAME}" or "${CONFIG.COLS.DESCRIPTION}" in the active sheet.`);
+  if (nameIdx === -1) {
+    SpreadsheetApp.getUi().alert(`Could not find column "${CONFIG.COLS.NAME}" in the active sheet.`);
     return;
   }
   
@@ -67,9 +99,9 @@ function runTagging() {
   const skus = [];
   for (let i = 1; i < data.length; i++) {
     skus.push({
-      name: String(data[i][nameIdx]),
-      description: String(data[i][descIdx]),
-      category: catIdx !== -1 ? String(data[i][catIdx]) : ""
+      name: String(data[i][nameIdx] || ""),
+      description: descIdx !== -1 ? String(data[i][descIdx] || "") : "",
+      category: catIdx !== -1 ? String(data[i][catIdx] || "") : ""
     });
   }
   
@@ -95,7 +127,7 @@ function runTagging() {
   };
 
   const ui = SpreadsheetApp.getUi();
-  ui.showModelessDialog(HtmlService.createHtmlOutput("<b>Processing...</b><p>Check your local terminal for progress.</p>"), "Tagging SKUs");
+  // Removed the modeless dialog as requested so it doesn't get stuck.
 
   try {
     const options = {
@@ -112,10 +144,10 @@ function runTagging() {
       throw new Error(json.detail || "Server error");
     }
 
-    // 5. Write Results to New Tab
-    writeResultsToNewTab(ss, currentSheet.getName(), skus, json.results);
+    // 5. Write Results directly to active sheet
+    writeResultsToActiveSheet(currentSheet, json.results, gkOutIdx, btOutIdx, regionOutIdx);
     
-    ui.alert("Success! Check the 'Tagging Results' tab.");
+    ui.alert("Success! Tags applied to current sheet.");
     
   } catch (e) {
     ui.alert(`Error: ${e.message}`);
@@ -134,57 +166,67 @@ function getSheetColumn(ss, sheetName, colIndex) {
 
 /**
  * Helper to get BT->GK map as objects.
+ * Supports headers like "BasicType" and "GenericKeywords"
  */
 function getBtGkMap(ss, sheetName) {
   const sheet = ss.getSheetByName(sheetName);
   if (!sheet) return [];
   const data = sheet.getDataRange().getValues();
-  const headers = data[0].map(h => h.toLowerCase().trim());
+  const headers = data[0].map(h => h.toLowerCase().trim().replace(" ", ""));
+  
   const btIdx = headers.indexOf("basictype");
-  const gkIdx = headers.indexOf("generic keywords");
+  const gkIdx = headers.indexOf("generickeywords");
   
   if (btIdx === -1 || gkIdx === -1) return [];
   
   const results = [];
   for (let i = 1; i < data.length; i++) {
     results.push({
-      "basictype": String(data[i][btIdx]),
-      "generic keywords": String(data[i][gkIdx])
+      "BasicType": String(data[i][btIdx]),
+      "GenericKeywords": String(data[i][gkIdx])
     });
   }
   return results;
 }
 
 /**
- * Writes the results to a new tab.
+ * Writes the results directly into the active sheet and highlights low confidence cells.
  */
-function writeResultsToNewTab(ss, originalName, originalSkus, results) {
-  const newName = `Results_${originalName}_${new Date().getTime()}`.substring(0, 30);
-  let sheet = ss.insertSheet(newName);
-  
-  const headers = [
-    "Name", "Description", 
-    "Suggested GK", "GK Confidence", "GK Status",
-    "Suggested BT", "BT Confidence", "BT Status",
-    "Suggested Region", "Region Confidence", "Region Status"
-  ];
-  
-  const output = [headers];
+function writeResultsToActiveSheet(sheet, results, gkIdx, btIdx, regionIdx) {
+  // +1 because range indices in Apps Script are 1-based, but our arrays are 0-based
+  // +2 because data starts on row 2 (row 1 is headers)
   
   for (let i = 0; i < results.length; i++) {
     const res = results[i];
-    const sku = originalSkus[i];
-    output.push([
-      sku.name, sku.description,
-      res.suggested_gk, res.gk_confidence, res.gk_status,
-      res.suggested_bt, res.bt_confidence, res.bt_status,
-      res.suggested_region, res.region_confidence, res.region_status
-    ]);
+    const rowNum = i + 2;
+    
+    // Generic Keywords
+    const gkCell = sheet.getRange(rowNum, gkIdx + 1);
+    gkCell.setValue(res.suggested_gk);
+    if (res.gk_status === "LOW" || res.gk_status === "REVIEW") {
+      gkCell.setBackground("#FFF2CC"); // Light yellow
+    } else {
+      gkCell.setBackground(null); // Clear background if good
+    }
+    
+    // Basic Type
+    const btCell = sheet.getRange(rowNum, btIdx + 1);
+    btCell.setValue(res.suggested_bt);
+    if (res.bt_status === "LOW" || res.bt_status === "REVIEW") {
+      btCell.setBackground("#FFF2CC");
+    } else {
+      btCell.setBackground(null);
+    }
+    
+    // Region
+    const regionCell = sheet.getRange(rowNum, regionIdx + 1);
+    regionCell.setValue(res.suggested_region);
+    if (res.region_status === "LOW" || res.region_status === "REVIEW") {
+      regionCell.setBackground("#FFF2CC");
+    } else {
+      regionCell.setBackground(null);
+    }
   }
-  
-  sheet.getRange(1, 1, output.length, output[0].length).setValues(output);
-  sheet.setFrozenRows(1);
-  sheet.autoResizeColumns(1, headers.length);
 }
 
 function showInstructions() {
