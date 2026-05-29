@@ -9,9 +9,9 @@ import hashlib
 import time
 
 from config import (
-    COL_NAME, COL_DESCRIPTION, COL_CATEGORY,
+    COL_NAME, COL_DESCRIPTION, COL_INPUT_CATEGORY,
 )
-from loader import build_sku_query
+from loader import build_sku_query, load_descriptions
 from embedder import load_model, embed_dictionary, embed_queries
 from matcher import tag_all_skus, _build_bt_gk_index
 from classifier import ZeroShotClassifier
@@ -20,7 +20,7 @@ app = FastAPI(title="PickMe SKU Tagger API")
 
 # --- Persistent State ---
 MODEL = None
-CLASSIFIER = None
+CLASSIFIERS = {}
 EMBEDDINGS_CACHE = {}  # {dict_key: {"hash": str, "embeddings": np.ndarray, "keywords": list}}
 BT_GK_INDEX_CACHE = {"hash": "", "index": {}}
 
@@ -36,15 +36,19 @@ class TagRequest(BaseModel):
     skus: List[SKUInput]
     dict_gk: List[str]
     dict_bt: List[str]
-    dict_region: List[str]
+    dict_third_tag: List[str]
     bt_gk_map: List[Dict[str, str]] # List of {"BasicType": "...", "GenericKeywords": "..."}
+    domain: str = "food"
     api_key: str
 
 @app.on_event("startup")
 async def startup_event():
-    global MODEL, CLASSIFIER
+    global MODEL, CLASSIFIERS
     MODEL = load_model()
-    CLASSIFIER = ZeroShotClassifier(MODEL, cache_dir="cache")
+    CLASSIFIERS = {
+        "food": ZeroShotClassifier(MODEL, "food", load_descriptions("food"), cache_dir="cache", training_data_path="data/food/training_data.csv"),
+        "market": ZeroShotClassifier(MODEL, "market", load_descriptions("market"), cache_dir="cache", training_data_path="data/market/training_data.csv")
+    }
 
 def get_content_hash(data: List[str]) -> str:
     return hashlib.md5("".join(data).encode()).hexdigest()
@@ -58,14 +62,19 @@ async def tag_endpoint(req: TagRequest):
     if req.api_key != API_KEY:
         raise HTTPException(status_code=401, detail="Invalid API Key")
 
+    if req.domain not in CLASSIFIERS:
+        raise HTTPException(status_code=400, detail="Invalid domain")
+    
     start_time = time.time()
     global EMBEDDINGS_CACHE, BT_GK_INDEX_CACHE
+
+    classifier = CLASSIFIERS[req.domain]
 
     # 1. Process Dictionaries & Embeddings with memory caching
     dicts = {
         "gk": req.dict_gk,
         "bt": req.dict_bt,
-        "region": req.dict_region
+        "third_tag": req.dict_third_tag
     }
     
     dict_embeddings = {}
@@ -105,10 +114,10 @@ async def tag_endpoint(req: TagRequest):
         row = {
             COL_NAME: sku.name,
             COL_DESCRIPTION: sku.description,
-            COL_CATEGORY: sku.category
+            COL_INPUT_CATEGORY: sku.category
         }
         sku_data.append(row)
-        queries.append(build_sku_query(pd.Series(row), COL_NAME, COL_DESCRIPTION, COL_CATEGORY))
+        queries.append(build_sku_query(pd.Series(row), COL_NAME, COL_DESCRIPTION, COL_INPUT_CATEGORY))
 
     # 4. Embed SKU Queries
     query_embeddings = embed_queries(MODEL, queries)
@@ -123,7 +132,7 @@ async def tag_endpoint(req: TagRequest):
         sku_names, sku_categories,
         query_embeddings, dict_embeddings, dicts,
         bt_gk_index=bt_gk_index,
-        classifier=CLASSIFIER,
+        classifier=classifier,
         sku_descriptions=sku_descriptions # New param
     )
 

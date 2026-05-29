@@ -19,15 +19,21 @@ import time
 import pandas as pd
 from colorama import init, Fore, Style
 
+if sys.stdout.encoding != 'utf-8':
+    try:
+        sys.stdout.reconfigure(encoding='utf-8')
+    except Exception:
+        pass
+
 # ── Make sure src/ is on the path when running from project root ──
 sys.path.insert(0, os.path.dirname(__file__))
 
 from config import (
-    SKU_INPUT_PATH, OUTPUT_PATH,
-    COL_NAME, COL_DESCRIPTION, COL_CATEGORY,
-    COL_GK, COL_BT, COL_REGION,
+    get_sku_input_path, get_output_path, get_bt_gk_map_path, get_third_tag_name,
+    COL_NAME, COL_DESCRIPTION, COL_INPUT_CATEGORY,
+    COL_GK, COL_BT
 )
-from loader   import load_dictionaries, load_skus, build_sku_query, load_bt_gk_map, is_degenerate_name
+from loader   import load_dictionaries, load_skus, build_sku_query, load_bt_gk_map, is_degenerate_name, build_descriptions, build_umbrella_from_training
 from embedder import load_model, embed_dictionary, embed_queries
 from matcher  import tag_all_skus, _build_bt_gk_index
 from classifier import ZeroShotClassifier
@@ -52,22 +58,26 @@ def print_section(title: str):
 def print_summary(results: list[dict], elapsed: float):
     total = len(results)
 
+    domain = results[0].get("region_status") is not None if results else True
+    # Determine the status keys dynamically
+    status_key = "region_status" if any("region_status" in r for r in results) else "category_status"
+    
     fully_auto = sum(
         1 for r in results
         if r["gk_status"] == "AUTO"
         and r["bt_status"] == "AUTO"
-        and r["region_status"] == "AUTO"
+        and r.get(status_key) == "AUTO"
     )
 
     needs_review = sum(
         1 for r in results
-        if "LOW" not in (r["gk_status"], r["bt_status"], r["region_status"])
-        and "REVIEW" in (r["gk_status"], r["bt_status"], r["region_status"])
+        if "LOW" not in (r["gk_status"], r["bt_status"], r.get(status_key))
+        and "REVIEW" in (r["gk_status"], r["bt_status"], r.get(status_key))
     )
 
     needs_manual = sum(
         1 for r in results
-        if "LOW" in (r["gk_status"], r["bt_status"], r["region_status"])
+        if "LOW" in (r["gk_status"], r["bt_status"], r.get(status_key))
     )
 
     # Classifier mode breakdown
@@ -97,31 +107,63 @@ def print_summary(results: list[dict], elapsed: float):
 # ─────────────────────────────────────────────────────────────
 
 def main(args):
-    print_header()
+    # ── Optional cache wipe ────────────────────────────────────────
+    if args.clean:
+        import glob
+        removed = glob.glob(os.path.join("cache", "*.pkl"))
+        for f in removed:
+            try:
+                os.remove(f)
+            except OSError:
+                pass
+        if removed:
+            print(Fore.YELLOW + f"  --clean: removed {len(removed)} cached file(s) from cache/")
+        else:
+            print(Fore.YELLOW + "  --clean: cache already empty")
+
+    print(Fore.CYAN + Style.BRIGHT + f"\n╔══════════════════════════════════════╗")
+    print(Fore.CYAN + Style.BRIGHT +   f"║     PickMe {args.domain.capitalize():<4}  —  SKU Tagger       ║")
+    print(Fore.CYAN + Style.BRIGHT +   f"╚══════════════════════════════════════╝\n")
+
     start = time.time()
 
     # ── Step 1: Load dictionaries ──────────────────────────────
     print_section("Loading Dictionaries")
-    dicts = load_dictionaries()
+    dicts = load_dictionaries(args.domain)
+
+    # ── Step 2: Load BT→GK Map (needed for descriptions) ──────
     print_section("Loading BT→GK Map")
-    bt_gk_map   = load_bt_gk_map("data/bt_gk_map.csv")
+    bt_gk_map_path = get_bt_gk_map_path(args.domain)
+    bt_gk_map   = load_bt_gk_map(bt_gk_map_path)
     bt_gk_index = _build_bt_gk_index(bt_gk_map, dicts["gk"])
     print(f"  {len(bt_gk_index)} BTs mapped to constrained GK pools")
     for key, kws in dicts.items():
         print(f"  {key.upper():<8} {len(kws)} keywords")
 
-    # ── Step 2: Load embedding model ───────────────────────────
+    # ── Step 3: Build descriptions from CSV data ───────────────
+    print_section("Building Descriptions")
+    descriptions = build_descriptions(args.domain, bt_gk_map=bt_gk_map)
+    umbrella     = build_umbrella_from_training(args.domain)
+    descriptions["bt_to_gk_umbrella"] = umbrella
+    print(f"  {len(descriptions['bt_descriptions'])} BT descriptions built from CSV")
+    print(f"  {len(descriptions['third_tag_descriptions'])} third-tag labels loaded")
+    if umbrella:
+        print(f"  {len(umbrella)} BTs have mined umbrella GK tags")
+    else:
+        print(Fore.YELLOW + "  ⚠ No umbrella tags mined — training_data.csv may be absent or small")
+
+    # ── Step 4: Load embedding model ───────────────────────────
     print_section("Loading Embedding Model")
     model = load_model()
 
-    # ── Step 3: Load classifier ────────────────────────────────
+    # ── Step 5: Load classifier ────────────────────────────────
     # ZeroShotClassifier embeds BT/Region descriptions at startup (cached).
     # If data/training_data.csv exists, automatically trains a
     # LogisticRegression on top of bge-m3 embeddings instead.
     print_section("Loading Classifier")
-    classifier = ZeroShotClassifier(model, cache_dir="cache")
+    classifier = ZeroShotClassifier(model, domain=args.domain, descriptions=descriptions, cache_dir="cache", training_data_path=f"data/{args.domain}/training_data.csv")
 
-    # ── Step 4: Embed dictionaries (with caching) ──────────────
+    # ── Step 6: Embed dictionaries (with caching) ──────────────
     print_section("Embedding Dictionaries")
     dict_embeddings = {}
     for key, keywords in dicts.items():
@@ -130,16 +172,16 @@ def main(args):
             force_refresh=args.refresh
         )
 
-    # ── Step 5: Load SKUs ──────────────────────────────────────
+    # ── Step 7: Load SKUs ──────────────────────────────────────
     print_section("Loading SKUs")
-    input_path = args.input or SKU_INPUT_PATH
+    input_path = args.input or get_sku_input_path(args.domain)
     skus_df    = load_skus(input_path)
     print(f"  {len(skus_df)} SKUs loaded from: {input_path}")
 
-    # ── Step 6: Build enriched query strings ───────────────────
+    # ── Step 8: Build enriched query strings ───────────────────
     print_section("Building Queries")
     queries = [
-        build_sku_query(row, COL_NAME, COL_DESCRIPTION, COL_CATEGORY)
+        build_sku_query(row, COL_NAME, COL_DESCRIPTION, COL_INPUT_CATEGORY)
         for _, row in skus_df.iterrows()
     ]
 
@@ -166,7 +208,7 @@ def main(args):
     print("  Running classifier + similarity matching...")
 
     sku_names      = skus_df[COL_NAME].fillna("").astype(str).tolist()
-    sku_categories = skus_df[COL_CATEGORY].fillna("").astype(str).tolist()
+    sku_categories = skus_df[COL_INPUT_CATEGORY].fillna("").astype(str).tolist() if COL_INPUT_CATEGORY in skus_df.columns else [""] * len(sku_names)
     sku_descs      = skus_df[COL_DESCRIPTION].fillna("").astype(str).tolist() \
                      if COL_DESCRIPTION in skus_df.columns else [""] * len(sku_names)
 
@@ -184,7 +226,7 @@ def main(args):
     tags_df   = pd.DataFrame(tag_results)
     output_df = pd.concat([skus_df.reset_index(drop=True), tags_df], axis=1)
 
-    output_path = args.output or OUTPUT_PATH
+    output_path = args.output or get_output_path(args.domain)
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
     output_df.to_csv(output_path, index=False)
 
@@ -192,7 +234,8 @@ def main(args):
     print(f"\n  Output columns added:")
     print(f"    suggested_gk, gk_confidence, gk_status")
     print(f"    suggested_bt, bt_confidence, bt_status, bt_source")
-    print(f"    suggested_region, region_confidence, region_status, region_source")
+    third_name = get_third_tag_name(args.domain)
+    print(f"    suggested_{third_name.lower()}, {third_name.lower()}_confidence, {third_name.lower()}_status, {third_name.lower()}_source")
 
     # ── Summary ────────────────────────────────────────────────
     elapsed = time.time() - start
@@ -203,9 +246,9 @@ def main(args):
 
     # ── Training data hint ─────────────────────────────────────
     if not os.path.exists(classifier.TRAINING_DATA):
-        print(Fore.YELLOW + "  💡 Tip: Provide labeled training data to boost BT/Region accuracy.")
-        print(Fore.YELLOW + "     Save a CSV to data/training_data.csv with columns:")
-        print(Fore.YELLOW + "     Name, Description, Category, basictype, region")
+        print(Fore.YELLOW + f"  💡 Tip: Provide labeled training data to boost BT/{third_name} accuracy.")
+        print(Fore.YELLOW + f"     Save a CSV to {classifier.TRAINING_DATA} with columns:")
+        print(Fore.YELLOW + f"     Name, Description, Category, basictype, {third_name.lower()}")
         print(Fore.YELLOW + "     The classifier will auto-train on next run.\n")
 
 
@@ -216,6 +259,11 @@ def main(args):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="PickMe Food SKU Tagger")
     parser.add_argument(
+        "--clean",
+        action="store_true",
+        help="Delete all cached .pkl files in cache/ before running (fresh start)"
+    )
+    parser.add_argument(
         "--refresh",
         action="store_true",
         help="Force re-embed all dictionaries (use after adding new keywords)"
@@ -224,13 +272,20 @@ if __name__ == "__main__":
         "--input",
         type=str,
         default=None,
-        help="Path to input SKU CSV (default: data/skus.csv)"
+        help="Path to input SKU CSV (default: data/<domain>/skus.csv)"
     )
     parser.add_argument(
         "--output",
         type=str,
         default=None,
-        help="Path to write tagged output CSV (default: output/tagged_skus.csv)"
+        help="Path to write tagged output CSV (default: output/<domain>_tagged_skus.csv)"
+    )
+    parser.add_argument(
+        "--domain",
+        type=str,
+        choices=["food", "market"],
+        default="food",
+        help="Domain to run the tagger for (food or market)"
     )
     args = parser.parse_args()
     main(args)

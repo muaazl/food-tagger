@@ -4,19 +4,21 @@
 
 import os
 import pandas as pd
-from config import DICT_PATHS
+from collections import Counter
+from config import get_dict_paths
 
 
-def load_dictionaries() -> dict[str, list[str]]:
+def load_dictionaries(domain: str) -> dict[str, list[str]]:
     """
-    Load all three keyword dictionaries from their CSV files.
+    Load all three keyword dictionaries from their CSV files based on domain.
     Each CSV has one keyword per row with no header.
-    Returns a dict: { "gk": [...], "bt": [...], "region": [...] }
+    Returns a dict: { "gk": [...], "bt": [...], "region"/"category": [...] }
     Raises FileNotFoundError with a clear message if any file is missing.
     """
     dicts = {}
+    dict_paths = get_dict_paths(domain)
 
-    for key, path in DICT_PATHS.items():
+    for key, path in dict_paths.items():
         if not os.path.exists(path):
             raise FileNotFoundError(
                 f"Dictionary file not found: '{path}'\n"
@@ -122,5 +124,115 @@ def load_bt_gk_map(path: str) -> dict[str, list[str]]:
             continue
         result[bt] = [k.strip() for k in gks.split(',') if k.strip()]
 
-    print(f"  Loaded BT→GK map: {len(result)} BT entries")
+    print(f"  Loaded BT->GK map: {len(result)} BT entries")
     return result
+
+def build_descriptions(domain: str, bt_gk_map: dict = None) -> dict:
+    """
+    Builds BT and third-tag descriptions purely from CSV data.
+    No hardcoded JSON files required.
+
+    BT descriptions: '<BT name>: keyword1, keyword2, ...' (using bt_gk_map).
+                     Falls back to BT name alone if the map has no keywords.
+    Third-tag descriptions: label name used as-is (region/category names are
+                            self-descriptive enough for zero-shot similarity).
+    Third-tag overrides: empty — overrides were hand-tuned quirks that the
+                         trained classifier no longer needs.
+    bt_to_gk_umbrella: empty here — populated by build_umbrella_from_training()
+                       and merged in main.py after the map is built.
+    """
+    base_dir = os.path.join("data", domain)
+
+    # ── BT descriptions ───────────────────────────────────────────
+    bt_descriptions = {}
+    bt_csv = os.path.join(base_dir, "dict_bt.csv")
+    if os.path.exists(bt_csv):
+        df_bt = pd.read_csv(bt_csv, header=None, dtype=str)
+        bt_labels = df_bt.iloc[:, 0].dropna().str.strip().tolist()
+        bt_labels = [b for b in bt_labels if b]
+        for bt in bt_labels:
+            if bt_gk_map:
+                keywords = bt_gk_map.get(bt, [])[:8]
+                bt_descriptions[bt] = f"{bt}: {', '.join(keywords)}" if keywords else bt
+            else:
+                bt_descriptions[bt] = bt
+
+    # ── Third-tag descriptions ────────────────────────────────────
+    third_tag_descriptions = {}
+    third_tag_key = "region" if domain == "food" else "category"
+    third_tag_csv = os.path.join(base_dir, f"dict_{third_tag_key}.csv")
+    if os.path.exists(third_tag_csv):
+        df_tt = pd.read_csv(third_tag_csv, header=None, dtype=str)
+        tt_labels = df_tt.iloc[:, 0].dropna().str.strip().tolist()
+        for label in tt_labels:
+            if label:
+                third_tag_descriptions[label] = label
+
+    return {
+        "bt_descriptions":       bt_descriptions,
+        "third_tag_descriptions": third_tag_descriptions,
+        "third_tag_overrides":   {},   # no more hand-coded overrides
+        "bt_to_gk_umbrella":     {},   # filled by build_umbrella_from_training()
+    }
+
+
+def build_umbrella_from_training(domain: str, threshold: float = 0.60) -> dict:
+    """
+    Mines training_data.csv to discover which GK tags reliably co-occur
+    with each BT (frequency >= threshold across all SKUs with that BT).
+    These become the "guaranteed" umbrella tags, replacing the hardcoded
+    bt_to_gk_umbrella.json.
+
+    Example: if 95% of 'Iced Coffee' SKUs carry the GK tag 'Beverage',
+    it is emitted as an umbrella tag for every new Iced Coffee SKU.
+
+    Returns {} if training data does not exist yet (zero-shot fallback).
+    """
+    training_path = os.path.join("data", domain, "training_data.csv")
+    if not os.path.exists(training_path):
+        return {}
+
+    try:
+        df = pd.read_csv(training_path, dtype=str).fillna("")
+
+        if "basictype" not in df.columns or "Generic keywords" not in df.columns:
+            return {}
+
+        df = df[
+            (df["basictype"].str.strip() != "") &
+            (df["Generic keywords"].str.strip() != "")
+        ].copy()
+
+        umbrella: dict[str, list[str]] = {}
+
+        for bt, group in df.groupby("basictype"):
+            bt = bt.strip()
+            n = len(group)
+            if n < 5:          # need at least 5 examples to be meaningful
+                continue
+
+            tag_counts: Counter = Counter()
+            for tags_str in group["Generic keywords"]:
+                for tag in tags_str.split(","):
+                    tag = tag.strip()
+                    if tag:
+                        tag_counts[tag] += 1
+
+            # Tags that appear in >= threshold fraction of SKUs for this BT
+            common = [
+                tag for tag, cnt in tag_counts.items()
+                if cnt / n >= threshold
+            ]
+            # Sort by descending frequency so the most reliable tag comes first
+            common.sort(key=lambda t: -tag_counts[t])
+
+            if common:
+                umbrella[bt] = common
+
+        print(f"  [Umbrella] Mined umbrella tags for {len(umbrella)} BTs "
+              f"from {len(df)} training rows (threshold={threshold:.0%})")
+        return umbrella
+
+    except Exception as e:
+        print(f"  ⚠ build_umbrella_from_training failed: {e}")
+        return {}

@@ -173,12 +173,12 @@ def _specificity_filter(sku_name: str, tags: list[str], bt: str) -> list[str]:
 #  BT matching
 # ─────────────────────────────────────────────────────────────
 
-def match_bt(sku_name, description, classifier) -> tuple[str, float, str]:
+def match_bt(vec, classifier) -> tuple[str, float, str]:
     """
-    Uses the ZeroShotClassifier to predict BT.
+    Uses the ZeroShotClassifier to predict BT using precomputed vector.
     Falls back to empty string if confidence is below REVIEW_THRESHOLD.
     """
-    bt_tag, confidence, source = classifier.predict_bt(sku_name, description)
+    bt_tag, confidence, source = classifier.predict_bt(vec)
 
     # For zero-shot mode, scores are cosine similarities — apply threshold
     if source == "zero-shot" and confidence < REVIEW_THRESHOLD:
@@ -188,12 +188,12 @@ def match_bt(sku_name, description, classifier) -> tuple[str, float, str]:
 
 
 # ─────────────────────────────────────────────────────────────
-#  Region matching
+#  Third Tag matching
 # ─────────────────────────────────────────────────────────────
 
-def match_region(sku_name, description, category, classifier) -> tuple[str, float, str]:
-    """Uses the ZeroShotClassifier (with overrides) to predict Region."""
-    return classifier.predict_region(sku_name, description, category)
+def match_third_tag(vec, sku_name, description, classifier) -> tuple[str, float, str]:
+    """Uses the ZeroShotClassifier (with overrides) to predict Third Tag."""
+    return classifier.predict_third_tag(vec, sku_name, description)
 
 
 # ─────────────────────────────────────────────────────────────
@@ -205,24 +205,32 @@ def match_gk(sku_name, description, category, query_vec, dict_embeddings, dict_k
     """
     GK matching — three layers merged in priority order:
       1. Umbrella/category tags from BT  (Beverage, Desserts, Short Eats…)
-      2. Keyword intersection from SKU name within BT pool
-      3. Semantic similarity within BT pool, filtered for specificity
+      2. Trained classifier predictions (if model was trained on GK)
+      3. Keyword intersection from SKU name within BT pool
+      4. Semantic similarity within BT pool, filtered for specificity
     """
     pool_emb, pool_kw = _get_pool(bt, bt_gk_index, dict_embeddings, dict_keywords)
 
     guaranteed   = classifier.get_guaranteed_gk(bt)
+    
+    # Run the trained classifier if available
+    trained_gk, trained_conf, source = classifier.predict_gk(query_vec)
+    
     intersected  = _intersect_gk(sku_name, pool_kw, bt)
     semantic_raw, conf = _semantic_multi(query_vec, pool_emb, pool_kw)
     semantic     = _specificity_filter(sku_name, semantic_raw, bt)
 
+    # Overall confidence logic: if trained, use that. Otherwise use semantic conf.
+    final_conf = trained_conf if source == "trained" else conf
+
     seen, merged = set(), []
-    for tag in guaranteed + intersected + semantic:
+    for tag in guaranteed + trained_gk + intersected + semantic:
         key = tag.lower().strip()
         if key not in seen:
             seen.add(key)
             merged.append(tag)
 
-    return merged[:GK_MAX_TAGS + 4], conf
+    return merged[:GK_MAX_TAGS + 4], final_conf
 
 
 # ─────────────────────────────────────────────────────────────
@@ -232,6 +240,7 @@ def match_gk(sku_name, description, category, query_vec, dict_embeddings, dict_k
 def tag_all_skus(sku_names, sku_categories, query_embeddings,
                  dict_embeddings, dict_keywords, bt_gk_index: dict,
                  classifier, sku_descriptions=None):
+    from config import get_third_tag_name
     results = []
     if sku_descriptions is None:
         sku_descriptions = [""] * len(sku_names)
@@ -241,7 +250,7 @@ def tag_all_skus(sku_names, sku_categories, query_embeddings,
         desc     = sku_descriptions[i]
         category = sku_categories[i]
 
-        bt_tag, bt_conf, bt_source = match_bt(name, desc, classifier)
+        bt_tag, bt_conf, bt_source = match_bt(qvec, classifier)
 
         gk_tags, gk_conf = match_gk(
             name, desc, category, qvec,
@@ -250,11 +259,17 @@ def tag_all_skus(sku_names, sku_categories, query_embeddings,
             classifier=classifier,
         )
 
-        region_tag, region_conf, region_source = match_region(
-            name, desc, category, classifier
+        third_tag_name, third_tag_conf, third_tag_source = match_third_tag(
+            qvec, name, desc, classifier
         )
 
-        results.append({
+        domain = classifier.domain
+        tag_key    = "suggested_region" if domain == "food" else "suggested_category"
+        conf_key   = "region_confidence" if domain == "food" else "category_confidence"
+        status_key = "region_status" if domain == "food" else "category_status"
+        source_key = "region_source" if domain == "food" else "category_source"
+
+        res = {
             "suggested_gk":      ", ".join(gk_tags),
             "gk_confidence":     round(gk_conf, 3),
             "gk_status":         get_status(gk_conf, bool(gk_tags)),
@@ -262,9 +277,10 @@ def tag_all_skus(sku_names, sku_categories, query_embeddings,
             "bt_confidence":     round(bt_conf, 3),
             "bt_status":         get_status(bt_conf, bool(bt_tag), bt_source),
             "bt_source":         bt_source,
-            "suggested_region":  region_tag,
-            "region_confidence": round(region_conf, 3),
-            "region_status":     get_status(region_conf, bool(region_tag), region_source),
-            "region_source":     region_source,
-        })
+            tag_key:             third_tag_name,
+            conf_key:            round(third_tag_conf, 3),
+            status_key:          get_status(third_tag_conf, bool(third_tag_name), third_tag_source),
+            source_key:          third_tag_source,
+        }
+        results.append(res)
     return results

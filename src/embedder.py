@@ -11,7 +11,7 @@ import hashlib
 import joblib
 import numpy as np
 from sentence_transformers import SentenceTransformer
-from config import MODEL_NAME, CACHE_DIR, DICT_PATHS
+from config import MODEL_NAME, CACHE_DIR
 
 
 def _cache_path(dict_key: str) -> str:

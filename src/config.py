@@ -3,17 +3,36 @@
 #  Fill in the paths below before running.
 # ─────────────────────────────────────────────────────────────
 
-# ── Dictionary CSV paths (exported from Google Sheet tabs) ──
-# Each file: one keyword per row, no header row
-DICT_PATHS = {
-    "gk":     "data/dict_gk.csv",      # Generic Keywords  (~2000 entries)
-    "bt":     "data/dict_bt.csv",      # Basic Type        (~900 entries)
-    "region": "data/dict_region.csv",  # Region            (~20 entries)
-}
+import os
 
-# ── Input / Output ───────────────────────────────────────────
-SKU_INPUT_PATH = "data/skus.csv"       # CSV exported from portal
-OUTPUT_PATH    = "output/tagged_skus.csv"
+# ── Paths ──────────────────────────────────────────────────
+def get_data_dir(domain: str) -> str:
+    return os.path.join("data", domain)
+
+def get_dict_paths(domain: str) -> dict[str, str]:
+    base = get_data_dir(domain)
+    paths = {
+        "gk": os.path.join(base, "dict_gk.csv"),
+        "bt": os.path.join(base, "dict_bt.csv"),
+    }
+    if domain == "food":
+        paths["region"] = os.path.join(base, "dict_region.csv")
+    elif domain == "market":
+        paths["category"] = os.path.join(base, "dict_category.csv")
+    return paths
+
+def get_sku_input_path(domain: str) -> str:
+    return os.path.join(get_data_dir(domain), "skus.csv")
+
+def get_output_path(domain: str) -> str:
+    return os.path.join("output", f"{domain}_tagged_skus.csv")
+
+def get_training_data_path(domain: str) -> str:
+    return os.path.join(get_data_dir(domain), "training_data.csv")
+
+def get_bt_gk_map_path(domain: str) -> str:
+    return os.path.join(get_data_dir(domain), "bt_gk_map.csv")
+
 
 # ── Embedding model ──────────────────────────────────────────
 # all-mpnet-base-v2: significantly better English accuracy than
@@ -45,10 +64,15 @@ GK_MAX_TAGS  = 4      # position analysis shows correct tags are in
 # Adjust if portal exports with different casing
 COL_NAME        = "Name"
 COL_DESCRIPTION = "Description"
-COL_CATEGORY    = "Category"      # seller category (unreliable but still useful signal)
+COL_INPUT_CATEGORY = "Category"      # seller category (unreliable but still useful signal)
 COL_GK          = "Generic keywords"
 COL_BT          = "basictype"
-COL_REGION      = "region"
+
+def get_third_tag_col(domain: str) -> str:
+    return "region" if domain == "food" else "category"
+
+def get_third_tag_name(domain: str) -> str:
+    return "Region" if domain == "food" else "Category"
 
 GK_NEAR_DUPLICATE_THRESHOLD = 0.85  # was 0.90 — bge-m3 scores slightly lower
 GK_REDUNDANCY_THRESHOLD     = 0.85  # was 0.82 — tighter to cut same-BT variants
