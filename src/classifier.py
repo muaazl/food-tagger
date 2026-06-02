@@ -112,7 +112,7 @@ class ZeroShotClassifier:
             from sklearn.preprocessing import LabelEncoder, MultiLabelBinarizer
             from sklearn.multiclass import OneVsRestClassifier
 
-            cache_file = os.path.join(self.cache_dir, f"classifier_sklearn_{self.domain}.pkl")
+            cache_file = os.path.join(self.cache_dir, f"{self.domain}_classifier_model.pkl")
 
             # Always load from cache if it exists to avoid retraining unless explicitly wiped (e.g. via --clean)
             if os.path.exists(cache_file):
@@ -159,10 +159,8 @@ class ZeroShotClassifier:
             print(f"  [Classifier] Training on {len(df)} labeled SKUs...")
             
             # Optimization: Use centralized cached embedding function
-            # This avoids duplicating embedding logic and re-uses any SKUs
-            # already embedded during inference or previous training runs.
             from embedder import embed_queries
-            X = embed_queries(self.model, queries, cache_key=f"training_{self.domain}")
+            X = embed_queries(self.model, queries, domain=self.domain, cache_key="training_queries")
 
             # ── BT classifier ──────────────────────────────────
             # NOTE: class_weight="balanced" is intentionally NOT used here.
