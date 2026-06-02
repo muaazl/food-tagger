@@ -158,30 +158,11 @@ class ZeroShotClassifier:
 
             print(f"  [Classifier] Training on {len(df)} labeled SKUs...")
             
-            # Load or initialize SKU query embeddings cache
-            emb_cache_file = os.path.join(self.cache_dir, f"sku_embeddings_{self.domain}.pkl")
-            emb_cache = {}
-            if os.path.exists(emb_cache_file):
-                try:
-                    emb_cache = joblib.load(emb_cache_file)
-                except Exception:
-                    pass
-
-            # Only encode queries that are not in the query embedding cache
-            queries_to_encode = list(set(q for q in queries if q not in emb_cache))
-            if queries_to_encode:
-                print(f"  [Classifier] Encoding {len(queries_to_encode)} new training query embeddings...")
-                new_embs = self.model.encode(
-                    queries_to_encode,
-                    normalize_embeddings=True,
-                    convert_to_numpy=True,
-                    show_progress_bar=True,
-                )
-                for q, emb in zip(queries_to_encode, new_embs):
-                    emb_cache[q] = emb
-                joblib.dump(emb_cache, emb_cache_file)
-
-            X = np.array([emb_cache[q] for q in queries])
+            # Optimization: Use centralized cached embedding function
+            # This avoids duplicating embedding logic and re-uses any SKUs
+            # already embedded during inference or previous training runs.
+            from embedder import embed_queries
+            X = embed_queries(self.model, queries, cache_key=f"training_{self.domain}")
 
             # ── BT classifier ──────────────────────────────────
             # NOTE: class_weight="balanced" is intentionally NOT used here.

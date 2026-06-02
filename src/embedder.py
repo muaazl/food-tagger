@@ -82,16 +82,43 @@ def embed_dictionary(
     return embeddings
 
 
-def embed_queries(model: SentenceTransformer, queries: list[str]) -> np.ndarray:
+def embed_queries(model: SentenceTransformer, queries: list[str], cache_key: str = "sku_queries") -> np.ndarray:
     """
-    Batch-encode all SKU query strings at once.
-    Much faster than encoding one-by-one.
-    Returns a 2D numpy array of shape (n_skus, embedding_dim).
+    Batch-encode SKU query strings with persistent disk caching.
+    Only encodes unique queries that aren't already in the cache.
+    Much faster for repeated runs or overlapping datasets.
     """
-    return model.encode(
-        queries,
-        batch_size=64,
-        show_progress_bar=True,
-        convert_to_numpy=True,
-        normalize_embeddings=True,   # must match how dict embeddings were encoded
-    )
+    os.makedirs(CACHE_DIR, exist_ok=True)
+    cache_file = os.path.join(CACHE_DIR, f"embeddings_{cache_key}.pkl")
+
+    # Load existing cache
+    cache = {}
+    if os.path.exists(cache_file):
+        try:
+            cache = joblib.load(cache_file)
+        except Exception:
+            pass
+
+    # Identify unique queries and which ones need encoding
+    unique_queries = list(set(queries))
+    needed = [q for q in unique_queries if q not in cache]
+
+    if needed:
+        print(f"  [{cache_key.upper()}] Encoding {len(needed)} new unique queries...")
+        new_embs = model.encode(
+            needed,
+            batch_size=64,
+            show_progress_bar=True,
+            convert_to_numpy=True,
+            normalize_embeddings=True,
+        )
+        for q, emb in zip(needed, new_embs):
+            cache[q] = emb
+
+        # Save updated cache
+        joblib.dump(cache, cache_file)
+        print(f"  [{cache_key.upper()}] Updated cache with {len(needed)} new embeddings.")
+
+    # Build final array in the original order
+    # Optimization: using a list comprehension + np.array is efficient for this scale
+    return np.array([cache[q] for q in queries])

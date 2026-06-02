@@ -1,3 +1,11 @@
 /.venv
 /cache
 /walkthrough.md
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Test artifacts
+verify_cache.py
