@@ -5,6 +5,10 @@
 import numpy as np
 from config import AUTO_THRESHOLD, REVIEW_THRESHOLD, GK_MIN_SCORE, GK_MAX_TAGS
 
+# Shared stop words for keyword matching and filtering
+STOP_WORDS = {'a', 'an', 'the', 'and', 'with', 'for', 'of'}
+_NORM_TRANS = str.maketrans("-&", "  ", "'")
+
 
 def get_status(confidence, has_tags, source=""):
     if not has_tags:
@@ -28,36 +32,38 @@ def get_status(confidence, has_tags, source=""):
 
 
 def _normalise(text: str) -> str:
-    return text.lower().replace('-', ' ').replace('&', ' ').replace("'", '')
+    return text.lower().translate(_NORM_TRANS)
 
 
 def _get_pool(bt: str, bt_gk_index: dict, dict_embeddings: np.ndarray,
-              dict_keywords: list[str]) -> tuple[np.ndarray, list[str]]:
+              dict_keywords: list[str], dict_word_sets: list[set]) -> tuple[np.ndarray, list[str], list[set]]:
     """
-    Return the constrained embedding matrix and keyword list for this BT.
+    Return the constrained embedding matrix, keyword list, and word sets for this BT.
     Falls back to the full GK dict if BT has no mapping entry.
     """
     bt_lower = bt.strip().lower()
-    matched_bt = next((k for k in bt_gk_index if k.strip().lower() == bt_lower), None)
+    # Optimization: O(1) lookup instead of linear search
+    indices = bt_gk_index.get(bt_lower)
 
-    if matched_bt and bt_gk_index[matched_bt]:
-        indices  = bt_gk_index[matched_bt]
+    if indices:
         pool_emb = dict_embeddings[indices]
         pool_kw  = [dict_keywords[i] for i in indices]
-        return pool_emb, pool_kw
+        pool_ws  = [dict_word_sets[i] for i in indices]
+        return pool_emb, pool_kw, pool_ws
 
-    return dict_embeddings, dict_keywords
+    return dict_embeddings, dict_keywords, dict_word_sets
 
 
 def _build_bt_gk_index(bt_gk_map: dict, gk_keywords: list[str]) -> dict[str, list[int]]:
     """
-    Pre-compute {bt: [indices into full GK keyword list]}.
+    Pre-compute {bt_lower: [indices into full GK keyword list]}.
     Keywords in the map but not in the GK dict are warned and skipped.
     Call this once after loading dictionaries.
     """
     kw_to_idx     = {kw.strip().lower(): i for i, kw in enumerate(gk_keywords)}
     index         = {}
     missing_total = 0
+    missing_samples = []
 
     for bt, keywords in bt_gk_map.items():
         indices, missing = [], []
@@ -67,31 +73,32 @@ def _build_bt_gk_index(bt_gk_map: dict, gk_keywords: list[str]) -> dict[str, lis
                 indices.append(idx)
             else:
                 missing.append(kw)
-        index[bt] = indices
+        # Optimization: Normalize key for O(1) lookup later
+        index[bt.strip().lower()] = indices
         if missing:
             missing_total += len(missing)
-            print(f"  ⚠ BT '{bt}': keywords not in GK dict → {missing}")
+            if len(missing_samples) < 5:
+                missing_samples.append(f"BT '{bt}': {missing}")
 
     if missing_total:
-        print(f"  Total missing from GK dict: {missing_total} "
-              f"(add them to dict_gk.csv or fix spelling)")
+        print(f"  ⚠ {missing_total} keywords in BT->GK map not found in GK dictionary.")
+        print(f"    Examples:")
+        for sample in missing_samples:
+            print(f"      - {sample}")
+        print(f"    (Add them to dict_gk.csv or fix spelling)")
     return index
 
 
-def _intersect_gk(sku_name: str, pool_keywords: list[str], bt: str) -> list[str]:
+def _intersect_gk(sku_name_words: set, pool_keywords: list[str], pool_word_sets: list[set], bt_words: set) -> list[str]:
     """
     Find pool keywords where every significant word appears in the SKU name.
     Subset deduplication: if keyword A's words are a strict subset of
     keyword B's words AND A doesn't contain the BT word, drop A.
     """
-    STOP = {'a', 'an', 'the', 'and', 'with', 'for', 'of'}
-    name_words = set(_normalise(sku_name).split())
-    bt_words   = set(_normalise(bt).split()) if bt else set()
-
     matched, matched_sets = [], []
-    for kw in pool_keywords:
-        kw_words = {w for w in _normalise(kw).split() if w not in STOP}
-        if len(kw_words) >= 2 and kw_words.issubset(name_words):
+    for kw, kw_words in zip(pool_keywords, pool_word_sets):
+        # Optimization: use pre-calculated word sets and set intersection
+        if len(kw_words) >= 2 and kw_words.issubset(sku_name_words):
             matched.append(kw)
             matched_sets.append(kw_words)
 
@@ -115,7 +122,7 @@ def _semantic_single(query_vec, dict_embeddings, dict_keywords):
     return tag, score
 
 
-def _semantic_multi(query_vec, pool_emb: np.ndarray, pool_kw: list[str]) -> tuple[list[str], float]:
+def _semantic_multi(query_vec, pool_emb: np.ndarray, pool_kw: list[str], pool_ws: list[set]) -> tuple[list[str], list[set], float]:
     """
     Semantic search within the constrained BT pool.
     Near-duplicate filter (0.90) and redundancy filter (0.85) still apply.
@@ -124,46 +131,63 @@ def _semantic_multi(query_vec, pool_emb: np.ndarray, pool_kw: list[str]) -> tupl
     qualifying = np.where(scores >= GK_MIN_SCORE)[0]
 
     if len(qualifying) == 0:
-        top = np.argsort(scores)[::-1][:3]
-        return [pool_kw[i] for i in top], float(np.mean(scores[top]))
+        # Optimization: argpartition is faster than full sort if we only need top 3
+        if len(scores) > 3:
+            top = np.argpartition(scores, -3)[-3:]
+            top = top[np.argsort(scores[top])[::-1]]
+        else:
+            top = np.argsort(scores)[::-1]
+        return [pool_kw[i] for i in top], [pool_ws[i] for i in top], float(np.mean(scores[top]))
 
+    # Near-duplicate filter (0.90)
     filtered = np.array([i for i in qualifying if scores[i] < 0.90])
     if len(filtered) == 0:
         filtered = qualifying
 
+    # Optimization: sort only the qualifying indices
     sorted_idx = filtered[np.argsort(scores[filtered])[::-1]]
 
-    selected, selected_vecs = [], []
+    selected, selected_indices = [], []
+    selected_vecs = []
     for idx in sorted_idx:
         if len(selected) >= GK_MAX_TAGS:
             break
         vec = pool_emb[idx]
-        if selected_vecs and np.max(np.array(selected_vecs) @ vec) >= 0.85:
+        # Optimization: use simple loop for redundancy check to avoid np.array overhead
+        # for very small number of tags (GK_MAX_TAGS is typically 4)
+        is_redundant = False
+        for svec in selected_vecs:
+            if svec @ vec >= 0.85:
+                is_redundant = True
+                break
+        if is_redundant:
             continue
-        selected.append(idx)
+
+        selected.append(pool_kw[idx])
+        selected_indices.append(idx)
         selected_vecs.append(vec)
 
     if not selected:
-        selected = list(sorted_idx[:GK_MAX_TAGS])
+        for idx in sorted_idx[:GK_MAX_TAGS]:
+            selected.append(pool_kw[idx])
+            selected_indices.append(idx)
 
-    return [pool_kw[i] for i in selected], float(np.mean(scores[selected]))
+    return selected, [pool_ws[i] for i in selected_indices], float(np.mean(scores[selected_indices]))
 
 
-def _specificity_filter(sku_name: str, tags: list[str], bt: str) -> list[str]:
+def _specificity_filter(sku_name_words: set, tags: list[str], tag_word_sets: list[set], bt_words: set) -> list[str]:
     """
     Reject any tag where a specific word (not a BT word, not a stop word)
     does not appear in the SKU name.
     Stops "Orange Juice" leaking into "Avocado Juice" results etc.
     """
-    STOP       = {'a', 'an', 'the', 'and', 'with', 'for', 'of', '&', '-'}
-    name_words = set(_normalise(sku_name).split())
-    bt_words   = set(_normalise(bt).split()) if bt else set()
-    skip       = STOP | bt_words
+    skip = STOP_WORDS | bt_words
 
     kept = []
-    for tag in tags:
-        specific = set(_normalise(tag).split()) - skip
-        if any(w not in name_words for w in specific):
+    for tag, ws in zip(tags, tag_word_sets):
+        # Optimization: use pre-calculated word sets
+        specific = ws - skip
+        if any(w not in sku_name_words for w in specific):
             continue
         kept.append(tag)
     return kept
@@ -203,7 +227,8 @@ def match_third_tag(vec, sku_name, description, classifier) -> tuple[str, float,
 # ─────────────────────────────────────────────────────────────
 
 def match_gk(sku_name, description, category, query_vec, dict_embeddings, dict_keywords,
-             bt: str, bt_gk_index: dict, classifier) -> tuple[list[str], float]:
+             bt: str, bt_words: set, bt_gk_index: dict, classifier,
+             gk_word_sets: list[set], sku_name_words: set) -> tuple[list[str], float]:
     """
     GK matching — three layers merged in priority order:
       1. Umbrella/category tags from BT  (Beverage, Desserts, Short Eats…)
@@ -211,16 +236,16 @@ def match_gk(sku_name, description, category, query_vec, dict_embeddings, dict_k
       3. Keyword intersection from SKU name within BT pool
       4. Semantic similarity within BT pool, filtered for specificity
     """
-    pool_emb, pool_kw = _get_pool(bt, bt_gk_index, dict_embeddings, dict_keywords)
+    pool_emb, pool_kw, pool_ws = _get_pool(bt, bt_gk_index, dict_embeddings, dict_keywords, gk_word_sets)
 
     guaranteed   = classifier.get_guaranteed_gk(bt)
     
     # Run the trained classifier if available
     trained_gk, trained_conf, source = classifier.predict_gk(query_vec)
     
-    intersected  = _intersect_gk(sku_name, pool_kw, bt)
-    semantic_raw, conf = _semantic_multi(query_vec, pool_emb, pool_kw)
-    semantic     = _specificity_filter(sku_name, semantic_raw, bt)
+    intersected  = _intersect_gk(sku_name_words, pool_kw, pool_ws, bt_words)
+    semantic_raw, semantic_ws, conf = _semantic_multi(query_vec, pool_emb, pool_kw, pool_ws)
+    semantic     = _specificity_filter(sku_name_words, semantic_raw, semantic_ws, bt_words)
 
     # Overall confidence logic: if trained, use that. Otherwise use semantic conf.
     final_conf = trained_conf if source == "trained" else conf
@@ -247,18 +272,38 @@ def tag_all_skus(sku_names, sku_categories, query_embeddings,
     if sku_descriptions is None:
         sku_descriptions = [""] * len(sku_names)
 
+    # Pre-calculate GK word sets for faster intersection matching
+    gk_keywords = dict_keywords.get("gk", [])
+    gk_word_sets = [
+        {w for w in _normalise(kw).split() if w not in STOP_WORDS}
+        for kw in gk_keywords
+    ]
+
+    # Pre-calculate BT word sets for lookup
+    bt_keywords = dict_keywords.get("bt", [])
+    bt_word_sets_mapped = {
+        bt.strip().lower(): set(_normalise(bt).split()) for bt in bt_keywords
+    }
+    bt_word_sets_mapped[""] = set()
+
     for i, qvec in enumerate(query_embeddings):
         name     = sku_names[i]
         desc     = sku_descriptions[i]
         category = sku_categories[i]
 
+        sku_name_words = set(_normalise(name).split())
+
         bt_tag, bt_conf, bt_source = match_bt(qvec, classifier)
+        bt_tag_lower = bt_tag.strip().lower()
+        bt_words = bt_word_sets_mapped.get(bt_tag_lower, set())
 
         gk_tags, gk_conf = match_gk(
             name, desc, category, qvec,
             dict_embeddings["gk"], dict_keywords["gk"],
-            bt=bt_tag, bt_gk_index=bt_gk_index,
+            bt=bt_tag_lower, bt_words=bt_words, bt_gk_index=bt_gk_index,
             classifier=classifier,
+            gk_word_sets=gk_word_sets,
+            sku_name_words=sku_name_words
         )
 
         third_tag_name, third_tag_conf, third_tag_source = match_third_tag(
