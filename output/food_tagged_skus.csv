@@ -1,0 +1,88 @@
+Name,RefID,Description,Price,Category,Individually Sellable,Brands,Categories,Generic keywords,Promotions,Special Properties and Ingredients,Uncategrized,basictype,dietarypreference,foodstate,mealtime,other,region,suggested_gk,gk_confidence,gk_status,suggested_bt,bt_confidence,bt_status,bt_source,suggested_region,region_confidence,region_status,region_source
+Fish Patty,1,,127.760000,SAVOURY,Yes,,,,,,,,,,,,,"Short Eats, Patties, Patty, Fish Patty",0.738,AUTO,Patty,0.566,REVIEW,zero-shot,,0.317,LOW,zero-shot
+Chicken Roll,2,,166.090000,SAVOURY,Yes,,,,,,,,,,,,,Chicken Roll,0.722,AUTO,Salad Roll,0.664,REVIEW,zero-shot,,0.35,LOW,zero-shot
+Egg & Fish Roll,3,,255.520000,SAVOURY,Yes,,,,,,,,,,,,,"Egg Roll, Fish Roll",0.685,REVIEW,Salad Roll,0.611,REVIEW,zero-shot,,0.322,LOW,zero-shot
+Fish Roll,4,,204.420000,SAVOURY,Yes,,,,,,,,,,,,,Fish Roll,0.707,REVIEW,Salad Roll,0.668,REVIEW,zero-shot,,0.313,LOW,zero-shot
+Chicken Rotty,5,,281.070000,SAVOURY,Yes,,,,,,,,,,,,,Chicken Roti,0.676,REVIEW,Stuffed Roti,0.596,REVIEW,zero-shot,,0.352,LOW,zero-shot
+Veg Roll,6,,229.970000,SAVOURY,Yes,,,,,,,,,,,,,,0.677,LOW,Salad Roll,0.666,REVIEW,zero-shot,,0.322,LOW,zero-shot
+Veg Roti,7,,204.420000,SAVOURY,Yes,,,,,,,,,,,,,Roti,0.695,REVIEW,Stuffed Roti,0.662,REVIEW,zero-shot,,0.321,LOW,zero-shot
+Fish Roti,8,,242.750000,SAVOURY,Yes,,,,,,,,,,,,,"Fish Roti, Roti",0.729,AUTO,Stuffed Roti,0.684,REVIEW,zero-shot,,0.335,LOW,zero-shot
+Chicken Cornish,9,,229.970000,SAVOURY,Yes,,,,,,,,,,,,,"Croissant, Bakery, Chicken Croissant",0.5,REVIEW,Savoury Croissant,0.568,REVIEW,zero-shot,,0.331,LOW,zero-shot
+Veg Patty,10,,166.090000,SAVOURY,Yes,,,,,,,,,,,,,,0.702,LOW,Savoury Cupcake,0.561,REVIEW,zero-shot,,0.314,LOW,zero-shot
+Fish Cutlet,11,,217.190000,SAVOURY,Yes,,,,,,,,,,,,,,0.449,LOW,Sauteed Cuttlefish,0.578,REVIEW,zero-shot,,0.327,LOW,zero-shot
+Chicken Creamy Puff,12,,229.970000,PASTRY,Yes,,,,,,,,,,,,,"Short Eats, Chicken Puff",0.691,REVIEW,Puff,0.642,REVIEW,zero-shot,,0.347,LOW,zero-shot
+Fish Pastry,13,,178.870000,PASTRY,Yes,,,,,,,,,,,,,Fish Pastry,0.725,AUTO,Fish Rice,0.648,REVIEW,zero-shot,,0.365,LOW,zero-shot
+Chicken Puff,14,,217.190000,PASTRY,Yes,,,,,,,,,,,,,"Short Eats, Chicken Puff",0.754,AUTO,Puff,0.692,REVIEW,zero-shot,,0.372,LOW,zero-shot
+Chicken Sausage Pastry,15,,178.870000,PASTRY,Yes,,,,,,,,,,,,,"Chicken Pastry, Sausage Pastry",0.795,AUTO,Frozen Pastry,0.654,REVIEW,zero-shot,,0.364,LOW,zero-shot
+Egg & Seeni Sambol Pastry,16,,178.870000,PASTRY,Yes,,,,,,,,,,,,,"Pastry, Short Eats, Bakery, Egg Pastry, Egg and Seeni Sambol Pastry",0.935,AUTO,Pastry,0.533,REVIEW,zero-shot,,0.301,LOW,zero-shot
+Chicken Bacon & Egg Pastry,17,,306.630000,PASTRY,Yes,,,,,,,,,,,,,"Pastry, Short Eats, Bakery, Bacon and Egg Pastry, Chicken Bacon and Egg Pastry, Chicken Pastry, Egg Pastry",0.752,AUTO,Pastry,0.715,REVIEW,zero-shot,,0.31,LOW,zero-shot
+Vegetable Pastry,18,,191.640000,PASTRY,Yes,,,,,,,,,,,,,Vegetable Pastry,0.759,AUTO,Vegetable Rice,0.661,REVIEW,zero-shot,,0.357,LOW,zero-shot
+Fish Bun,19,,140.540000,BUN,Yes,,,,,,,,,,,,,"Fish Bun, Bun",0.778,AUTO,Frozen Bun,0.704,REVIEW,zero-shot,,0.359,LOW,zero-shot
+Sultana Bun,20,,102.210000,BUN,Yes,,,,,,,,,,,,,"Bun, Bakery",0.567,REVIEW,Sweet Bun,0.542,REVIEW,zero-shot,,0.334,LOW,zero-shot
+Chicken Mayonnaise Bun,21,,229.970000,BUN,Yes,,,,,,,,,,,,,"Bun, Bakery, Chicken Bun",0.711,REVIEW,Bun,0.616,REVIEW,zero-shot,,0.352,LOW,zero-shot
+Sausage Bun,22,,166.090000,BUN,Yes,,,,,,,,,,,,,"Bun, Short Eats, Sausage Bun",0.738,AUTO,Savoury Bun,0.706,REVIEW,zero-shot,,0.366,LOW,zero-shot
+Egg Bun,23,,166.090000,BUN,Yes,,,,,,,,,,,,,Egg Bun,0.733,AUTO,Egg Rice,0.657,REVIEW,zero-shot,,0.389,LOW,zero-shot
+Seeni Sambol Bun,24,,140.540000,BUN,Yes,,,,,,,,,,,,,Bun,0.521,REVIEW,Sweet Bread,0.569,REVIEW,zero-shot,,0.332,LOW,zero-shot
+Chicken Submarine - Small,25,,383.280000,BUN,Yes,,,,,,,,,,,,,"Mini Submarine, Mini Chicken Submarine",0.822,AUTO,Mini Submarine,0.674,REVIEW,zero-shot,,0.39,LOW,zero-shot
+Lunch Sandwich (Beef),26,,536.600000,BUN,Yes,,,,,,,,,,,,,Sandwich,0.681,REVIEW,Sandwiches,0.622,REVIEW,zero-shot,,0.365,LOW,zero-shot
+Fish Hot Dog,27,,229.970000,BUN,Yes,,,,,,,,,,,,,"Side Dish, Seafood",0.434,LOW,Honey Fish,0.599,REVIEW,zero-shot,,0.33,LOW,zero-shot
+Strawberry Bun,28,,178.870000,BUN,Yes,,,,,,,,,,,,,"Bun, Bakery",0.643,REVIEW,Bun,0.593,REVIEW,zero-shot,,0.356,LOW,zero-shot
+Kimbula Bun,29,,114.980000,BUN,Yes,,,,,,,,,,,,,Kimbula Bun,0.852,AUTO,Sweet Bread,0.737,AUTO,zero-shot,,0.349,LOW,zero-shot
+Beef Bun,30,,229.970000,BUN,Yes,,,,,,,,,,,,,"Bun, Bakery, Beef Bun",0.746,AUTO,Bun,0.744,AUTO,zero-shot,,0.374,LOW,zero-shot
+Chicken Jumbo Hotdog,31,,396.060000,BUN,Yes,,,,,,,,,,,,,Side Dish,0.424,LOW,Honey Chicken,0.598,REVIEW,zero-shot,,0.362,LOW,zero-shot
+Chicken Bun,32,,191.640000,BUN,Yes,,,,,,,,,,,,,"Bun, Bakery, Chicken Bun",0.721,AUTO,Bun,0.707,REVIEW,zero-shot,,0.416,LOW,zero-shot
+Ribbon Square Piece,33,,166.090000,CAKES,Yes,,,,,,,,,,,,,,0.374,LOW,Prawn Cake,0.593,REVIEW,zero-shot,,0.343,LOW,zero-shot
+Chocolate Roll,34,,894.330000,CAKES,Yes,,,,,,,,,,,,,"Swiss Roll, Chocolate Swiss Roll",0.772,AUTO,Swiss Roll,0.655,REVIEW,zero-shot,,0.357,LOW,zero-shot
+Domino Piece,35,,255.520000,CAKES,Yes,,,,,,,,,,,,,,0.617,LOW,Chocolate Dosa,0.636,REVIEW,zero-shot,,0.376,LOW,zero-shot
+Chocolate Square Piece,36,,166.090000,CAKES,Yes,,,,,,,,,,,,,,0.581,LOW,Chocolate Dosa,0.63,REVIEW,zero-shot,,0.368,LOW,zero-shot
+Chocolate Ganache Piece,37,,229.970000,CAKES,Yes,,,,,,,,,,,,,,0.558,LOW,Chocolate Dosa,0.617,REVIEW,zero-shot,,0.328,LOW,zero-shot
+Chocolate Cake - 400g,38,,1277.610000,CAKES,Yes,,,,,,,,,,,,,,0.542,LOW,Chocolate Dosa,0.607,REVIEW,zero-shot,,0.357,LOW,zero-shot
+Special Chocolate Cake - 1Kg,39,,3194.020000,CAKES,Yes,,,,,,,,,,,,,,0.499,LOW,Chocolate Dosa,0.551,REVIEW,zero-shot,,0.331,LOW,zero-shot
+Chocolate Ganache - 350g,40,,1533.130000,CAKES,Yes,,,,,,,,,,,,,,0.542,LOW,Chocolate Dosa,0.583,REVIEW,zero-shot,,0.325,LOW,zero-shot
+Chocolate Ganache - 500g,41,,1916.410000,CAKES,Yes,,,,,,,,,,,,,,0.521,LOW,Chocolate Dosa,0.562,REVIEW,zero-shot,,0.332,LOW,zero-shot
+Chocolate Gateaux - 500g,42,,1660.890000,CAKES,Yes,,,,,,,,,,,,,,0.548,LOW,Chocolate Dosa,0.587,REVIEW,zero-shot,,0.335,LOW,zero-shot
+Nougat Gateaux - 350g,43,,1085.970000,CAKES,Yes,,,,,,,,,,,,,,0.559,LOW,Dough,0.52,REVIEW,zero-shot,,0.332,LOW,zero-shot
+Nougat Gateaux - 500g,44,,1660.890000,CAKES,Yes,,,,,,,,,,,,,Cake,0.573,REVIEW,Cakes,0.508,REVIEW,zero-shot,,0.328,LOW,zero-shot
+Coffee Gateaux - 500g,45,,1660.890000,CAKES,Yes,,,,,,,,,,,,,Cake,0.703,REVIEW,Cakes,0.547,REVIEW,zero-shot,,0.315,LOW,zero-shot
+Fruit Cake - 400g,46,,1149.850000,CAKES,Yes,,,,,,,,,,,,,Desserts,0.517,REVIEW,Fruit Trifle,0.644,REVIEW,zero-shot,,0.299,LOW,zero-shot
+Date Cake Special - 500g,47,,1788.650000,CAKES,Yes,,,,,,,,,,,,,"Seafood, Side Dish",0.344,LOW,Fish Cake,0.551,REVIEW,zero-shot,,0.288,LOW,zero-shot
+Vanilla Cake - 400g,48,,1022.090000,CAKES,Yes,,,,,,,,,,,,,,0.412,LOW,Hot Vanilla,0.567,REVIEW,zero-shot,,0.308,LOW,zero-shot
+Vanilla Cake - 1Kg,49,,2171.940000,CAKES,Yes,,,,,,,,,,,,,,0.408,LOW,Hot Vanilla,0.567,REVIEW,zero-shot,,0.279,LOW,zero-shot
+Chocolate Forest Cake - 600g,50,,2555.220000,CAKES,Yes,,,,,,,,,,,,,Desserts,0.531,REVIEW,Chocolate Bar,0.576,REVIEW,zero-shot,,0.314,LOW,zero-shot
+Chocolate Forest Cake - 1.2Kg,51,,4727.150000,CAKES,Yes,,,,,,,,,,,,,,0.534,LOW,Chocolate Dosa,0.57,REVIEW,zero-shot,,0.317,LOW,zero-shot
+Cheese Cake,52,,127.760000,SWEET TREATS,Yes,,,,,,,,,,,,,Bread,0.494,LOW,Cheese and Onion Bread,0.624,REVIEW,zero-shot,,0.333,LOW,zero-shot
+Chocolate Doughnut,53,,217.190000,SWEET TREATS,Yes,,,,,,,,,,,,,Doughnut,0.712,REVIEW,Savoury Doughnut,0.678,REVIEW,zero-shot,,0.32,LOW,zero-shot
+Doughnut,54,,178.870000,SWEET TREATS,Yes,,,,,,,,,,,,,Doughnut,0.791,AUTO,Savoury Doughnut,0.718,REVIEW,zero-shot,,0.35,LOW,zero-shot
+Coffee Doughnut,55,,204.420000,SWEET TREATS,Yes,,,,,,,,,,,,,Doughnut,0.709,REVIEW,Savoury Doughnut,0.668,REVIEW,zero-shot,,0.316,LOW,zero-shot
+Apple Cake,56,,127.760000,SWEET TREATS,Yes,,,,,,,,,,,,,Desserts,0.649,REVIEW,Desserts,0.636,REVIEW,zero-shot,,0.321,LOW,zero-shot
+Chocolate Eclair,57,,191.640000,SWEET TREATS,Yes,,,,,,,,,,,,,"Desserts, Eclair, Chocolate Eclair",0.75,AUTO,Eclair,0.693,REVIEW,zero-shot,,0.343,LOW,zero-shot
+Coffee Eclair,58,,191.640000,SWEET TREATS,Yes,,,,,,,,,,,,,"Desserts, Eclair, Coffee Eclair",0.733,AUTO,Eclair,0.664,REVIEW,zero-shot,,0.335,LOW,zero-shot
+Almond Tart,59,,178.870000,SWEET TREATS,Yes,,,,,,,,,,,,,"Tart, Desserts, Almond Tart",0.715,REVIEW,Tart,0.653,REVIEW,zero-shot,,0.326,LOW,zero-shot
+Chocolate Chip Muffin,60,,242.750000,SWEET TREATS,Yes,,,,,,,,,,,,,Muffin,0.675,REVIEW,Savoury Muffin,0.641,REVIEW,zero-shot,,0.364,LOW,zero-shot
+Date Muffin,61,,191.640000,SWEET TREATS,Yes,,,,,,,,,,,,,,0.504,LOW,Dates,0.639,REVIEW,zero-shot,,0.303,LOW,zero-shot
+Vanilla Muffin,62,,229.970000,SWEET TREATS,Yes,,,,,,,,,,,,,Muffin,0.688,REVIEW,Savoury Muffin,0.651,REVIEW,zero-shot,,0.308,LOW,zero-shot
+Queen Cake,63,,217.190000,SWEET TREATS,Yes,,,,,,,,,,,,,,0.651,LOW,Savoury Cupcake,0.578,REVIEW,zero-shot,,0.338,LOW,zero-shot
+Choco Pie,64,,140.540000,SWEET TREATS,Yes,,,,,,,,,,,,,,0.571,LOW,Ginger Drops,0.582,REVIEW,zero-shot,,0.32,LOW,zero-shot
+Chocolate Ganache Delight,65,,114.980000,SWEET TREATS,Yes,,,,,,,,,,,,,,0.579,LOW,Chocolate Dosa,0.603,REVIEW,zero-shot,,0.299,LOW,zero-shot
+Chicken Sandwich,66,,319.400000,SANDWICH,Yes,,,,,,,,,,,,,,0.552,LOW,Ginger Chicken,0.689,REVIEW,zero-shot,,0.432,LOW,zero-shot
+Cheese Sandwich,67,,306.630000,SANDWICH,Yes,,,,,,,,,,,,,"Sandwich, Cheese Sandwich",0.782,AUTO,Sandwiches,0.68,REVIEW,zero-shot,,0.377,LOW,zero-shot
+Fish Sandwich,68,,281.070000,SANDWICH,Yes,,,,,,,,,,,,,Seafood,0.532,REVIEW,Baked Fish,0.678,REVIEW,zero-shot,,0.379,LOW,zero-shot
+Egg Sandwich,69,,217.190000,SANDWICH,Yes,,,,,,,,,,,,,Fried Egg,0.644,REVIEW,Fried Egg,0.639,REVIEW,zero-shot,,0.392,LOW,zero-shot
+Sliced Sandwich Bread,70,,357.730000,SANDWICH,Yes,,,,,,,,,,,,,"Sandwich Bread, Bakery, Sliced Bread",0.76,AUTO,Sandwich Bread,0.678,REVIEW,zero-shot,,0.356,LOW,zero-shot
+Kurakkan Bread - 450g,71,,344.950000,SANDWICH,Yes,,,,,,,,,,,,,Kurakkan Bread,0.801,AUTO,Kurakkan Bread,0.801,AUTO,zero-shot,,0.372,LOW,zero-shot
+Chicken Rice & Curry,72,,702.690000,RICE,Yes,,,,,,,,,,,,,"Chicken Rice, Chicken Curry, Chicken Rice and Curry, Rice and Curry",0.769,AUTO,Chicken Rice,0.739,AUTO,zero-shot,,0.4,LOW,zero-shot
+Fish Rice & Curry,73,,702.690000,RICE,Yes,,,,,,,,,,,,,"Fish Curry, Fish Rice and Curry, Rice and Curry",0.764,AUTO,Fish Rice,0.781,AUTO,zero-shot,,0.357,LOW,zero-shot
+Veg Rice & Curry,74,,626.030000,RICE,Yes,,,,,,,,,,,,,"Rice and Curry, Vegetable Rice and Curry",0.751,AUTO,Vegetable Rice,0.634,REVIEW,zero-shot,,0.346,LOW,zero-shot
+Egg Rice & Curry,75,,651.580000,RICE,Yes,,,,,,,,,,,,,"Egg Curry, Egg Rice and Curry, Rice and Curry",0.758,AUTO,Egg Rice,0.767,AUTO,zero-shot,,0.351,LOW,zero-shot
+Chicken Lamprais,76,,1213.730000,RICE,Yes,,,,,,,,,,,,,"Chicken Lamprais, Chicken Rice",0.736,AUTO,Chicken Rice,0.688,REVIEW,zero-shot,,0.365,LOW,zero-shot
+Chicken Fried Rice,77,,1149.850000,RICE,Yes,,,,,,,,,,,,,"Chicken Rice, Fried Chicken, Chicken Fried Rice, Fried Rice",0.78,AUTO,Chicken Rice,0.786,AUTO,zero-shot,,0.422,LOW,zero-shot
+Fish Fried Rice,78,,1149.850000,RICE,Yes,,,,,,,,,,,,,"Fried Fish, Fish Fried Rice, Fried Rice",0.755,AUTO,Fish Rice,0.846,AUTO,zero-shot,,0.356,LOW,zero-shot
+Vegetable Fried Rice,79,,958.210000,RICE,Yes,,,,,,,,,,,,,"Fried Rice, Vegetable Fried Rice, Vegetable Rice",0.793,AUTO,Vegetable Rice,0.808,AUTO,zero-shot,,0.355,LOW,zero-shot
+Egg Fried Rice,80,,1022.090000,RICE,Yes,,,,,,,,,,,,,"Fried Egg, Egg Fried Rice, Fried Rice",0.771,AUTO,Egg Rice,0.806,AUTO,zero-shot,,0.351,LOW,zero-shot
+Seafood Fried Rice,81,,1341.490000,RICE,Yes,,,,,,,,,,,,,Seafood,0.615,REVIEW,Corn Rice,0.725,AUTO,zero-shot,,0.361,LOW,zero-shot
+Iced Coffee (500ml),82,,702.690000,BEVERAGES,Yes,,,,,,,,,,,,,"Beverage, Espresso",0.523,REVIEW,Iced Espresso,0.684,REVIEW,zero-shot,,0.313,LOW,zero-shot
+Iced Coffee Cup,83,,268.300000,BEVERAGES,Yes,,,,,,,,,,,,,"Beverage, Iced Chocolate",0.649,REVIEW,Iced Chocolate,0.739,AUTO,zero-shot,,0.331,LOW,zero-shot
+Lime Juice Cup,84,,204.420000,BEVERAGES,Yes,,,,,,,,,,,,,,0.598,LOW,Lime 7Up,0.686,REVIEW,zero-shot,,0.325,LOW,zero-shot
+Orange Juice Cup,85,,204.420000,BEVERAGES,Yes,,,,,,,,,,,,,,0.582,LOW,Orange Mint,0.676,REVIEW,zero-shot,,0.345,LOW,zero-shot
+Garlic Bread - Heat & Eat,86,Heat & Eat,383.280000,HEAT & EAT,Yes,,,,,,,,,,,,,Garlic Bread,0.823,AUTO,Flatbread,0.711,REVIEW,zero-shot,,0.335,LOW,zero-shot
+Parata Pack (4 Nos In A Pack) - Heat & Eat,87,Heat & Eat,408.830000,HEAT & EAT,Yes,,,,,,,,,,,,,Parata,0.478,LOW,Street Food,0.583,REVIEW,zero-shot,,0.314,LOW,zero-shot

@@ -180,8 +180,7 @@ def match_bt(vec, classifier) -> tuple[str, float, str]:
     """
     bt_tag, confidence, source = classifier.predict_bt(vec)
 
-    # For zero-shot mode, scores are cosine similarities — apply threshold
-    if source == "zero-shot" and confidence < REVIEW_THRESHOLD:
+    if confidence < REVIEW_THRESHOLD:
         return "", confidence, source
 
     return bt_tag, confidence, source
@@ -193,7 +192,10 @@ def match_bt(vec, classifier) -> tuple[str, float, str]:
 
 def match_third_tag(vec, sku_name, description, classifier) -> tuple[str, float, str]:
     """Uses the ZeroShotClassifier (with overrides) to predict Third Tag."""
-    return classifier.predict_third_tag(vec, sku_name, description)
+    tag, conf, source = classifier.predict_third_tag(vec, sku_name, description)
+    if source != "override" and conf < REVIEW_THRESHOLD:
+        return "", conf, source
+    return tag, conf, source
 
 
 # ─────────────────────────────────────────────────────────────

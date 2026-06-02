@@ -112,24 +112,21 @@ class ZeroShotClassifier:
             from sklearn.preprocessing import LabelEncoder, MultiLabelBinarizer
             from sklearn.multiclass import OneVsRestClassifier
 
-            # Fingerprint based on file mod time and size
-            stat = os.stat(self.TRAINING_DATA)
-            fingerprint = f"{stat.st_mtime}_{stat.st_size}"
-            cache_file = os.path.join(self.cache_dir, "classifier_sklearn_v2.pkl")
+            cache_file = os.path.join(self.cache_dir, f"classifier_sklearn_{self.domain}.pkl")
 
+            # Always load from cache if it exists to avoid retraining unless explicitly wiped (e.g. via --clean)
             if os.path.exists(cache_file):
                 try:
                     cached = joblib.load(cache_file)
-                    if cached.get("fingerprint") == fingerprint:
-                        self._bt_enc = cached["bt_enc"]
-                        self._bt_clf = cached["bt_clf"]
-                        self._third_tag_enc = cached["third_tag_enc"]
-                        self._third_tag_clf = cached["third_tag_clf"]
-                        self._gk_enc = cached.get("gk_enc")
-                        self._gk_clf = cached.get("gk_clf")
-                        self._trained = True
-                        print(f"  [Classifier] ✓ Loaded trained model from cache ({self.domain})")
-                        return
+                    self._bt_enc = cached["bt_enc"]
+                    self._bt_clf = cached["bt_clf"]
+                    self._third_tag_enc = cached["third_tag_enc"]
+                    self._third_tag_clf = cached["third_tag_clf"]
+                    self._gk_enc = cached.get("gk_enc")
+                    self._gk_clf = cached.get("gk_clf")
+                    self._trained = True
+                    print(f"  [Classifier] ✓ Loaded trained model from cache ({self.domain})")
+                    return
                 except Exception:
                     pass
 
@@ -160,19 +157,42 @@ class ZeroShotClassifier:
                 queries.append(query)
 
             print(f"  [Classifier] Training on {len(df)} labeled SKUs...")
-            X = self.model.encode(
-                queries,
-                normalize_embeddings=True,
-                convert_to_numpy=True,
-                show_progress_bar=True,
-            )
+            
+            # Load or initialize SKU query embeddings cache
+            emb_cache_file = os.path.join(self.cache_dir, f"sku_embeddings_{self.domain}.pkl")
+            emb_cache = {}
+            if os.path.exists(emb_cache_file):
+                try:
+                    emb_cache = joblib.load(emb_cache_file)
+                except Exception:
+                    pass
+
+            # Only encode queries that are not in the query embedding cache
+            queries_to_encode = list(set(q for q in queries if q not in emb_cache))
+            if queries_to_encode:
+                print(f"  [Classifier] Encoding {len(queries_to_encode)} new training query embeddings...")
+                new_embs = self.model.encode(
+                    queries_to_encode,
+                    normalize_embeddings=True,
+                    convert_to_numpy=True,
+                    show_progress_bar=True,
+                )
+                for q, emb in zip(queries_to_encode, new_embs):
+                    emb_cache[q] = emb
+                joblib.dump(emb_cache, emb_cache_file)
+
+            X = np.array([emb_cache[q] for q in queries])
 
             # ── BT classifier ──────────────────────────────────
+            # NOTE: class_weight="balanced" is intentionally NOT used here.
+            # With ~1530 BT classes and only ~6 samples/class, lbfgs silently
+            # converges to all-zero weights under balanced weighting, causing
+            # every SKU to predict class index 0 (the first alphabetically).
             bt_raw = df["basictype"].str.strip().tolist()
             self._bt_enc = LabelEncoder().fit(bt_raw)
             y_bt = self._bt_enc.transform(bt_raw)
             self._bt_clf = LogisticRegression(
-                max_iter=1000, C=5.0, class_weight="balanced"
+                max_iter=1000, C=5.0
             ).fit(X, y_bt)
 
             # ── Third Tag classifier ──────────────────────────────
@@ -202,7 +222,6 @@ class ZeroShotClassifier:
             # Save to cache
             os.makedirs(self.cache_dir, exist_ok=True)
             joblib.dump({
-                "fingerprint": fingerprint,
                 "bt_enc": self._bt_enc,
                 "bt_clf": self._bt_clf,
                 "third_tag_enc": self._third_tag_enc,
@@ -226,7 +245,9 @@ class ZeroShotClassifier:
         if self._trained:
             proba = self._bt_clf.predict_proba(vec_2d)[0]
             best  = int(np.argmax(proba))
-            return self._bt_enc.classes_[best], float(proba[best]), "trained"
+            conf  = float(proba[best])
+            if conf >= 0.4:
+                return self._bt_enc.classes_[best], conf, "trained"
 
         # Zero-shot: cosine similarity to BT description embeddings
         if not self.bt_labels:
@@ -240,7 +261,7 @@ class ZeroShotClassifier:
         """
         Returns (list_of_gk_tags, confidence, source).
         Confidence is the average probability of the predicted tags.
-        Returns empty list if not trained.
+        Returns empty list if not trained or if no tags meet the threshold.
         """
         if not self._trained or getattr(self, "_gk_clf", None) is None:
             return [], 0.0, "zero-shot"
@@ -251,9 +272,7 @@ class ZeroShotClassifier:
         predicted_indices = np.where(proba >= threshold)[0]
         
         if len(predicted_indices) == 0:
-            # If nothing is above threshold, pick the top 1 to avoid empty predictions
-            best = int(np.argmax(proba))
-            predicted_indices = [best]
+            return [], 0.0, "zero-shot"
             
         tags = self._gk_enc.classes_[predicted_indices].tolist()
         conf = float(np.mean(proba[predicted_indices]))
@@ -280,7 +299,9 @@ class ZeroShotClassifier:
         if self._trained:
             proba = self._third_tag_clf.predict_proba(vec_2d)[0]
             best  = int(np.argmax(proba))
-            return self._third_tag_enc.classes_[best], float(proba[best]), "trained"
+            conf  = float(proba[best])
+            if conf >= 0.4:
+                return self._third_tag_enc.classes_[best], conf, "trained"
 
         # Zero-shot
         if not self.third_tag_labels:

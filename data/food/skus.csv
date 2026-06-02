@@ -1,88 +1,367 @@
 Name,RefID,Description,Price,Category,Individually Sellable,Brands,Categories,Generic keywords,Promotions,Special Properties and Ingredients,Uncategrized,basictype,dietarypreference,foodstate,mealtime,other,region
-Fish Patty,1,,127.760000,SAVOURY,Yes,,,,,,,,,,,,
-Chicken Roll,2,,166.090000,SAVOURY,Yes,,,,,,,,,,,,
-Egg & Fish Roll,3,,255.520000,SAVOURY,Yes,,,,,,,,,,,,
-Fish Roll,4,,204.420000,SAVOURY,Yes,,,,,,,,,,,,
-Chicken Rotty,5,,281.070000,SAVOURY,Yes,,,,,,,,,,,,
-Veg Roll,6,,229.970000,SAVOURY,Yes,,,,,,,,,,,,
-Veg Roti,7,,204.420000,SAVOURY,Yes,,,,,,,,,,,,
-Fish Roti,8,,242.750000,SAVOURY,Yes,,,,,,,,,,,,
-Chicken Cornish,9,,229.970000,SAVOURY,Yes,,,,,,,,,,,,
-Veg Patty,10,,166.090000,SAVOURY,Yes,,,,,,,,,,,,
-Fish Cutlet,11,,217.190000,SAVOURY,Yes,,,,,,,,,,,,
-Chicken Creamy Puff,12,,229.970000,PASTRY,Yes,,,,,,,,,,,,
-Fish Pastry,13,,178.870000,PASTRY,Yes,,,,,,,,,,,,
-Chicken Puff,14,,217.190000,PASTRY,Yes,,,,,,,,,,,,
-Chicken Sausage Pastry,15,,178.870000,PASTRY,Yes,,,,,,,,,,,,
-Egg & Seeni Sambol Pastry,16,,178.870000,PASTRY,Yes,,,,,,,,,,,,
-Chicken Bacon & Egg Pastry,17,,306.630000,PASTRY,Yes,,,,,,,,,,,,
-Vegetable Pastry,18,,191.640000,PASTRY,Yes,,,,,,,,,,,,
-Fish Bun,19,,140.540000,BUN,Yes,,,,,,,,,,,,
-Sultana Bun,20,,102.210000,BUN,Yes,,,,,,,,,,,,
-Chicken Mayonnaise Bun,21,,229.970000,BUN,Yes,,,,,,,,,,,,
-Sausage Bun,22,,166.090000,BUN,Yes,,,,,,,,,,,,
-Egg Bun,23,,166.090000,BUN,Yes,,,,,,,,,,,,
-Seeni Sambol Bun,24,,140.540000,BUN,Yes,,,,,,,,,,,,
-Chicken Submarine - Small,25,,383.280000,BUN,Yes,,,,,,,,,,,,
-Lunch Sandwich (Beef),26,,536.600000,BUN,Yes,,,,,,,,,,,,
-Fish Hot Dog,27,,229.970000,BUN,Yes,,,,,,,,,,,,
-Strawberry Bun,28,,178.870000,BUN,Yes,,,,,,,,,,,,
-Kimbula Bun,29,,114.980000,BUN,Yes,,,,,,,,,,,,
-Beef Bun,30,,229.970000,BUN,Yes,,,,,,,,,,,,
-Chicken Jumbo Hotdog,31,,396.060000,BUN,Yes,,,,,,,,,,,,
-Chicken Bun,32,,191.640000,BUN,Yes,,,,,,,,,,,,
-Ribbon Square Piece,33,,166.090000,CAKES,Yes,,,,,,,,,,,,
-Chocolate Roll,34,,894.330000,CAKES,Yes,,,,,,,,,,,,
-Domino Piece,35,,255.520000,CAKES,Yes,,,,,,,,,,,,
-Chocolate Square Piece,36,,166.090000,CAKES,Yes,,,,,,,,,,,,
-Chocolate Ganache Piece,37,,229.970000,CAKES,Yes,,,,,,,,,,,,
-Chocolate Cake - 400g,38,,1277.610000,CAKES,Yes,,,,,,,,,,,,
-Special Chocolate Cake - 1Kg,39,,3194.020000,CAKES,Yes,,,,,,,,,,,,
-Chocolate Ganache - 350g,40,,1533.130000,CAKES,Yes,,,,,,,,,,,,
-Chocolate Ganache - 500g,41,,1916.410000,CAKES,Yes,,,,,,,,,,,,
-Chocolate Gateaux - 500g,42,,1660.890000,CAKES,Yes,,,,,,,,,,,,
-Nougat Gateaux - 350g,43,,1085.970000,CAKES,Yes,,,,,,,,,,,,
-Nougat Gateaux - 500g,44,,1660.890000,CAKES,Yes,,,,,,,,,,,,
-Coffee Gateaux - 500g,45,,1660.890000,CAKES,Yes,,,,,,,,,,,,
-Fruit Cake - 400g,46,,1149.850000,CAKES,Yes,,,,,,,,,,,,
-Date Cake Special - 500g,47,,1788.650000,CAKES,Yes,,,,,,,,,,,,
-Vanilla Cake - 400g,48,,1022.090000,CAKES,Yes,,,,,,,,,,,,
-Vanilla Cake - 1Kg,49,,2171.940000,CAKES,Yes,,,,,,,,,,,,
-Chocolate Forest Cake - 600g,50,,2555.220000,CAKES,Yes,,,,,,,,,,,,
-Chocolate Forest Cake - 1.2Kg,51,,4727.150000,CAKES,Yes,,,,,,,,,,,,
-Cheese Cake,52,,127.760000,SWEET TREATS,Yes,,,,,,,,,,,,
-Chocolate Doughnut,53,,217.190000,SWEET TREATS,Yes,,,,,,,,,,,,
-Doughnut,54,,178.870000,SWEET TREATS,Yes,,,,,,,,,,,,
-Coffee Doughnut,55,,204.420000,SWEET TREATS,Yes,,,,,,,,,,,,
-Apple Cake,56,,127.760000,SWEET TREATS,Yes,,,,,,,,,,,,
-Chocolate Eclair,57,,191.640000,SWEET TREATS,Yes,,,,,,,,,,,,
-Coffee Eclair,58,,191.640000,SWEET TREATS,Yes,,,,,,,,,,,,
-Almond Tart,59,,178.870000,SWEET TREATS,Yes,,,,,,,,,,,,
-Chocolate Chip Muffin,60,,242.750000,SWEET TREATS,Yes,,,,,,,,,,,,
-Date Muffin,61,,191.640000,SWEET TREATS,Yes,,,,,,,,,,,,
-Vanilla Muffin,62,,229.970000,SWEET TREATS,Yes,,,,,,,,,,,,
-Queen Cake,63,,217.190000,SWEET TREATS,Yes,,,,,,,,,,,,
-Choco Pie,64,,140.540000,SWEET TREATS,Yes,,,,,,,,,,,,
-Chocolate Ganache Delight,65,,114.980000,SWEET TREATS,Yes,,,,,,,,,,,,
-Chicken Sandwich,66,,319.400000,SANDWICH,Yes,,,,,,,,,,,,
-Cheese Sandwich,67,,306.630000,SANDWICH,Yes,,,,,,,,,,,,
-Fish Sandwich,68,,281.070000,SANDWICH,Yes,,,,,,,,,,,,
-Egg Sandwich,69,,217.190000,SANDWICH,Yes,,,,,,,,,,,,
-Sliced Sandwich Bread,70,,357.730000,SANDWICH,Yes,,,,,,,,,,,,
-Kurakkan Bread - 450g,71,,344.950000,SANDWICH,Yes,,,,,,,,,,,,
-Chicken Rice & Curry,72,,702.690000,RICE,Yes,,,,,,,,,,,,
-Fish Rice & Curry,73,,702.690000,RICE,Yes,,,,,,,,,,,,
-Veg Rice & Curry,74,,626.030000,RICE,Yes,,,,,,,,,,,,
-Egg Rice & Curry,75,,651.580000,RICE,Yes,,,,,,,,,,,,
-Chicken Lamprais,76,,1213.730000,RICE,Yes,,,,,,,,,,,,
-Chicken Fried Rice,77,,1149.850000,RICE,Yes,,,,,,,,,,,,
-Fish Fried Rice,78,,1149.850000,RICE,Yes,,,,,,,,,,,,
-Vegetable Fried Rice,79,,958.210000,RICE,Yes,,,,,,,,,,,,
-Egg Fried Rice,80,,1022.090000,RICE,Yes,,,,,,,,,,,,
-Seafood Fried Rice,81,,1341.490000,RICE,Yes,,,,,,,,,,,,
-Iced Coffee (500ml),82,,702.690000,BEVERAGES,Yes,,,,,,,,,,,,
-Iced Coffee Cup,83,,268.300000,BEVERAGES,Yes,,,,,,,,,,,,
-Lime Juice Cup,84,,204.420000,BEVERAGES,Yes,,,,,,,,,,,,
-Orange Juice Cup,85,,204.420000,BEVERAGES,Yes,,,,,,,,,,,,
-Garlic Bread - Heat & Eat,86,Heat & Eat,383.280000,HEAT & EAT,Yes,,,,,,,,,,,,
-Parata Pack (4 Nos In A Pack) - Heat & Eat,87,Heat & Eat,408.830000,HEAT & EAT,Yes,,,,,,,,,,,,
+Egg Rotti,1001,,160.000000,BREAKFAST,Yes,,,Roti,,,,Roti,,,,,Sri Lankan
+Parotta 02 Nos,1002,,150.000000,BREAKFAST,Yes,,,"Parata, Paratha, Parotta",,,,Parata,,,,,Sri Lankan
+Bread Rice,1003,,300.000000,BREAKFAST,Yes,,,,,,,,,,,,Sri Lankan
+Noodles,1004,,300.000000,BREAKFAST,Yes,,,Noodles,,,,Noodles,,,,,Sri Lankan
+String Hoppers (10 Nos),1005,,120.000000,BREAKFAST,Yes,,,String Hopper,,,,String Hoppers,,,,,Sri Lankan
+Chicken Curry,1006,,480.000000,BREAKFAST,Yes,,,"Curry, Chicken Curry",,,,Curry,,,,,Sri Lankan
+Milk Fish Curry,1007,,600.000000,BREAKFAST,Yes,,,"Curry, Fish Curry, Seafood",,,,Curry,,,,,Sri Lankan
+Beef Stew Curry,1008,,960.000000,BREAKFAST,Yes,,,"Curry, Beef Curry",,,,Curry,,,,,Sri Lankan
+Dhal Curry,1009,,180.000000,BREAKFAST,Yes,,,"Curry, Dhal Curry, Dhal",,,,Curry,,,,,Sri Lankan
+Potato Curry,1010,,180.000000,BREAKFAST,Yes,,,"Curry, Potato Curry",,,,Curry,,,,,Sri Lankan
+Boiled Egg,1011,,120.000000,BREAKFAST,Yes,,,"Side Dish, Boiled Egg",,,,Egg,,,,,Sri Lankan
+Egg Omelette,1012,,180.000000,BREAKFAST,Yes,,,"Side Dish, Omelette, Fried Egg",,,,Omelette,,,,,Sri Lankan
+Egg Bulls Eye,1013,,120.000000,BREAKFAST,Yes,,,"Side Dish, Bull's Eye, Fried Egg",,,,Egg,,,,,Sri Lankan
+Chicken Rice & Curry,1014,,600.000000,RICE & CURRY,Yes,,,"Rice and Curry, Chicken Rice and Curry",,,,Rice and Curry,,,,,Sri Lankan
+Beef Rice & Curry,1015,,600.000000,RICE & CURRY,Yes,,,"Rice and Curry, Beef Rice and Curry",,,,Rice and Curry,,,,,Sri Lankan
+Fish Rice & Curry,1016,,540.000000,RICE & CURRY,Yes,,,"Rice and Curry, Fish Rice and Curry, Seafood",,,,Rice and Curry,,,,,Sri Lankan
+Egg Rice & Curry,1017,,480.000000,RICE & CURRY,Yes,,,"Rice and Curry, Egg Rice and Curry",,,,Rice and Curry,,,,,Sri Lankan
+Vegetable Rice & Curry,1018,,420.000000,RICE & CURRY,Yes,,,"Rice and Curry, Vegetable Rice and Curry",,,,Rice and Curry,,,,,Sri Lankan
+Chicken Fried Rice,1019,,1250.000000,FRIED RICE,Yes,,,"Fried Rice, Chicken Fried Rice",,,,Fried Rice,,,,,Sri Lankan Chinese
+Beef Fried Rice,1020,,1300.000000,FRIED RICE,Yes,,,"Fried Rice, Beef Fried Rice",,,,Fried Rice,,,,,Sri Lankan Chinese
+Seafood Fried Rice,1021,,1599.000000,FRIED RICE,Yes,,,"Fried Rice, Seafood Fried Rice",,,,Fried Rice,,,,,Sri Lankan Chinese
+Mixed Fried Rice,1022,,1699.000000,FRIED RICE,Yes,,,"Fried Rice, Mixed Fried Rice",,,,Fried Rice,,,,,Sri Lankan Chinese
+BBQ Chicken Fried Rice,1023,,1499.000000,FRIED RICE,Yes,,,"Fried Rice, Chicken Fried Rice",,,,Fried Rice,,,,,Sri Lankan Chinese
+Egg Fried Rice,1024,,720.000000,FRIED RICE,Yes,,,"Fried Rice, Egg Fried Rice",,,,Fried Rice,,,,,Sri Lankan Chinese
+Vegetable Fried Rice,1025,,660.000000,FRIED RICE,Yes,,,"Fried Rice, Vegetable Fried Rice",,,,Fried Rice,,,,,Sri Lankan Chinese
+Chicken Biryani,1026,,1200.000000,BIRYANI ZONE,Yes,,,"Biriyani, Chicken Biriyani",,,,Biriyani,,,,,Sri Lankan
+Beef Biryani,1027,,1300.000000,BIRYANI ZONE,Yes,,,"Biriyani, Beef Biriyani",,,,Biriyani,,,,,Sri Lankan
+Egg Biryani,1028,,720.000000,BIRYANI ZONE,Yes,,,"Biriyani, Egg Biriyani",,,,Biriyani,,,,,Sri Lankan
+Chicken Nasi Goreng,1029,,1299.000000,NASI GORENG,Yes,,,"Nasi Goreng, Chicken Nasi Goreng",,,,Nasi Goreng,,,,,Sri Lankan
+Beef Nasi Goreng,1030,,1399.000000,NASI GORENG,Yes,,,Nasi Goreng,,,,Nasi Goreng,,,,,Sri Lankan
+Mixed Nasi Goreng,1031,,1799.000000,NASI GORENG,Yes,,,"Nasi Goreng, Mixed Nasi Goreng",,,,Nasi Goreng,,,,,Sri Lankan
+Seafood Nasi Goreng,1032,,1799.000000,NASI GORENG,Yes,,,"Nasi Goreng, Seafood Nasi Goreng, Seafood ",,,,Nasi Goreng,,,,,Sri Lankan
+BBQ Chicken Nasi Goreng,1033,,1599.000000,NASI GORENG,Yes,,,"Nasi Goreng, Chicken Nasi Goreng",,,,Nasi Goreng,,,,,Sri Lankan
+Chicken Kottu,1034,,1200.000000,KOTTU ZONE,Yes,,,"Kottu, Chicken Kottu",,,,Kottu,,,,,Sri Lankan
+Beef Kottu,1035,,1300.000000,KOTTU ZONE,Yes,,,"Kottu, Beef Kottu",,,,Kottu,,,,,Sri Lankan
+Fish Kottu,1036,,1099.000000,KOTTU ZONE,Yes,,,"Kottu, Fish Kottu, Seafood",,,,Kottu,,,,,Sri Lankan
+Mixed Kottu,1037,,1699.000000,KOTTU ZONE,Yes,,,"Kottu, Mixed Kottu",,,,Kottu,,,,,Sri Lankan
+Seafood Kottu,1038,,1899.000000,KOTTU ZONE,Yes,,,"Kottu, Seafood Kottu",,,,Kottu,,,,,Sri Lankan
+BBQ Chicken Kottu,1039,,1499.000000,KOTTU ZONE,Yes,,,"Kottu, Chicken Kottu, BBQ Chicken Kottu",,,,Kottu,,,,,Sri Lankan
+Egg Kottu,1040,,720.000000,KOTTU ZONE,Yes,,,"Kottu, Egg Kottu",,,,Kottu,,,,,Sri Lankan
+Vegetable Kottu,1041,,660.000000,KOTTU ZONE,Yes,,,"Kottu, Vegetable Kottu",,,,Kottu,,,,,Sri Lankan
+Egg Rotty Varuval,1042,,1499.000000,PILAWOOS SPECIAL,Yes,,,Roti,,,,Roti,,,,,Sri Lankan
+Egg Cheese Rotti Set,1043,,1799.000000,PILAWOOS SPECIAL,Yes,,,Roti,,,,Roti,,,,,Sri Lankan
+Murthaba,1044,,1799.000000,PILAWOOS SPECIAL,Yes,,,Murtabak,,,,Murtabak,,,,,Sri Lankan
+Cheese Rotti Roll,1045,,1699.000000,PILAWOOS SPECIAL,Yes,,,Short Eats ,,,,Roti Roll,,,,,Sri Lankan
+Onion Egg Rotti Set With Chicken,1046,,1399.000000,PILAWOOS SPECIAL,Yes,,,Roti,,,,Roti,,,,,Sri Lankan
+Beef Sukka,1047,,960.000000,CURRIES,Yes,,,"Curry, Beef Masala",,,,Masala Curry,,,,,Sri Lankan
+Milk Fish Curry,1048,,600.000000,CURRIES,Yes,,,"Curry, Fish Curry, Seafood",,,,Curry,,,,,Sri Lankan
+Chicken Curry,1049,,480.000000,CURRIES,Yes,,,"Curry, Chicken Curry",,,,Curry,,,,,Sri Lankan
+Chicken Kurma Curry,1050,,480.000000,CURRIES,Yes,,,"Curry, Chicken Kurma",,,,Kurma,,,,,Sri Lankan
+Beef Curry,1051,,960.000000,CURRIES,Yes,,,"Curry, Beef Curry",,,,Curry,,,,,Sri Lankan
+Chilli Beef Curry,1052,,960.000000,CURRIES,Yes,,,"Curry, Beef Curry",,,,Curry,,,,,Sri Lankan
+Deviled Beef Curry,1053,,960.000000,CURRIES,Yes,,,"Curry, Beef Curry",,,,Curry,,,,,Sri Lankan
+Roast Chicken Quarter,1054,,780.000000,ROAST CHICKEN,Yes,,,"Side Dish, Roast Chicken",,,,Roast Chicken,,,,,Sri Lankan
+Roast Chicken Half,1055,,1499.000000,ROAST CHICKEN,Yes,,,"Side Dish, Roast Chicken",,,,Roast Chicken,,,,,Sri Lankan
+Whole Roast Chicken,1056,,2999.000000,ROAST CHICKEN,Yes,,,"Side Dish, Roast Chicken",,,,Roast Chicken,,,,,Sri Lankan
+Quarter Chicken BBQ With Salad,1057,,900.000000,BBQ,Yes,,,"Side Dish, BBQ Chicken",,,,BBQ,,,,,Sri Lankan
+Beef BBQ With Salad,1058,,1099.000000,BBQ,Yes,,,Side Dish,,,,BBQ,,,,,Sri Lankan
+String Hopper Vegetable Kottu,1059,,660.000000,STRING HOPPER KOTTU,Yes,,,"String Hopper Kottu, Vegetable String Hopper Kottu",,,,String Hopper Kottu,,,,,Sri Lankan
+String Hopper Egg Kottu,1060,,840.000000,STRING HOPPER KOTTU,Yes,,,"String Hopper Kottu, Egg String Hopper Kottu",,,,String Hopper Kottu,,,,,Sri Lankan
+String Hopper Chicken Kottu,1061,,1300.000000,STRING HOPPER KOTTU,Yes,,,"String Hopper Kottu, Chicken String Hopper Kottu",,,,String Hopper Kottu,,,,,Sri Lankan
+String Hopper Fish Kottu,1062,,1199.000000,STRING HOPPER KOTTU,Yes,,,"String Hopper Kottu, Fish String Hopper Kottu",,,,String Hopper Kottu,,,,,Sri Lankan
+String Hopper Beef Kottu,1063,,1300.000000,STRING HOPPER KOTTU,Yes,,,"String Hopper Kottu, Beef String Hopper Kottu",,,,String Hopper Kottu,,,,,Sri Lankan
+String Hopper BBQ Chicken Kottu,1064,,1599.000000,STRING HOPPER KOTTU,Yes,,,String Hopper Kottu,,,,String Hopper Kottu,,,,,Sri Lankan
+String Hopper Mix Kottu,1065,,1799.000000,STRING HOPPER KOTTU,Yes,,,"String Hopper Kottu, Mixed String Hopper Kottu",,,,String Hopper Kottu,,,,,Sri Lankan
+String Hopper Seafood Kottu,1066,,1899.000000,STRING HOPPER KOTTU,Yes,,,"String Hopper Kottu, Seafood",,,,String Hopper Kottu,,,,,Sri Lankan
+Chicken Dolphin Kottu,1067,,1299.000000,DOLPHIN KOTTU ZONE,Yes,,,"Kottu, Dolphin Kottu, Chicken Dolphin Kottu",,,,Dolphin Kottu,,,,,Sri Lankan
+Beef Dolphin Kottu,1068,,1399.000000,DOLPHIN KOTTU ZONE,Yes,,,"Kottu, Dolphin Kottu, Beef Dolphin Kottu",,,,Dolphin Kottu,,,,,Sri Lankan
+Fish Dolphin Kottu,1069,,1499.000000,DOLPHIN KOTTU ZONE,Yes,,,"Kottu, Dolphin Kottu, Seafood",,,,Dolphin Kottu,,,,,Sri Lankan
+BBQ Chicken Dolphin Kottu,1070,,1599.000000,DOLPHIN KOTTU ZONE,Yes,,,"Kottu, Dolphin Kottu, Chicken Dolphin Kottu",,,,Dolphin Kottu,,,,,Sri Lankan
+Mixed Dolphin Kottu,1071,,1699.000000,DOLPHIN KOTTU ZONE,Yes,,,"Kottu, Dolphin Kottu",,,,Dolphin Kottu,,,,,Sri Lankan
+Seafood Dolphin Kottu,1072,,1899.000000,DOLPHIN KOTTU ZONE,Yes,,,"Kottu, Dolphin Kottu, Seafood Dolphin Kottu, Seafood",,,,Dolphin Kottu,,,,,Sri Lankan
+Egg Dolphin Kottu,1073,,720.000000,DOLPHIN KOTTU ZONE,Yes,,,"Kottu, Dolphin Kottu, Egg Dolphin Kottu",,,,Dolphin Kottu,,,,,Sri Lankan
+Vegetable Dolphin Kottu,1074,,660.000000,DOLPHIN KOTTU ZONE,Yes,,,"Kottu, Dolphin Kottu, Vegetable Dolphin Kottu",,,,Dolphin Kottu,,,,,Sri Lankan
+String Hopper Egg Biryani,1075,,840.000000,STRING HOPPER BIRYANI,Yes,,,"String Hopper Biriyani, Egg String Hopper Biriyani",,,,String Hopper Biriyani,,,,,Sri Lankan
+String Hopper Chicken Biryani,1076,,1300.000000,STRING HOPPER BIRYANI,Yes,,,"String Hopper Biriyani, Chicken String Hopper Biriyani",,,,String Hopper Biriyani,,,,,Sri Lankan
+String Hopper Beef Biryani,1077,,1400.000000,STRING HOPPER BIRYANI,Yes,,,"String Hopper Biriyani, Beef String Hopper Biriyani",,,,String Hopper Biriyani,,,,,Sri Lankan
+String Hopper Mix Biryani,1078,,1799.000000,STRING HOPPER BIRYANI,Yes,,,String Hopper Biriyani,,,,String Hopper Biriyani,,,,,Sri Lankan
+String Hopper Seafood Biryani,1079,,1899.000000,STRING HOPPER BIRYANI,Yes,,,"String Hopper Biriyani, Seafood String Hopper Biriyani, Seafood",,,,String Hopper Biriyani,,,,,Sri Lankan
+Chicken Noodles Kottu,1080,,1299.000000,NOODLES KOTTU ZONE,Yes,,,,,,,Noodles Kottu,,,,,Sri Lankan
+Beef Noodles Kottu,1081,,1399.000000,NOODLES KOTTU ZONE,Yes,,,,,,,Noodles Kottu,,,,,Sri Lankan
+Fish Noodles Kottu,1082,,1099.000000,NOODLES KOTTU ZONE,Yes,,,,,,,Noodles Kottu,,,,,Sri Lankan
+Seafood Noodles Kottu,1083,,1799.000000,NOODLES KOTTU ZONE,Yes,,,,,,,Noodles Kottu,,,,,Sri Lankan
+Mixed Noodles Kottu,1084,,1699.000000,NOODLES KOTTU ZONE,Yes,,,,,,,Noodles Kottu,,,,,Sri Lankan
+BBQ Chicken Noodles Kottu,1085,,1499.000000,NOODLES KOTTU ZONE,Yes,,,,,,,Noodles Kottu,,,,,Sri Lankan
+Egg Noodles Kottu,1086,,720.000000,NOODLES KOTTU ZONE,Yes,,,,,,,Noodles Kottu,,,,,Sri Lankan
+Vegetable Noodles Kottu,1087,,660.000000,NOODLES KOTTU ZONE,Yes,,,,,,,Noodles Kottu,,,,,Sri Lankan
+Parotta 02 Nos,1088,,150.000000,ROTTI ZONE,Yes,,,"Parata, Paratha, Parotta",,,,Parata,,,,,Sri Lankan
+Ghee Parotta,1089,,145.000000,ROTTI ZONE,Yes,,,"Parata, Paratha, Parotta, Ghee Parata",,,,Parata,,,,,Sri Lankan
+Egg Rotti,1090,,160.000000,ROTTI ZONE,Yes,,,Roti,,,,Roti,,,,,Sri Lankan
+Ghee Egg Rotti,1091,,240.000000,ROTTI ZONE,Yes,,,Roti,,,,Roti,,,,,Sri Lankan
+Plain Rotti 02 Nos,1092,,150.000000,ROTTI ZONE,Yes,,,Roti,,,,Roti,,,,,Sri Lankan
+Ghee Plain Rotti,1093,,145.000000,ROTTI ZONE,Yes,,,"Roti, Ghee Roti",,,,Roti,,,,,Sri Lankan
+Chocolate Rotti,1094,,360.000000,ROTTI ZONE,Yes,,,,,,,Chocolate Roti,,,,,Sri Lankan
+Cheese Parata,1095,,240.000000,ROTTI ZONE,Yes,,,"Parata, Paratha, Parotta, Cheese Parata",,,,Parata,,,,,Sri Lankan
+Cheese Chicken Rotti,1096,,1500.000000,ROTTI ZONE,Yes,,,,,,,Stuffed Roti,,,,,Sri Lankan
+Cheese Beef Rotti,1097,,1600.000000,ROTTI ZONE,Yes,,,,,,,Stuffed Roti,,,,,Sri Lankan
+Cheese Chicken Murtaba,1098,,1799.000000,ROTTI ZONE,Yes,,,"Murtabak, Chicken Murtabak",,,,Murtabak,,,,,Sri Lankan
+Cheese Beef Murtaba,1099,,1899.000000,ROTTI ZONE,Yes,,,"Murtabak, Beef Murtabak",,,,Murtabak,,,,,Sri Lankan
+Beef Samosa,1100,,120.000000,SNACKS,Yes,,,"Samosa, Beef Samosa",,,,Samosa,,,,,Sri Lankan
+Egg Roll,1101,,120.000000,SNACKS,Yes,,,"Short Eats, Rolls, Egg Roll",,,,Rolls,,,,,Sri Lankan
+Egg Patties,1102,,120.000000,SNACKS,Yes,,,"Short Eats, Patty, Patties, Egg Patty",,,,Patty,,,,,Sri Lankan
+Vegetable Rotti,1103,,100.000000,SNACKS,Yes,,,"Short Eats, Vegetable Roti",,,,Short eats ,,,,,Sri Lankan
+Chicken Rotti,1104,,145.000000,SNACKS,Yes,,,"Short Eats, Chicken Roti",,,,Roti,,,,,Sri Lankan
+Vegetable Rolls,1105,,120.000000,SNACKS,Yes,,,"Short Eats, Rolls, Vegetable Roll",,,,Rolls,,,,,Sri Lankan
+Chicken Samosa,1106,,120.000000,SNACKS,Yes,,,"Samosa, Chicken Samosa",,,,Samosa,,,,,Sri Lankan
+Chicken Rolls,1107,,120.000000,SNACKS,Yes,,,"Short Eats, Rolls, Chicken Roll",,,,Rolls,,,,,Sri Lankan
+Beef Rotti,1108,,145.000000,SNACKS,Yes,,,"Short Eats, Beef Roti",,,,Short eats ,,,,,Sri Lankan
+Milk Tea,1109,,160.000000,HOT BEVERAGES,Yes,,,"Beverage, Milk Tea",,,,Milk Tea,,,,,Sri Lankan
+Plain Tea 02 Nos,1110,,120.000000,HOT BEVERAGES,Yes,,,"Beverage, Plain Tea",,,,Tea,,,,,Sri Lankan
+Masala Tea,1111,,240.000000,HOT BEVERAGES,Yes,,,"Beverage, Masala Tea",,,,Masala Tea,,,,,Sri Lankan
+Lime Plain Tea,1112,,180.000000,HOT BEVERAGES,Yes,,,"Beverage, Plain Tea",,,,Tea,,,,,Sri Lankan
+Nestomalt,1113,,180.000000,HOT BEVERAGES,Yes,,,"Beverage, Nestomalt",,,,Nestomalt,,,,,Sri Lankan
+Nescafe,1114,,195.000000,HOT BEVERAGES,Yes,,,"Beverage, Nescafe",,,,Nescafe,,,,,Sri Lankan
+Hot Milo,1115,,240.000000,HOT BEVERAGES,Yes,,,"Beverage, Hot Milo",,,,Milo,,,,,Sri Lankan
+Ice Milo,1116,,600.000000,JUICE ZONE,Yes,,,"Beverage, Iced Milo",,,,Iced Milo,,,,,Sri Lankan
+Special Ice Milo,1117,,780.000000,JUICE ZONE,Yes,,,"Beverage, Iced Milo",,,,Iced Milo,,,,,Sri Lankan
+Vanilla Milkshake,1118,,720.000000,JUICE ZONE,Yes,,,"Beverage, Milkshake, Vanilla Milkshake",,,,Milkshake,,,,,Sri Lankan
+Sweet Lassi,1119,,660.000000,JUICE ZONE,Yes,,,"Beverage, Lassi, Sweet Lassi",,,,Lassi,,,,,Sri Lankan
+Faluda,1120,,600.000000,JUICE ZONE,Yes,,,"Beverage, Falooda",,,,Falooda,,,,,Sri Lankan
+Orange Juice,1121,,600.000000,JUICE ZONE,Yes,,,"Beverage, Juice, Fresh Juice, Fresh Fruit Juice, Orange Juice",,,,Fruit Juice,,,,,Sri Lankan
+Papaya Juice,1122,,600.000000,JUICE ZONE,Yes,,,"Beverage, Juice, Fresh Juice, Fresh Fruit Juice, Papaya Juice",,,,Fruit Juice,,,,,Sri Lankan
+Mango Juice,1123,,600.000000,JUICE ZONE,Yes,,,"Beverage, Juice, Fresh Juice, Fresh Fruit Juice, Mango Juice",,,,Fruit Juice,,,,,Sri Lankan
+Avocado Juice,1124,,600.000000,JUICE ZONE,Yes,,,"Beverage, Juice, Fresh Juice, Fresh Fruit Juice, Avocado Juice",,,,Fruit Juice,,,,,Sri Lankan
+Passion Juice,1125,,600.000000,JUICE ZONE,Yes,,,"Beverage, Juice, Fresh Juice, Fresh Fruit Juice",,,,Fruit Juice,,,,,Sri Lankan
+Watermelon Juice,1126,,600.000000,JUICE ZONE,Yes,,,"Beverage, Juice, Fresh Juice, Fresh Fruit Juice, Watermelon Juice",,,,Fruit Juice,,,,,Sri Lankan
+Lime Juice,1127,,480.000000,JUICE ZONE,Yes,,,"Beverage, Juice, Fresh Juice, Fresh Fruit Juice, Lime Juice",,,,Fruit Juice,,,,,Sri Lankan
+Lime Sprite,1128,,960.000000,JUICE ZONE,Yes,,,Beverage,,,,Lime Sprite,,,,,Sri Lankan
+Lime Coke,1129,,720.000000,JUICE ZONE,Yes,,,Beverage,,,,Lime Coke,,,,,Sri Lankan
+Ice Coffee,1130,,780.000000,JUICE ZONE,Yes,,,"Beverage, Iced Coffee",,,,Iced Coffee,,,,,Sri Lankan
+Strawberry Mojito,1131,,660.000000,MOJITO,Yes,,,"Beverage, Mojito, Strawberry Mojito",,,,Mojito,,,,,Sri Lankan
+Passion Mojito,1132,,660.000000,MOJITO,Yes,,,"Beverage, Mojito, Passion Fruit Mojito",,,,Mojito,,,,,Sri Lankan
+Blue Ocean Mojito,1133,,660.000000,MOJITO,Yes,,,"Beverage, Mojito",,,,Mojito,,,,,Sri Lankan
+Donut,1134,,180.000000,SWEET,Yes,,,Doughnut,,,,Doughnut ,,,,,Sri Lankan
+Cup Cake,1135,,180.000000,SWEET,Yes,,,Cupcake,,,,Cupcake,,,,,Sri Lankan
+Roll Cake,1136,,180.000000,SWEET,Yes,,,,,,,,,,,,Sri Lankan
+Wafers Cake,1137,,180.000000,SWEET,Yes,,,,,,,,,,,,Sri Lankan
+Tea Cake,1138,,180.000000,SWEET,Yes,,,,,,,,,,,,Sri Lankan
+Laddu,1139,,145.000000,SWEET,Yes,,,"Sweets, Indian Sweets, Laddu",,,,Laddu,,,,,Sri Lankan
+Pizza,1140,,180.000000,SHORTEATS,Yes,,,"Short Eats, Mini Pizza",,,,Mini Pizza,,,,,Sri Lankan
+Viyan Roll Koku 02 Nos,1141,,150.000000,SHORTEATS,Yes,,,"Bakery, Bun, Kimbula Bun",,,,Sweet Bun,,,,,Sri Lankan
+Fish Bun Onion,1142,,120.000000,SHORTEATS,Yes,,,"Short Eats, Fish Bun, Bun",,,,Savoury Bun,,,,,Sri Lankan
+Seeni Sambol Bun,1143,,100.000000,SHORTEATS,Yes,,,"Short Eats, Bun, Seeni Sambol Bun",,,,Savoury Bun,,,,,Sri Lankan
+Chicken Bun,1144,,145.000000,SHORTEATS,Yes,,,"Short Eats, Bun, Chicken Bun",,,,Savoury Bun,,,,,Sri Lankan
+Sausages Bun,1145,,100.000000,SHORTEATS,Yes,,,"Short Eats, Bun, Sausage Bun",,,,Savoury Bun,,,,,Sri Lankan
+Egg Bun,1146,,120.000000,SHORTEATS,Yes,,,"Short Eats, Bun, Egg Bun",,,,Savoury Bun,,,,,Sri Lankan
+Pastry,1147,,145.000000,SHORTEATS,Yes,,,"Short Eats, Pastry",,,,Pastry,,,,,Sri Lankan
+Hot Dog,1148,,300.000000,SHORTEATS,Yes,,,"Short Eats, Mini Hot Dog",,,,Mini Hot Dog,,,,,Sri Lankan
+Tea Bun 02 Nos,1149,,150.000000,SHORTEATS,Yes,,,"Bakery, Bun, Tea Bun",,,,Bun,,,,,Sri Lankan
+Jam Bun,1150,,100.000000,SHORTEATS,Yes,,,"Bakery, Bun, Jam Bun",,,,Sweet Bun,,,,,Sri Lankan
+Jam Mix Cream Bun,1151,,120.000000,SHORTEATS,Yes,,,"Bakery, Bun, Cream Bun",,,,Sweet Bun,,,,,Sri Lankan
+Cream Bun,1152,,100.000000,SHORTEATS,Yes,,,"Bakery, Bun, Cream Bun",,,,Sweet Bun,,,,,Sri Lankan
+Tea Bun Pack,1153,,145.000000,SHORTEATS,Yes,,,"Bakery, Bun, Tea Bun",,,,Sweet Bun,,,,,Sri Lankan
+Sugar Bun 02 Nos,1154,,150.000000,SHORTEATS,Yes,,,"Bakery, Bun",,,,Sweet Bun,,,,,Sri Lankan
+Dot Bun 02 Nos,1155,,150.000000,SHORTEATS,Yes,,,"Bakery, Bun",,,,Sweet Bun,,,,,Sri Lankan
+Sweet Bread,1156,,240.000000,SHORTEATS,Yes,,,"Bakery, Bread",,,,Sweet Bread,,,,,Sri Lankan
+Ada,1157,,100.000000,SHORTEATS,Yes,,,"Sweets, Sri Lankan Sweets ",,,,Ada,,,,,Sri Lankan
+Cheese,1158,,300.000000,,No,,,,,,,,,,,,
+Palandi,1159,,300.000000,,No,,,,,,,,,,,,
+Masala,1160,,300.000000,,No,,,,,,,,,,,,
+Cheese & Masala,1161,,0.000000,,No,,,,,,,,,,,,
+Cheese & Palandi,1162,,600.000000,,No,,,,,,,,,,,,
+Medium,54886_0_414,,0.000000,,No,,,,,,,,,,,,
+Large,54886_0_451,,0.000000,,No,,,,,,,,,,,,
+Name,RefID,Description,Price,Category,Individually Sellable,Brands,Categories,Generic keywords,Promotions,Special Properties and Ingredients,Uncategrized,basictype,dietarypreference,foodstate,mealtime,other,region
+Vegetable Spring with Rolls (4Pcs),41036_1,,650.000000,STARTERS & APPETIZER,Yes,,,"Spring Roll,Vegetable Spring Roll,Short Eats",,,,Spring Roll,,,,,Sri Lankan
+Vegetable Soup,41036_4,,500.000000,SOUPS,Yes,,,Soup,,,,Soup,,,,,Sri Lankan
+Chicken Spring Rolls (4Pcs),41036_5,,800.000000,STARTERS & APPETIZER,Yes,,,"Chicken Spring Roll,Spring Roll,Short Eats",,,,Spring Roll,,,,,Sri Lankan
+Prawns Spring Rolls (4Pcs),41036_6,,950.000000,STARTERS & APPETIZER,Yes,,,"Prawn Spring Roll,Spring Roll,Short Eats",,,,Spring Roll,,,,,Sri Lankan
+French Fries,41036_7,,1150.000000,STARTERS & APPETIZER,Yes,,,"Fries,Fast Food",,,,Fries,,,,,Sri Lankan
+Sweet Corn with Vegetable Soup,41036_10,,550.000000,SOUPS,Yes,,,"Soup,Sweet Corn Soup,Sweet Corn Vegetable Soup",,,,Soup,,,,,Sri Lankan
+Sweet Corn Chicken Soup,41036_11,,650.000000,SOUPS,Yes,,,"Soup,Sweet Corn Chicken Soup,Sweet Corn Soup",,,,Soup,,,,,Sri Lankan
+Cream of Mushroom Soup,41036_13,,650.000000,SOUPS,Yes,,,"Cream of Mushroom Soup,Mushroom Soup,Soup",,,,Soup,,,,,Sri Lankan
+Sweet Corn with Prawns Soup,41036_14,,650.000000,SOUPS,Yes,,,"Soup,Sweet Corn Prawn Soup,Sweet Corn Soup",,,,Soup,,,,,Sri Lankan
+Tom Yum Seafood Soup,41036_15,,750.000000,SOUPS,Yes,,,"Seafood Soup,Seafood Tom Yum Soup,Soup,Tom Yum Soup",,,,Soup,,,,,Sri Lankan
+Fire Plate Special Seafood Soup,41036_16,,750.000000,SOUPS,Yes,,,"Seafood Soup,Soup",,,,Soup,,,,,Sri Lankan
+Deviled Crab,41036_17,,1600.000000,CRABS,Yes,,,"Devilled Crab,Side Dish",,,,Devilled Crab,,,,,Sri Lankan Chinese
+Spicy Crab,41036_18,,1600.000000,CRABS,Yes,,,"Chilli Crab,Side Dish",,,,Chilli Crab,,,,,Sri Lankan Chinese
+Pepper Crab,41036_19,,1600.000000,CRABS,Yes,,,"Black Pepper Crab,Side Dish",,,,Black Pepper Crab,,,,,Sri Lankan
+Singapore Style Chilli Crab,41036_20,,1600.000000,CRABS,Yes,,,"Chilli Crab,Side Dish",,,,Chilli Crab,,,,,Sri Lankan Chinese
+Sri Lankan Style Crab,41036_21,,1750.000000,CRABS,Yes,,,"Crab Curry,Curry",,,,Curry,,,,,Sri Lankan
+Deviled Prawns,41036_22,,1980.000000,PRAWNS,Yes,,,"Devilled Prawn,Side Dish",,,,Devilled Prawn,,,,,Sri Lankan Chinese
+Spicy Prawns,41036_23,,1980.000000,PRAWNS,Yes,,,"Chilli Prawns,Side Dish",,,,Chilli Prawns,,,,,Sri Lankan Chinese
+Hot Butter Prawns,41036_24,,1980.000000,PRAWNS,Yes,,,"Hot Butter Prawns,Side Dish",,,,Hot Butter Prawns,,,,,Sri Lankan Chinese
+Hot Garlic Prawns,41036_25,,1980.000000,PRAWNS,Yes,,,"Hot Garlic Prawns,Garlic Prawns,Side Dish",,,,,,,,,Sri Lankan Chinese
+Battered Prawns,41036_26,,1980.000000,PRAWNS,Yes,,,"Battered Prawns,Fried Prawns,Side Dish",,,,Fried Prawns,,,,,Sri Lankan
+Sri Lankan Style Prawns,41036_27,,1980.000000,PRAWNS,Yes,,,"Prawn Curry,Curry",,,,Curry,,,,,Sri Lankan
+Deviled Cuttlefish,41036_28,,1750.000000,CUTTLEFISH,Yes,,,"Devilled Cuttlefish,Side Dish",,,,Devilled Cuttlefish,,,,,Sri Lankan Chinese
+Spicy Cuttlefish,41036_29,,1750.000000,CUTTLEFISH,Yes,,,"Chilli Cuttlefish,Side Dish",,,,Chilli Cuttlefish,,,,,Sri Lankan Chinese
+Hot Butter Cuttlefish,41036_30,,1750.000000,CUTTLEFISH,Yes,,,"Hot Butter Cuttlefish,Side Dish",,,,Hot Butter Cuttlefish,,,,,Sri Lankan Chinese
+Battered Cuttlefish,41036_31,,1750.000000,CUTTLEFISH,Yes,,,"Batter Fried Cuttlefish,Fried Cuttlefish,Side Dish",,,,Fried Cuttlefish,,,,,Sri Lankan
+Thai Cuttlefish,41036_32,,1750.000000,CUTTLEFISH,Yes,,,Side Dish,,,,Stir Fried Cuttlefish,,,,,Sri Lankan
+Sri Lankan Style Cuttlefish,41036_33,,1750.000000,CUTTLEFISH,Yes,,,"Cuttlefish Curry,Curry",,,,Curry,,,,,Sri Lankan
+Deviled Fish,41036_34,,1980.000000,FISH,Yes,,,"Devilled Fish,Side Dish",,,,Devilled Fish,,,,,Sri Lankan Chinese
+Spicy Fish,41036_35,,1980.000000,FISH,Yes,,,"Chilli Fish,Side Dish",,,,Chilli Fish,,,,,Sri Lankan Chinese
+Hot Garlic Fish,41036_36,,1980.000000,FISH,Yes,,,"Hot Garlic Fish,Side Dish",,,,Garlic Fish,,,,,Sri Lankan
+Hot Butter Fish,41036_37,,1980.000000,FISH,Yes,,,"Hot Butter Fish,Side Dish",,,,Hot Butter Fish,,,,,Sri Lankan Chinese
+Fried Fish,41036_38,,2200.000000,FISH,Yes,,,"Fried Fish,Side Dish",,,,Fried Fish,,,,,Sri Lankan
+Sweet & Sour Fish,41036_39,,1980.000000,FISH,Yes,,,"Sweet and Sour Fish,Side Dish",,,,Sweet and Sour Fish,,,,,Sri Lankan Chinese
+Fish with Spring Onion & Ginger,41036_40,,1980.000000,FISH,Yes,,,"Fried Fish,Side Dish",,,,Fried Fish,,,,,Sri Lankan
+Deviled Chicken,41036_41,,1800.000000,CHICKEN,Yes,,,"Devilled Chicken,Side Dish",,,,Devilled Chicken,,,,,Sri Lankan Chinese
+Spicy Chicken (Boneless),41036_42,,1980.000000,CHICKEN,Yes,,,"Chilli Chicken,Side Dish",,,,Chilli Chicken,,,,,Sri Lankan Chinese
+Hot Butter Chicken (Boneless),41036_43,,1600.000000,CHICKEN,Yes,,,"Hot Butter Chicken,Side Dish",,,,Hot Butter Chicken,,,,,Sri Lankan Chinese
+Hot Garlic Chicken (Boneless),41036_44,,1600.000000,CHICKEN,Yes,,,"Hot Garlic Chicken,Side Dish",,,,Garlic Chicken,,,,,Sri Lankan
+Chicken with Dry Red Chilies (Boneless),41036_45,,1800.000000,CHICKEN,Yes,,,"Chilli Chicken,Side Dish",,,,Chilli Chicken,,,,,Sri Lankan Chinese
+Sri Lankan Style Chicken,41036_46,,1750.000000,CHICKEN,Yes,,,"Chicken Curry,Curry",,,,Curry,,,,,Sri Lankan
+Sweet & Sour Chicken (Boneless),41036_47,,1600.000000,CHICKEN,Yes,,,"Sweet and Sour Chicken,Side Dish",,,,Sweet and Sour Chicken,,,,,Sri Lankan Chinese
+Chili Chicken with Cashew Nuts (Boneless),41036_48,,1600.000000,CHICKEN,Yes,,,"Chilli Chicken,Side Dish",,,,Chilli Chicken,,,,,Sri Lankan Chinese
+Deviled Beef,41036_49,,1850.000000,BEEF,Yes,,,"Devilled Beef,Side Dish",,,,Devilled Beef,,,,,Sri Lankan Chinese
+Spicy Beef,41036_50,,1850.000000,BEEF,Yes,,,"Chilli Beef,Side Dish",,,,Chilli Beef,,,,,Sri Lankan Chinese
+Pepper Beef,41036_51,,1850.000000,BEEF,Yes,,,"Black Pepper Beef,Pepper Beef,Side Dish",,,,Black Pepper Beef,,,,,Sri Lankan
+Beef with Dry Red Chilli,41036_52,,2050.000000,BEEF,Yes,,,"Chilli Beef,Side Dish",,,,Chilli Beef,,,,,Sri Lankan Chinese
+Sliced Beef with Spring Onion & Ginger,41036_53,,1850.000000,BEEF,Yes,,,"Fried Beef,Side Dish",,,,Fried Beef,,,,,Sri Lankan
+Sri Lankan Style Beef,41036_54,,1850.000000,BEEF,Yes,,,"Beef Curry,Curry",,,,Curry,,,,,Sri Lankan
+Deviled Mutton,41036_55,,2350.000000,MUTTON,Yes,,,"Devilled Mutton,Side Dish",,,,Devilled Mutton,,,,,Sri Lankan Chinese
+Pepper Mutton,41036_56,,2350.000000,MUTTON,Yes,,,"Black Pepper Mutton,Side Dish",,,,Black Pepper Mutton,,,,,Sri Lankan
+Sri Lankan Style Mutton,41036_57,,2350.000000,MUTTON,Yes,,,"Mutton Curry,Curry",,,,Curry,,,,,Sri Lankan
+Deviled Pork,41036_58,,1790.000000,PORK,Yes,,,"Devilled Pork,Side Dish",,,,Devilled Pork,,,,,Sri Lankan Chinese
+Spicy Pork,41036_59,,1790.000000,PORK,Yes,,,"Chilli Pork,Side Dish",,,,Chilli Pork,,,,,Sri Lankan
+Pepper Pork,41036_60,,1790.000000,PORK,Yes,,,"Black Pepper Pork,Side Dish",,,,Black Pepper Pork,,,,,Sri Lankan
+Pork with Dry Red Chilli,41036_61,,1790.000000,PORK,Yes,,,"Chilli Pork,Side Dish",,,,Chilli Pork,,,,,Sri Lankan Chinese
+Sri Lankan Style Pork,41036_62,,1790.000000,PORK,Yes,,,"Pork Curry,Curry",,,,Curry,,,,,Sri Lankan
+Vegetable Koththu,41036_63,,665.000000,KOTHTHU,Yes,,,"Kottu,Vegetable Kottu",,,,Kottu,,,,,Sri Lankan
+Egg Koththu,41036_64,,770.000000,KOTHTHU,Yes,,,"Egg Kottu,Kottu",,,,Kottu,,,,,Sri Lankan
+Chicken Koththu,41036_65,,945.000000,KOTHTHU,Yes,,,"Chicken Kottu,Kottu",,,,Kottu,,,,,Sri Lankan
+Fish Koththu,41036_66,,980.000000,KOTHTHU,Yes,,,"Fish Kottu,Kottu",,,,Kottu,,,,,Sri Lankan
+Beef Koththu,41036_67,,1050.000000,KOTHTHU,Yes,,,"Beef Kottu,Kottu",,,,Kottu,,,,,Sri Lankan
+Pork Koththu,41036_68,,1050.000000,KOTHTHU,Yes,,,"Kottu,Pork Kottu",,,,Kottu,,,,,Sri Lankan
+Vegetable Cheese Koththu,41036_69,,950.000000,CHEESE KOTHTHU,Yes,,,"Cheese Kottu,Kottu,Vegetable Cheese Kottu",,,,Kottu,,,,,Sri Lankan
+Egg & Vegetable  Cheese Koththu,41036_70,,1080.000000,CHEESE KOTHTHU,Yes,,,"Cheese Kottu,Egg Cheese Kottu,Kottu",,,,Kottu,,,,,Sri Lankan
+Chicken,41036_71,,0.000000,,No,,,,,,,,,,,,
+Fish,41036_72,,0.000000,,No,,,,,,,,,,,,
+Beef,41036_73,,0.000000,,No,,,,,,,,,,,,
+Cheese Koththu Chicken,41036_74,,1600.000000,CHEESE KOTHTHU,Yes,,,"Cheese Kottu,Chicken Cheese Kottu,Kottu",,,,Kottu,,,,,Sri Lankan
+Fire Plate Special Roast Chicken Cheese Koththu,41036_75,,2050.000000,CHEESE KOTHTHU,Yes,,,"Cheese Kottu,Chicken Cheese Kottu,Kottu",,,,Kottu,,,,,Sri Lankan
+Fish Stew,41036_76,,1950.000000,STEWS,Yes,,,"Fish Stew,Stew",,,,Stew,,,,,Sri Lankan
+Chicken Stew,41036_77,,1800.000000,STEWS,Yes,,,"Chicken Stew,Stew",,,,Stew,,,,,Sri Lankan
+Beef Stew,41036_78,,1950.000000,STEWS,Yes,,,"Beef Stew,Stew",,,,Stew,,,,,Sri Lankan
+Pork Stew,41036_79,,1800.000000,STEWS,Yes,,,"Pork Stew,Stew",,,,Stew,,,,,Sri Lankan
+Mutton Stew,41036_80,,2350.000000,STEWS,Yes,,,"Mutton Stew,Stew",,,,Stew,,,,,Sri Lankan
+Deviled Mushroom,41036_81,,700.000000,VEGETABLES,Yes,,,"Devilled Mushroom,Side Dish",,,,Devilled Mushroom,,,,,Sri Lankan Chinese
+Mix Vegetable Chop Suey,41036_82,,980.000000,VEGETABLES,Yes,,,"Chop Suey,Vegetable Chop Suey",,,,Chop Suey,,,,,Sri Lankan
+Hot Butter Mushroom,41036_83,,840.000000,VEGETABLES,Yes,,,"Hot Butter Mushroom,Side Dish",,,,Hot Butter Mushroom,,,,,Sri Lankan Chinese
+Boiled Vegetables,41036_84,,1050.000000,VEGETABLES,Yes,,,"Boiled Vegetables,Side Dish",,,,Boiled Vegetables,,,,,Sri Lankan
+Vegetable Tempura,41036_85,,1090.000000,VEGETABLES,Yes,,,"Vegetable Tempura,Side Dish",,,,Vegetable Tempura,,,,,Sri Lankan
+Kangkung with Garlic,41036_86,,560.000000,VEGETABLES,Yes,,,"Garlic Kang Kung,Kang Kung,Side Dish",,,,Garlic Kang Kung,,,,,Sri Lankan
+Hot Butter Baby Corn,41036_87,,1330.000000,VEGETABLES,Yes,,,Side Dish,,,,Baby Corn,,,,,Sri Lankan
+Fire Plate Deviled Soya,41036_88,,700.000000,VEGETABLES,Yes,,,"Devilled Soya,Side Dish",,,,Devilled Soya,,,,,Sri Lankan
+Hot Butter Soya,41036_89,,700.000000,VEGETABLES,Yes,,,Side Dish,,,,Hot Butter Soya,,,,,Sri Lankan
+Dry Red Chilli Soya,41036_90,,700.000000,VEGETABLES,Yes,,,Side Dish,,,,Chilli Soya,,,,,Sri Lankan
+Onion & Tomato Salad,41036_91,,580.000000,SALADS,Yes,,,Salad,,,,Salad,,,,,Sri Lankan
+Mix Vegetable Salad,41036_92,,880.000000,SALADS,Yes,,,"Vegetable Salad,Salad",,,,Salad,,,,,Sri Lankan
+Coleslaw Salad,41036_93,,950.000000,SALADS,Yes,,,"Coleslaw,Salad",,,,Salad,,,,,Sri Lankan
+Green Salad,41036_94,,1100.000000,SALADS,Yes,,,"Green Salad,Salad",,,,Salad,,,,,Sri Lankan
+Green Salad with Chicken,41036_95,,1250.000000,SALADS,Yes,,,"Chicken Salad,Green Salad,Salad",,,,Salad,,,,,Sri Lankan
+Large,41036_97,,0.000000,,No,,,,,,,,,,,,
+Vegetable Chop Suey Rice,41036_98,,1250.000000,CHOP SUEY RICE & NOODLE Per Person,Yes,,,"Chop Suey Rice,Vegetable Chop Suey Rice",,,,Chop Suey Rice,,,,,Sri Lankan Chinese
+Mix Chop Suey Rice,41036_99,"Chicken, beef, pork.",2100.000000,CHOP SUEY RICE & NOODLE Per Person,Yes,,,"Chop Suey Rice,Mixed Chop Suey Rice",,,,Chop Suey Rice,,,,,Sri Lankan Chinese
+Sea Food Chop Suey Rice,41036_100,,2100.000000,CHOP SUEY RICE & NOODLE Per Person,Yes,,,"Chop Suey Rice,Seafood Chop Suey Rice",,,,Chop Suey Rice,Pescetarian,,,,Sri Lankan Chinese
+Fire Plate Special Chop Suey Rice (Meat & Seafood),41036_101,,2450.000000,CHOP SUEY RICE & NOODLE Per Person,Yes,,,"Chop Suey Rice,Mixed Chop Suey Rice",,,,Chop Suey Rice,,,,,Sri Lankan Chinese
+Vegetable Chop Suey Noodles,41036_102,,1250.000000,CHOP SUEY RICE & NOODLE Per Person,Yes,,,Noodles,,,,Chop Suey Noodles,,,,,Sri Lankan Chinese
+Mix Chop Suey Noodles,41036_103,"Chicken, beef, pork.",2100.000000,CHOP SUEY RICE & NOODLE Per Person,Yes,,,Noodles,,,,Chop Suey Noodles,,,,,Sri Lankan Chinese
+Sea Food Chop Suey Noodles,41036_104,,2100.000000,CHOP SUEY RICE & NOODLE Per Person,Yes,,,Noodles,,,,Chop Suey Noodles,Pescetarian,,,,Sri Lankan Chinese
+Fire Plate Special Chop Suey Noodles  (Meat & Seafood),41036_105,,2450.000000,CHOP SUEY RICE & NOODLE Per Person,Yes,,,Noodles,,,,Chop Suey Noodles,,,,,Sri Lankan Chinese
+Vegetable Fried Rice,41036_106,,720.000000,FRIED RICE (BASMATHI) Per Person,Yes,,,"Fried Rice,Vegetable Fried Rice",,,,Fried Rice,,,,,Sri Lankan Chinese
+Vegetable & Egg Fried Rice,41036_107,,860.000000,FRIED RICE (BASMATHI) Per Person,Yes,,,"Egg Fried Rice,Fried Rice",,,,Fried Rice,,,,,Sri Lankan Chinese
+Garlic & Egg Fried Rice,41036_108,,860.000000,FRIED RICE (BASMATHI) Per Person,Yes,,,"Egg Fried Rice,Fried Rice,Garlic Fried Rice",,,,Fried Rice,,,,,Sri Lankan Chinese
+Chicken Fried Rice,41036_109,,980.000000,FRIED RICE (BASMATHI) Per Person,Yes,,,"Chicken Fried Rice,Fried Rice",,,,Fried Rice,,,,,Sri Lankan Chinese
+Pineapple Rice with Chicken & Cashew Nuts,41036_110,,1200.000000,FRIED RICE (BASMATHI) Per Person,Yes,,,"Chicken Fried Rice,Fried Rice,Pineapple Fried Rice",,,,Fried Rice,,,,,Sri Lankan Chinese
+Mix Fried Rice  (Meat & Seafood),41036_111,,1280.000000,FRIED RICE (BASMATHI) Per Person,Yes,,,"Fried Rice,Mixed Fried Rice",,,,Fried Rice,,,,,Sri Lankan Chinese
+Fried Rice with Beef,41036_112,,1150.000000,FRIED RICE (BASMATHI) Per Person,Yes,,,"Beef Fried Rice,Fried Rice",,,,Fried Rice,,,,,Sri Lankan Chinese
+Fried Rice With Pork,41036_113,,1080.000000,FRIED RICE (BASMATHI) Per Person,Yes,,,"Fried Rice,Pork Fried Rice",,,,Fried Rice,,,,,Sri Lankan Chinese
+Fried Rice with Chicken & Prawns,41036_114,,1200.000000,FRIED RICE (BASMATHI) Per Person,Yes,,,"Fried Rice,Mixed Fried Rice",,,,Fried Rice,,,,,Sri Lankan Chinese
+Fire Plate Special Sea Food Fried Rice,41036_115,,1350.000000,FRIED RICE (BASMATHI) Per Person,Yes,,,"Fried Rice,Seafood Fried Rice",,,,Fried Rice,,,,,Sri Lankan Chinese
+Nasi Gorenge Rice,41036_116,,1350.000000,FRIED RICE (BASMATHI) Per Person,Yes,,,Nasi Goreng,,,,Nasi Goreng,,,,,Sri Lankan
+Ginger Rice With Chicken,41036_117,,1080.000000,FRIED RICE (BASMATHI) Per Person,Yes,,,"Chicken Fried Rice,Fried Rice",,,,Fried Rice,,,,,Sri Lankan Chinese
+Seafood Thai Rice,41036_118,,1280.000000,FRIED RICE (BASMATHI) Per Person,Yes,,,"Fried Rice,Seafood Fried Rice,Thai Fried Rice,Thai Seafood Fried Rice",,,,Fried Rice,,,,,Sri Lankan
+Mix Spicy Thai Rice,41036_119,"Chicken, beef, pork.",1200.000000,FRIED RICE (BASMATHI) Per Person,Yes,,,"Fried Rice,Mixed Fried Rice,Thai Fried Rice",,,,Fried Rice,,,,,Sri Lankan
+Seafood Mongolian Rice,41036_120,,1280.000000,FRIED RICE (BASMATHI) Per Person,Yes,,,"Mongolian Rice,Mongolian Seafood Rice",,,,Mongolian Rice,,,,,Sri Lankan
+Mix Spicy Mongolian Rice,41036_121,"Chicken, beef, pork.",1200.000000,FRIED RICE (BASMATHI) Per Person,Yes,,,"Mongolian Mixed Rice,Mongolian Rice",,,,Mongolian Rice,,,,,Sri Lankan
+Steam Rice,41036_122,,580.000000,RICE,Yes,,,"Steam Rice,Steamed Rice,Rice",,,,Steamed Rice,,,,,Sri Lankan
+Vegetable Biriyani,41036_123,,860.000000,RICE,Yes,,,"Vegetable Biriyani,Biriyani",,,,Biriyani,,,,,Sri Lankan
+Chicken Biriyani,41036_124,,1580.000000,RICE,Yes,,,"Chicken Biriyani,Biriyani",,,,Biriyani,,,,,Sri Lankan
+Mutton Biriyani,41036_125,,2100.000000,RICE,Yes,,,"Mutton Biriyani,Biriyani",,,,Biriyani,,,,,Sri Lankan
+Fried Noodles with Vegetables,41036_126,,720.000000,NOODLES Per Person,Yes,,,"Vegetable Fried Noodles,Noodles",,,,Fried Noodles,,,,,Sri Lankan Chinese
+Large435,41036_127,,0.000000,,No,,,,,,,,,,,,
+Fried Noodles with Egg,41036_128,,860.000000,NOODLES Per Person,Yes,,,"Egg Fried Noodles,Noodles",,,,Fried Noodles,,,,,Sri Lankan Chinese
+Fried Noodles with Chicken,41036_129,,980.000000,NOODLES Per Person,Yes,,,"Chicken Fried Noodles,Noodles",,,,Fried Noodles,,,,,Sri Lankan Chinese
+Fried Noodles with Beef,41036_130,,1150.000000,NOODLES Per Person,Yes,,,"Beef Fried Noodles,Noodles",,,,Fried Noodles,,,,,Sri Lankan Chinese
+Fried Noodles with Pork,41036_131,,1080.000000,NOODLES Per Person,Yes,,,"Pork Fried Noodles,Noodles",,,,Fried Noodles,,,,,Sri Lankan Chinese
+Fried Noodles with Chicken & Prawns,41036_132,,1200.000000,NOODLES Per Person,Yes,,,"Mixed Fried Noodles,Noodles",,,,Fried Noodles,,,,,Sri Lankan Chinese
+Mix Fried Noodles  (Meat & Seafood),41036_133,,1280.000000,NOODLES Per Person,Yes,,,"Mixed Fried Noodles,Noodles",,,,Fried Noodles,,,,,Sri Lankan Chinese
+Fire Plate Special Seafood Noodles,41036_134,,1350.000000,NOODLES Per Person,Yes,,,"Seafood Fried Noodles,Noodles",,,,Fried Noodles,,,,,Sri Lankan Chinese
+Singapore Fried Meehon with Egg & Vegetables,41036_135,,1200.000000,NOODLES Per Person,Yes,,,Mee Hoon,,,,Mee Hoon,,,,,Sri Lankan
+Singapore Fried Meehon with Chicken & Prawns,41036_136,,1350.000000,NOODLES Per Person,Yes,,,Mee Hoon,,,,Mee Hoon,,,,,Sri Lankan
+Sri Lankan Omelets,41036_137,,930.000000,SAVOURIES,Yes,,,"Omelette,Sri Lankan Omelette,Side Dish",,,,Omelette,,,,,Sri Lankan
+Chicken Omelets,41036_138,,1080.000000,SAVOURIES,Yes,,,"Chicken Omelette,Omelette,Side Dish",,,,Omelette,,,,,Sri Lankan
+Cheese Omelets,41036_139,,1080.000000,SAVOURIES,Yes,,,"Cheese Omelette,Omelette,Side Dish",,,,Omelette,,,,,Sri Lankan
+Fried Cashew Nuts,41036_140,,1800.000000,SAVOURIES,Yes,,,"Fried Cashew Nut,Cashew Nuts,Side Dish",,,,Cashew Nuts,,,,,Sri Lankan
+Vegetable & Cheese Sandwich,41036_144,,1050.000000, SANDWICHES,Yes,,,"Cheese Sandwich,Sandwich,Vegetable Sandwich",,,,Sandwiches,,,,,Sri Lankan
+Egg & Vegetable Cheese Sandwich,41036_145,,1200.000000, SANDWICHES,Yes,,,"Egg Sandwich,Sandwich",,,,Sandwiches,,,,,Sri Lankan
+Fish Sandwich,41036_146,,1550.000000, SANDWICHES,Yes,,,Sandwich,,,,Sandwiches,,,,,Sri Lankan
+Chicken Sandwich,41036_147,,1550.000000, SANDWICHES,Yes,,,"Chicken Sandwich,Sandwich",,,,Sandwiches,,,,,Sri Lankan
+Fire PlateÂ Special Club Sandwich,41036_148,,1850.000000, SANDWICHES,Yes,,,Sandwich,,,,Sandwiches,,,,,Sri Lankan
+Vanilla Ice Cream,41036_149,,580.000000,DESSERTS,Yes,,,"Ice Cream,Vanilla Ice Cream,Desserts",,,,Ice Cream,,,,,Sri Lankan
+Chocolate Ice Cream,41036_150,,580.000000,DESSERTS,Yes,,,"Ice Cream,Chocolate Ice Cream,Desserts",,,,Ice Cream,,,,,Sri Lankan
+Strawberry Ice cream,41036_151,,580.000000,DESSERTS,Yes,,,"Ice Cream,Strawberry Ice Cream,Desserts",,,,Ice Cream,,,,,Sri Lankan
+Watalappan,41036_152,,650.000000,DESSERTS,Yes,,,"Watalappam,Desserts",,,,Watalappam,,,,,Sri Lankan
+Caramel Pudding,41036_153,,650.000000,DESSERTS,Yes,,,"Caramel Pudding,Desserts,Pudding",,,,Pudding,,,,,Sri Lankan
+Fruit Salad S/P,41036_154,,420.000000,DESSERTS,Yes,,,"Fruit Salad,Desserts",,,,Fruit Salad,,,,,Sri Lankan
+Fruit Salad with Ice Cream S/P,41036_155,,490.000000,DESSERTS,Yes,,,"Fruit Salad,Fruit Salad with Ice Cream,Desserts",,,,Fruit Salad,,,,,Sri Lankan
+Chinese Set Menu - Vege,41036_156,"Vegetable fried rice (basmathi), deviled soya, vegetable chop Suey, hot butter mushroom and vegetarian chilli paste.",980.000000,SET MENU,Yes,,,"Fried Rice,Vegetable Fried Rice,Set Menu",,,,Fried Rice,,,,,Sri Lankan Chinese
+Chinese Set Menu - Chicken,41036_157,"Vegetable & Egg fride rice (Basmathi), deviled chicken, vegetable chop suey, hot butter mushroom, chilli paste.",1350.000000,SET MENU,Yes,,,"Chicken Fried Rice,Fried Rice,Set Menu",,,,Fried Rice,,,,,Sri Lankan Chinese
+Chinese Set Menu - Fish,41036_158,"Vegetable & Egg fride rice (Basmathi), deviled fish, vegetable chop suey, hot butter mushroom, chilli paste.",1350.000000,SET MENU,Yes,,,"Fish Fried Rice,Fried Rice,Set Menu",,,,Fried Rice,,,,,Sri Lankan Chinese
+Nasi Goreng Set Menu - Chicken,41036_159,"Nasi Goreng Rice with Prawns (Basmathi), Deviled chicken ,hot butter mushroom, vegetable chop suey, chilli paste.",1480.000000,SET MENU,Yes,,,"Chicken Nasi Goreng,Nasi Goreng",,,,Nasi Goreng,,,,,Sri Lankan
+Nasi Goreng Set Menu - Fish,41036_160," Nasi goreng rice with prawns (Basmathi) deviled fish, hot butter mushroom vegetable chop suey, chilli paste.",1480.000000,SET MENU,Yes,,,Nasi Goreng,,,,Nasi Goreng,,,,,Sri Lankan
+Fire Plate Executive Set Menu - Chicken,41036_161,"Vegetable & Egg Fired Rice (Basmathi), Deviled Chicken, Hot Butter Cuttlefish, Hot Butter Mushroom, Vegetable Chop Suey, Fried Egg, Chilli Paste",1900.000000,SET MENU,Yes,,,"Chicken Fried Rice,Fried Rice,Set Menu",,,,Fried Rice,,,,,Sri Lankan Chinese
+Fire Plate Executive Set Menu - Fish,41036_162,"Vegetable & egg fired rice (Basmathi), deviled fish, hot butter cuttlefish, hot butter mushroom, vegetable chop suey, fried Egg, chilli paste",2000.000000,SET MENU,Yes,,,"Fish Fried Rice,Fried Rice,Set Menu",,,,Fried Rice,,,,,Sri Lankan Chinese
+Fire Plate Executive Set Menu - Beef,41036_163,"Vegetable & egg fried rice (Basmathi), deviled beef, hot butter cuttlefish, hot butter, mushroom, vegetable chop suey, fried egg, chilli paste.",2100.000000,SET MENU,Yes,,,"Beef Fried Rice,Fried Rice,Set Menu",,,,Fried Rice,,,,,Sri Lankan Chinese
+Fire Plate Executive Set Menu - Pork,41036_164,"Vegetable & egg fired rice (Basmathi), deviled pork, hot butter cuttlefish, hot butter mushroom, vegetable chop suey, fried Egg, chilli paste",2100.000000,SET MENU,Yes,,,"Fried Rice,Pork Fried Rice,Set Menu",,,,Fried Rice,,,,,Sri Lankan Chinese
+Lime Juice,41036_165,,650.000000,FRESH JUICES,Yes,,,"Fresh Fruit Juice,Fresh Juice,Juice,Lime Juice,Beverage",,,,Fruit Juice,,,,,Sri Lankan
+Water Melon Juice,41036_166,,580.000000,FRESH JUICES,Yes,,,"Fresh Fruit Juice,Fresh Juice,Juice,Watermelon Juice,Beverage",,,,Fruit Juice,,,,,Sri Lankan
+Papaya Juice,41036_167,,650.000000,FRESH JUICES,Yes,,,"Fresh Fruit Juice,Fresh Juice,Juice,Papaya Juice,Beverage",,,,Fruit Juice,,,,,Sri Lankan
+Avacado Juice,41036_168,,650.000000,FRESH JUICES,Yes,,,"Avocado Juice,Fresh Fruit Juice,Fresh Juice,Juice,Beverage",,,,Fruit Juice,,,,,Sri Lankan
+Wood Apple Juice,41036_169,,650.000000,FRESH JUICES,Yes,,,"Fresh Fruit Juice,Fresh Juice,Juice,Wood Apple Juice,Beverage",,,,Fruit Juice,,,,,Sri Lankan
+Pine Apple Juice,41036_170,,700.000000,FRESH JUICES,Yes,,,"Fresh Fruit Juice,Fresh Juice,Juice,Pineapple Juice,Beverage",,,,Fruit Juice,,,,,Sri Lankan
+Apple Juice,41036_171,,700.000000,FRESH JUICES,Yes,,,"Apple Juice,Fresh Fruit Juice,Fresh Juice,Juice,Beverage",,,,Fruit Juice,,,,,Sri Lankan
+Mango Juice,41036_173,,700.000000,FRESH JUICES,Yes,,,"Fresh Fruit Juice,Fresh Juice,Juice,Mango Juice,Beverage",,,,Fruit Juice,,,,,Sri Lankan
+Passion Fruit Juice,41036_174,,650.000000,FRESH JUICES,Yes,,,"Fresh Fruit Juice,Fresh Juice,Juice,Passion Fruit Juice,Passionfruit Juice,Beverage",,,,Fruit Juice,,,,,Sri Lankan
+Guava Juice,41036_175,,650.000000,FRESH JUICES,Yes,,,"Fresh Fruit Juice,Fresh Juice,Guava Juice,Juice,Beverage",,,,Fruit Juice,,,,,Sri Lankan
+Soursop Juice,41036_176,,650.000000,FRESH JUICES,Yes,,,"Fresh Fruit Juice,Fresh Juice,Juice,Soursop Juice,Beverage",,,,Fruit Juice,,,,,Sri Lankan
+Abarella Juice,41036_177,,580.000000,FRESH JUICES,Yes,,,"Ambarella Juice,Fresh Fruit Juice,Fresh Juice,Juice,Beverage",,,,Fruit Juice,,,,,Sri Lankan
+Carrot Juice,41036_178,,580.000000,FRESH JUICES,Yes,,,"Carrot Juice,Fresh Juice,Juice,Beverage",,,,Juice,,,,,Sri Lankan
+Starfruit Juice,41036_179,,580.000000,FRESH JUICES,Yes,,,"Fresh Fruit Juice,Fresh Juice,Juice,Star Fruit Juice,Beverage",,,,Fruit Juice,,,,,Sri Lankan
+Mix Fruit Juice,41036_180,,650.000000,FRESH JUICES,Yes,,,"Fresh Fruit Juice,Fresh Juice,Juice,Mixed Fruit Juice,Beverage",,,,Fruit Juice,,,,,Sri Lankan
+Grepes Juice,41036_181,,1150.000000,FRESH JUICES,Yes,,,"Fresh Fruit Juice,Fresh Juice,Grape Juice,Juice,Beverage",,,,Fruit Juice,,,,,Sri Lankan
+Banana Milk shake,41036_182,,780.000000,MILK SHAKES,Yes,,,"Banana Milkshake,Milkshake,Beverage",,,,Milkshake,,,,,Sri Lankan
+Chocolate Milk shake,41036_183,,900.000000,MILK SHAKES,Yes,,,"Chocolate Milkshake,Milkshake,Beverage",,,,Milkshake,,,,,Sri Lankan
+Vanilla Milk shake,41036_184,,900.000000,MILK SHAKES,Yes,,,"Milkshake,Vanilla Milkshake,Beverage",,,,Milkshake,,,,,Sri Lankan
+Mango Milk shake,41036_185,,780.000000,MILK SHAKES,Yes,,,"Mango Milkshake,Milkshake,Beverage",,,,Milkshake,,,,,Sri Lankan
+Avacado Milk shake,41036_186,,780.000000,MILK SHAKES,Yes,,,"Avocado Milkshake,Milkshake,Beverage",,,,Milkshake,,,,,Sri Lankan
+Woodapple Milk shake,41036_187,,780.000000,MILK SHAKES,Yes,,,"Milkshake,Beverage",,,,Milkshake,,,,,Sri Lankan
+Faluda Milk shake,41036_188,,780.000000,MILK SHAKES,Yes,,,"Falooda Milkshake,Milkshake,Beverage",,,,Milkshake,,,,,Sri Lankan
+Strawberry Milk shake,41036_189,,900.000000,MILK SHAKES,Yes,,,"Milkshake,Strawberry Milkshake,Beverage",,,,Milkshake,,,,,Sri Lankan
+"Mango Boom Energy Boost (Mango, Banana & Orange)",41036_190,,850.000000,SMOOTHIES (WITH YOGHURT & HONEY),Yes,,,"Mango Smoothie,Smoothie,Beverage",,,,Smoothie,,,,,Sri Lankan
+Avacado Blush,41036_191,,850.000000,SMOOTHIES (WITH YOGHURT & HONEY),Yes,,,"Avocado Smoothie,Smoothie,Beverage",,,,Smoothie,,,,,Sri Lankan
+"Pineapple Sunshine (Pineapple, Banana & Mango)",41036_192,,850.000000,SMOOTHIES (WITH YOGHURT & HONEY),Yes,,,"Pineapple Smoothie,Smoothie,Beverage",,,,Smoothie,,,,,Sri Lankan
+Chicken Biriyani Sawan - Fried Chicken (For 6 Persons),41036_193,"Fried Chicken Leg 6, Boiled fried Egg 6, Pineapple Slice 6, Chicken Gravy, Ritha, Mango Chutney, Chili Paste.",5000.000000,PROMOTIONS,Yes,,,,,,,Biriyani,Chicken,,,,Sri Lankan
+Mutton Biriyani Sawan (For 7 Persons),41036_194,"Mutton 1kg, Boiled fried Egg 7, Pineapple Slice 7, Mutton Gravy, Ritha, Mango Chutney, Minchi sambal.",7900.000000,PROMOTIONS,Yes,,,,,,,Biriyani,Mutton,,,,Sri Lankan
+Chicken Biriyani with pepsi 1L,41036_195,"Pepsi 1L  -  01,  
+Chicken Biriyani Single - 05, 
+
+",7900.000000,PROMOTIONS,Yes,,,,,,,Biriyani,Chicken,,,Devilled,Sri Lankan
+Fire Plate Special Rice - Small( For2 adult),41036_196,"Mix with Seafood, Crab 01,Chicken, Beef, Pork and Chicken Sausage, Fried Egg 01",3700.000000,PROMOTIONS,Yes,,,,,,,Fried Rice,,,,,Sri Lankan Chinese
+Fire Plate Special Rice - Large,41036_197,"Mix with Seafood, Chicken, Beef, Pork  and Chicken Sausage.",2450.000000,PROMOTIONS,Yes,,,,,,,Fried Rice,,,,,Sri Lankan Chinese
+Seafood Kottu,41036_198,,1260.000000,KOTHTHU,Yes,,,"Kottu,Seafood Kottu",,,,Kottu,,,,,Sri Lankan
+Beef Biriyani,41036_205,,1800.000000,RICE,Yes,,,"Beef Biriyani,Biriyani",,,,Biriyani,,,,,Sri Lankan
+Penne Pasta Arrabiata (vege),41036_199,,1000.000000,PASTA,Yes,,,"Pasta,Pasta Arrabiata,Penne Pasta",,,,Pasta,,,,,Sri Lankan
+Fusilli Aglio E Olio (with chicken ),41036_200,,1280.000000,PASTA,Yes,,,"Chicken Pasta,Pasta",,,,Pasta,,,,,Sri Lankan
+Creamy Veggie Penne Pasta (vege),41036_201,,1430.000000,PASTA,Yes,,,"Pasta,Penne Pasta,Vegetable Pasta",,,,Pasta,,,,,Sri Lankan
+Spaghetti Bolognese (with beef),41036_202,,1950.000000,PASTA,Yes,,,"Spaghetti Bolognese,Spaghetti Bolognese Beef,Spaghetti",,,,Spaghetti,,,,,Sri Lankan
+Penne Pasta Laventina (with seafood ),41036_203,,1900.000000,PASTA,Yes,,,"Pasta,Penne Pasta,Seafood Pasta",,,,Pasta,,,,,Sri Lankan
+Spaghetti Carbonara (with pork),41036_204,,1780.000000,PASTA,Yes,,,"Spaghetti Carbonara,Spaghetti",,,,Spaghetti,,,,,Sri Lankan
+Gravy Cup,41036_206,,150.000000,,No,,,,,,,,,,,,
+Chili Paste Cup (80g),41036_207,,260.000000,,No,,,,,,,,,,,,
+Fire Cracker Prawns,51421_0_129,,1150.000000,STARTERS & APPETIZER,Yes,,,"Batter Fried Prawns,Fried Prawns,Side Dish",,,,Fried Prawns,,,,,Sri Lankan
