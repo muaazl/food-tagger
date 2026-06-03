@@ -14,8 +14,9 @@ from sentence_transformers import SentenceTransformer
 from config import MODEL_NAME, CACHE_DIR
 
 
-def _cache_path(dict_key: str) -> str:
-    return os.path.join(CACHE_DIR, f"embeddings_{dict_key}.pkl")
+def _cache_path(domain: str, dict_key: str) -> str:
+    """Returns the path to the domain-specific dictionary cache file."""
+    return os.path.join(CACHE_DIR, f"{domain}_dict_{dict_key}.pkl")
 
 
 def _content_fingerprint(keywords: list[str]) -> str:
@@ -36,21 +37,22 @@ def load_model() -> SentenceTransformer:
 
 def embed_dictionary(
     model: SentenceTransformer,
+    domain: str,
     dict_key: str,
     keywords: list[str],
     force_refresh: bool = False,
 ) -> np.ndarray:
     """
     Embed a list of keywords and cache the result to disk.
+    Caches are domain-isolated (e.g. food_dict_gk.pkl).
 
     Cache is invalidated automatically when the source CSV changes.
-    Pass force_refresh=True to re-embed even if cache is valid
-    (use this after adding new keywords to a dictionary).
+    Pass force_refresh=True to re-embed even if cache is valid.
 
     Returns a 2D numpy array of shape (n_keywords, embedding_dim).
     """
     os.makedirs(CACHE_DIR, exist_ok=True)
-    cache_file = _cache_path(dict_key)
+    cache_file = _cache_path(domain, dict_key)
 
     current_fingerprint = _content_fingerprint(keywords)
 
@@ -82,14 +84,14 @@ def embed_dictionary(
     return embeddings
 
 
-def embed_queries(model: SentenceTransformer, queries: list[str], cache_key: str = "sku_queries") -> np.ndarray:
+def embed_queries(model: SentenceTransformer, queries: list[str], domain: str, cache_key: str = "sku_queries") -> np.ndarray:
     """
     Batch-encode SKU query strings with persistent disk caching.
+    Caches are domain-isolated (e.g. food_sku_queries.pkl).
     Only encodes unique queries that aren't already in the cache.
-    Much faster for repeated runs or overlapping datasets.
     """
     os.makedirs(CACHE_DIR, exist_ok=True)
-    cache_file = os.path.join(CACHE_DIR, f"embeddings_{cache_key}.pkl")
+    cache_file = os.path.join(CACHE_DIR, f"{domain}_{cache_key}.pkl")
 
     # Load existing cache
     cache = {}

@@ -30,7 +30,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 
 from config import (
     get_sku_input_path, get_output_path, get_bt_gk_map_path, get_third_tag_name,
-    COL_NAME, COL_DESCRIPTION, COL_INPUT_CATEGORY,
+    CACHE_DIR, COL_NAME, COL_DESCRIPTION, COL_INPUT_CATEGORY,
     COL_GK, COL_BT
 )
 from loader   import load_dictionaries, load_skus, build_sku_query, load_bt_gk_map, is_degenerate_name, build_descriptions, build_umbrella_from_training
@@ -107,19 +107,21 @@ def print_summary(results: list[dict], elapsed: float):
 # ─────────────────────────────────────────────────────────────
 
 def main(args):
-    # ── Optional cache wipe ────────────────────────────────────────
+    # ── Optional cache wipe (domain-specific) ──────────────────────
     if args.clean:
         import glob
-        removed = glob.glob(os.path.join("cache", "*.pkl"))
+        # Only remove files belonging to the current domain
+        pattern = os.path.join(CACHE_DIR, f"{args.domain}_*.pkl")
+        removed = glob.glob(pattern)
         for f in removed:
             try:
                 os.remove(f)
             except OSError:
                 pass
         if removed:
-            print(Fore.YELLOW + f"  --clean: removed {len(removed)} cached file(s) from cache/")
+            print(Fore.YELLOW + f"  --clean: removed {len(removed)} cached file(s) for domain '{args.domain}' from {CACHE_DIR}/")
         else:
-            print(Fore.YELLOW + "  --clean: cache already empty")
+            print(Fore.YELLOW + f"  --clean: no cached files found for domain '{args.domain}'")
 
     print(Fore.CYAN + Style.BRIGHT + f"\n╔══════════════════════════════════════╗")
     print(Fore.CYAN + Style.BRIGHT +   f"║     PickMe {args.domain.capitalize():<4}  —  SKU Tagger       ║")
@@ -168,7 +170,7 @@ def main(args):
     dict_embeddings = {}
     for key, keywords in dicts.items():
         dict_embeddings[key] = embed_dictionary(
-            model, key, keywords,
+            model, args.domain, key, keywords,
             force_refresh=args.refresh
         )
 
@@ -201,7 +203,7 @@ def main(args):
     # ── Step 7: Embed all SKU queries (batched) ────────────────
     print_section("Embedding SKUs")
     print(f"  Encoding {len(queries)} queries...")
-    query_embeddings = embed_queries(model, queries)
+    query_embeddings = embed_queries(model, queries, domain=args.domain)
 
     # ── Step 8: Match against dictionaries ────────────────────
     print_section("Matching Tags")

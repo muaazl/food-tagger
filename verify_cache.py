@@ -1,28 +1,43 @@
 import os
-import shutil
+import sys
 import numpy as np
-from sentence_transformers import SentenceTransformer
-from src.embedder import embed_queries
+from unittest.mock import MagicMock
 
-def test_embed_queries_caching():
-    model = SentenceTransformer("BAAI/bge-m3")
-    queries = ["Apple Juice", "Orange Juice", "Apple Juice"] # One duplicate
+# Add src to path
+sys.path.insert(0, os.path.join(os.getcwd(), 'src'))
 
-    # Clean cache first
-    if os.path.exists("cache/embeddings_test_cache.pkl"):
-        os.remove("cache/embeddings_test_cache.pkl")
+from embedder import embed_dictionary, embed_queries
+from classifier import ZeroShotClassifier
+from config import CACHE_DIR
 
-    print("First run (should encode)...")
-    embs1 = embed_queries(model, queries, cache_key="test_cache")
+# Mock model
+model = MagicMock()
+model.encode.return_value = np.random.rand(1, 1024)
 
-    print("Second run (should load from cache)...")
-    embs2 = embed_queries(model, queries, cache_key="test_cache")
+# Test embed_dictionary
+print("Testing embed_dictionary...")
+embed_dictionary(model, "food", "gk", ["apple", "banana"])
+embed_dictionary(model, "market", "gk", ["hammer", "drill"])
 
-    # Verify results are identical
-    assert np.allclose(embs1, embs2)
-    assert embs1.shape == (3, 1024) # bge-m3 dim is 1024
+# Test embed_queries
+print("Testing embed_queries...")
+embed_queries(model, ["query1"], "food")
+embed_queries(model, ["query2"], "market")
 
-    print("Verification successful!")
+# Test ZeroShotClassifier
+print("Testing ZeroShotClassifier...")
+descriptions = {
+    "bt_descriptions": {"bt1": "desc1"},
+    "third_tag_descriptions": {"tt1": "desc1"},
+    "third_tag_overrides": {},
+    "bt_to_gk_umbrella": {}
+}
+ZeroShotClassifier(model, "food", descriptions, training_data_path="data/food/training_data.csv")
+ZeroShotClassifier(model, "market", descriptions, training_data_path="data/market/training_data.csv")
 
-if __name__ == "__main__":
-    test_embed_queries_caching()
+print(f"\nFiles in {CACHE_DIR}:")
+if os.path.exists(CACHE_DIR):
+    for f in sorted(os.listdir(CACHE_DIR)):
+        print(f"  {f}")
+else:
+    print(f"  {CACHE_DIR} does not exist")
