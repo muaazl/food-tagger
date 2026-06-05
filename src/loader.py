@@ -236,3 +236,113 @@ def build_umbrella_from_training(domain: str, threshold: float = 0.60) -> dict:
     except Exception as e:
         print(f"  ⚠ build_umbrella_from_training failed: {e}")
         return {}
+
+
+def augment_bt_gk_map_with_training(domain: str, bt_gk_map: dict[str, list[str]], gk_dict_list: list[str]) -> dict[str, list[str]]:
+    """
+    Augment the BT->GK map with all co-occurrences of basictype and Generic keywords
+    found in training_data.csv. Only keeps keywords that exist in the GK dictionary.
+    """
+    training_path = os.path.join("data", domain, "training_data.csv")
+    if not os.path.exists(training_path):
+        return bt_gk_map
+
+    # Create a set of valid GK keywords (case-insensitive keys for fast lookup)
+    gk_set = {k.strip().lower(): k.strip() for k in gk_dict_list}
+
+    # Deep copy the map to avoid mutating input in unexpected ways
+    augmented = {k: list(v) for k, v in bt_gk_map.items()}
+
+    try:
+        import pandas as pd
+        df = pd.read_csv(training_path, dtype=str).fillna("")
+        if "basictype" in df.columns and "Generic keywords" in df.columns:
+            for bt, group in df.groupby("basictype"):
+                bt_stripped = bt.strip()
+                if not bt_stripped:
+                    continue
+                
+                # Find current keywords for this BT
+                # We'll keep them as a set of lowercase strings to avoid duplicates
+                current_kws_lower = {kw.lower() for kw in augmented.get(bt_stripped, [])}
+                current_list = augmented.setdefault(bt_stripped, [])
+
+                for tags_str in group["Generic keywords"]:
+                    for tag in tags_str.split(","):
+                        tag_stripped = tag.strip()
+                        if not tag_stripped:
+                            continue
+                        tag_lower = tag_stripped.lower()
+                        # If tag is in the GK dictionary and not already in our list for this BT
+                        if tag_lower in gk_set and tag_lower not in current_kws_lower:
+                            # Add the original cased tag from the GK dictionary to preserve casing
+                            current_list.append(gk_set[tag_lower])
+                            current_kws_lower.add(tag_lower)
+                            
+        print(f"  [Loader] Augmented BT->GK map with training data co-occurrences.")
+    except Exception as e:
+        print(f"  ⚠ Failed to augment BT->GK map from training data: {e}")
+
+    return augmented
+
+
+def mine_umbrella_words_from_training(domain: str, min_bts: int = 10, max_match_frac: float = 0.30) -> set[str]:
+    """
+    Mine the training data to dynamically discover generic/umbrella category words
+    (e.g., 'seafood', 'beverage', 'desserts') that appear across many different Basic Types
+    but are rarely present in the raw SKU names.
+    
+    Returns a set of lowercase words.
+    """
+    training_path = os.path.join("data", domain, "training_data.csv")
+    if not os.path.exists(training_path):
+        return set()
+
+    try:
+        import pandas as pd
+        from collections import defaultdict
+        df = pd.read_csv(training_path, dtype=str).fillna("")
+        if "basictype" not in df.columns or "Generic keywords" not in df.columns or "Name" not in df.columns:
+            return set()
+
+        word_bt_count = defaultdict(set)
+        word_total = defaultdict(int)
+        word_sku_match = defaultdict(int)
+
+        for _, row in df.iterrows():
+            name_words = {
+                w.strip().translate(str.maketrans("", "", "-&'")).lower()
+                for w in str(row["Name"]).split()
+            }
+            gks = [t.strip().lower() for t in str(row["Generic keywords"]).split(",") if t.strip()]
+            bt = str(row["basictype"]).strip()
+            
+            for gk in gks:
+                gk_words = {
+                    w.strip().translate(str.maketrans("", "", "-&'")).lower()
+                    for w in gk.split()
+                }
+                for w in gk_words:
+                    if not w:
+                        continue
+                    word_total[w] += 1
+                    if bt:
+                        word_bt_count[w].add(bt)
+                    if w in name_words:
+                        word_sku_match[w] += 1
+
+        umbrella_words = set()
+        for w, bts in word_bt_count.items():
+            n_bts = len(bts)
+            total = word_total[w]
+            match_frac = word_sku_match[w] / total if total > 0 else 0
+            if n_bts >= min_bts and match_frac < max_match_frac:
+                umbrella_words.add(w)
+
+        print(f"  [Loader] Dynamically mined {len(umbrella_words)} umbrella category words from training data.")
+        return umbrella_words
+
+    except Exception as e:
+        print(f"  ⚠ mine_umbrella_words_from_training failed: {e}")
+        return set()
+

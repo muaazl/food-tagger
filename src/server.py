@@ -157,7 +157,7 @@ async def sync_dicts(req: SyncRequest):
     for key in ["gk", "bt", third_tag_key]:
         keywords = DICTIONARIES[domain][key]
         curr_hash = get_content_hash(keywords)
-        embs = embed_dictionary(MODEL, domain, key, keywords)
+        embs = embed_dictionary(CLASSIFIERS[domain]._active_model, domain, key, keywords)
         EMBEDDINGS_CACHE[domain][key] = {"hash": curr_hash, "embeddings": embs}
 
     # Build BT-GK Index for Matcher
@@ -231,7 +231,7 @@ async def tag_endpoint(req: TagRequest):
         if key in EMBEDDINGS_CACHE[domain] and EMBEDDINGS_CACHE[domain][key]["hash"] == curr_hash:
             dict_embeddings[key] = EMBEDDINGS_CACHE[domain][key]["embeddings"]
         else:
-            embs = embed_dictionary(MODEL, domain, key, keywords)
+            embs = embed_dictionary(classifier._active_model, domain, key, keywords)
             EMBEDDINGS_CACHE[domain][key] = {"hash": curr_hash, "embeddings": embs}
             dict_embeddings[key] = embs
 
@@ -275,7 +275,7 @@ async def tag_endpoint(req: TagRequest):
         queries.append(build_sku_query(pd.Series(row), COL_NAME, COL_DESCRIPTION, COL_INPUT_CATEGORY))
 
     # 5. Embed SKU Queries
-    query_embeddings = embed_queries(MODEL, queries, domain=domain)
+    query_embeddings = embed_queries(classifier._active_model, queries, domain=domain)
 
     # 6. Run Matcher
     sku_names = [s.name for s in req.skus]

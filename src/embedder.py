@@ -46,15 +46,26 @@ def embed_dictionary(
     Embed a list of keywords and cache the result to disk.
     Caches are domain-isolated (e.g. food_dict_gk.pkl).
 
-    Cache is invalidated automatically when the source CSV changes.
-    Pass force_refresh=True to re-embed even if cache is valid.
+    Cache is invalidated automatically when:
+      - the source CSV changes (keyword content differs), OR
+      - a different encoder model is used (model name included in fingerprint)
+    Pass force_refresh=True to re-embed unconditionally.
 
     Returns a 2D numpy array of shape (n_keywords, embedding_dim).
     """
     os.makedirs(CACHE_DIR, exist_ok=True)
     cache_file = _cache_path(domain, dict_key)
 
-    current_fingerprint = _content_fingerprint(keywords)
+    # Include model name in fingerprint so switching encoders (e.g. bge-m3 -> SetFit)
+    # automatically invalidates the dict cache.
+    model_name = getattr(model, '_model_card_vars', {}).get('model_name', '') or \
+                 str(getattr(model, 'model_card_data', {}))
+    # Fallback: use the model's config path as identity
+    try:
+        model_id = str(model[0].auto_model.config._name_or_path)
+    except Exception:
+        model_id = repr(type(model))
+    current_fingerprint = _content_fingerprint(keywords) + "|" + hashlib.md5(model_id.encode()).hexdigest()
 
     # Try to load from cache
     if not force_refresh and os.path.exists(cache_file):

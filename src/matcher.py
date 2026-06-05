@@ -9,6 +9,17 @@ from config import AUTO_THRESHOLD, REVIEW_THRESHOLD, GK_MIN_SCORE, GK_MAX_TAGS
 STOP_WORDS = {'a', 'an', 'the', 'and', 'with', 'for', 'of'}
 _NORM_TRANS = str.maketrans("-&", "  ", "'")
 
+# Broad category words that can bypass the specificity filter (e.g. Seafood, Fast Food)
+UMBRELLA_WORDS = {
+    "beverage", "beverages", "dessert", "desserts", "seafood",
+    "fast", "food", "foods", "bakery", "short", "eat", "eats",
+    "sweet", "sweets", "salad", "salads", "side", "dish", "dishes",
+    "appetizer", "appetizers", "starter", "starters", "snack", "snacks",
+    "condiment", "condiments", "indian", "chinese", "sri", "lankan",
+    "thai", "mexican", "western", "italian", "japanese", "korean",
+    "cuisine", "cafe", "coffee", "tea", "portion", "portions"
+}
+
 
 def get_status(confidence, has_tags, source=""):
     if not has_tags:
@@ -175,13 +186,15 @@ def _semantic_multi(query_vec, pool_emb: np.ndarray, pool_kw: list[str], pool_ws
     return selected, [pool_ws[i] for i in selected_indices], float(np.mean(scores[selected_indices]))
 
 
-def _specificity_filter(sku_name_words: set, tags: list[str], tag_word_sets: list[set], bt_words: set) -> list[str]:
+def _specificity_filter(sku_name_words: set, tags: list[str], tag_word_sets: list[set], bt_words: set, umbrella_words: set = None) -> list[str]:
     """
-    Reject any tag where a specific word (not a BT word, not a stop word)
+    Reject any tag where a specific word (not a BT word, not a stop word, not an umbrella word)
     does not appear in the SKU name.
     Stops "Orange Juice" leaking into "Avocado Juice" results etc.
     """
-    skip = STOP_WORDS | bt_words
+    if umbrella_words is None:
+        umbrella_words = set()
+    skip = STOP_WORDS | bt_words | umbrella_words
 
     kept = []
     for tag, ws in zip(tags, tag_word_sets):
@@ -191,6 +204,9 @@ def _specificity_filter(sku_name_words: set, tags: list[str], tag_word_sets: lis
             continue
         kept.append(tag)
     return kept
+
+
+
 
 
 # ─────────────────────────────────────────────────────────────
@@ -228,7 +244,7 @@ def match_third_tag(vec, sku_name, description, classifier) -> tuple[str, float,
 
 def match_gk(sku_name, description, category, query_vec, dict_embeddings, dict_keywords,
              bt: str, bt_words: set, bt_gk_index: dict, classifier,
-             gk_word_sets: list[set], sku_name_words: set) -> tuple[list[str], float]:
+             gk_word_sets: list[set], sku_name_words: set, umbrella_words: set = None) -> tuple[list[str], float]:
     """
     GK matching — three layers merged in priority order:
       1. Umbrella/category tags from BT  (Beverage, Desserts, Short Eats…)
@@ -242,20 +258,32 @@ def match_gk(sku_name, description, category, query_vec, dict_embeddings, dict_k
     
     # Run the trained classifier if available
     trained_gk, trained_conf, source = classifier.predict_gk(query_vec)
+    trained_gk_ws = [
+        {w for w in _normalise(tag).split() if w not in STOP_WORDS}
+        for tag in trained_gk
+    ]
+    trained_gk_filtered = _specificity_filter(sku_name_words, trained_gk, trained_gk_ws, bt_words, umbrella_words)
     
     intersected  = _intersect_gk(sku_name_words, pool_kw, pool_ws, bt_words)
     semantic_raw, semantic_ws, conf = _semantic_multi(query_vec, pool_emb, pool_kw, pool_ws)
-    semantic     = _specificity_filter(sku_name_words, semantic_raw, semantic_ws, bt_words)
+    semantic     = _specificity_filter(sku_name_words, semantic_raw, semantic_ws, bt_words, umbrella_words)
 
     # Overall confidence logic: if trained, use that. Otherwise use semantic conf.
     final_conf = trained_conf if source == "trained" else conf
 
     seen, merged = set(), []
-    for tag in guaranteed + trained_gk + intersected + semantic:
+    for tag in guaranteed + trained_gk_filtered + intersected + semantic:
         key = tag.lower().strip()
         if key not in seen:
             seen.add(key)
             merged.append(tag)
+
+    # If the BT has a constrained GK pool, restrict all tags (including trained ones)
+    # to this pool to block standalone/out-of-context GK tags from leaking.
+    bt_lower = bt.strip().lower()
+    if bt_lower in bt_gk_index:
+        pool_kw_set = {k.strip().lower() for k in pool_kw}
+        merged = [tag for tag in merged if tag.strip().lower() in pool_kw_set]
 
     return merged[:GK_MAX_TAGS + 4], final_conf
 
@@ -266,11 +294,15 @@ def match_gk(sku_name, description, category, query_vec, dict_embeddings, dict_k
 
 def tag_all_skus(sku_names, sku_categories, query_embeddings,
                  dict_embeddings, dict_keywords, bt_gk_index: dict,
-                 classifier, sku_descriptions=None):
+                 classifier, sku_descriptions=None, umbrella_words: set = None):
     from config import get_third_tag_name
     results = []
     if sku_descriptions is None:
         sku_descriptions = [""] * len(sku_names)
+
+    if umbrella_words is None:
+        from loader import mine_umbrella_words_from_training
+        umbrella_words = mine_umbrella_words_from_training(classifier.domain)
 
     # Pre-calculate GK word sets for faster intersection matching
     gk_keywords = dict_keywords.get("gk", [])

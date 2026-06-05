@@ -33,7 +33,7 @@ from config import (
     CACHE_DIR, COL_NAME, COL_DESCRIPTION, COL_INPUT_CATEGORY,
     COL_GK, COL_BT
 )
-from loader   import load_dictionaries, load_skus, build_sku_query, load_bt_gk_map, is_degenerate_name, build_descriptions, build_umbrella_from_training
+from loader   import load_dictionaries, load_skus, build_sku_query, load_bt_gk_map, is_degenerate_name, build_descriptions, build_umbrella_from_training, augment_bt_gk_map_with_training, mine_umbrella_words_from_training
 from embedder import load_model, embed_dictionary, embed_queries
 from matcher  import tag_all_skus, _build_bt_gk_index
 from classifier import ZeroShotClassifier
@@ -110,6 +110,7 @@ def main(args):
     # ── Optional cache wipe (domain-specific) ──────────────────────
     if args.clean:
         import glob
+        import shutil
         # Only remove files belonging to the current domain
         pattern = os.path.join(CACHE_DIR, f"{args.domain}_*.pkl")
         removed = glob.glob(pattern)
@@ -118,8 +119,17 @@ def main(args):
                 os.remove(f)
             except OSError:
                 pass
+        
+        setfit_dir = os.path.join(CACHE_DIR, f"{args.domain}_setfit_encoder")
+        if os.path.exists(setfit_dir):
+            try:
+                shutil.rmtree(setfit_dir)
+                removed.append(setfit_dir)
+            except OSError:
+                pass
+
         if removed:
-            print(Fore.YELLOW + f"  --clean: removed {len(removed)} cached file(s) for domain '{args.domain}' from {CACHE_DIR}/")
+            print(Fore.YELLOW + f"  --clean: removed {len(removed)} cached file(s)/dir(s) for domain '{args.domain}' from {CACHE_DIR}/")
         else:
             print(Fore.YELLOW + f"  --clean: no cached files found for domain '{args.domain}'")
 
@@ -137,6 +147,7 @@ def main(args):
     print_section("Loading BT→GK Map")
     bt_gk_map_path = get_bt_gk_map_path(args.domain)
     bt_gk_map   = load_bt_gk_map(bt_gk_map_path)
+    bt_gk_map   = augment_bt_gk_map_with_training(args.domain, bt_gk_map, dicts["gk"])
     bt_gk_index = _build_bt_gk_index(bt_gk_map, dicts["gk"])
     print(f"  {len(bt_gk_index)} BTs mapped to constrained GK pools")
     for key, kws in dicts.items():
@@ -162,15 +173,21 @@ def main(args):
     # ZeroShotClassifier embeds BT/Region descriptions at startup (cached).
     # If data/training_data.csv exists, automatically trains a
     # LogisticRegression on top of bge-m3 embeddings instead.
+    # For market domain with SetFit, _active_model is the fine-tuned encoder.
     print_section("Loading Classifier")
     classifier = ZeroShotClassifier(model, domain=args.domain, descriptions=descriptions, cache_dir="cache", training_data_path=f"data/{args.domain}/training_data.csv")
 
     # ── Step 6: Embed dictionaries (with caching) ──────────────
+    # IMPORTANT: use classifier._active_model (not raw `model`) so that
+    # for market domain with SetFit, the GK/BT/third-tag dict embeddings
+    # live in the same vector space as the SKU query embeddings.
+    # For food domain (or market without SetFit), _active_model == model.
     print_section("Embedding Dictionaries")
+    embed_model = classifier._active_model
     dict_embeddings = {}
     for key, keywords in dicts.items():
         dict_embeddings[key] = embed_dictionary(
-            model, args.domain, key, keywords,
+            embed_model, args.domain, key, keywords,
             force_refresh=args.refresh
         )
 
@@ -203,7 +220,11 @@ def main(args):
     # ── Step 7: Embed all SKU queries (batched) ────────────────
     print_section("Embedding SKUs")
     print(f"  Encoding {len(queries)} queries...")
-    query_embeddings = embed_queries(model, queries, domain=args.domain)
+    # Use classifier._active_model: for market domain with SetFit, this is the
+    # fine-tuned encoder. For food or untuned market, it's the same as `model`.
+    # Training and inference MUST use the same encoder or predictions break.
+    query_embed_model = classifier._active_model
+    query_embeddings = embed_queries(query_embed_model, queries, domain=args.domain)
 
     # ── Step 8: Match against dictionaries ────────────────────
     print_section("Matching Tags")
@@ -214,12 +235,15 @@ def main(args):
     sku_descs      = skus_df[COL_DESCRIPTION].fillna("").astype(str).tolist() \
                      if COL_DESCRIPTION in skus_df.columns else [""] * len(sku_names)
 
+    umbrella_words = mine_umbrella_words_from_training(args.domain)
+
     tag_results = tag_all_skus(
         sku_names, sku_categories,
         query_embeddings, dict_embeddings, dicts,
         bt_gk_index=bt_gk_index,
         classifier=classifier,
         sku_descriptions=sku_descs,
+        umbrella_words=umbrella_words
     )
 
     # ── Step 9: Merge & write output ──────────────────────────

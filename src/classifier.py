@@ -48,6 +48,9 @@ class ZeroShotClassifier:
         self.cache_dir = cache_dir
         self._trained  = False
         self.TRAINING_DATA = training_data_path
+        # _active_model: may be replaced by SetFit fine-tuned encoder for market domain.
+        # Always use this for SKU query embedding so training and inference are consistent.
+        self._active_model = model
 
         self.bt_descs = descriptions.get("bt_descriptions", {})
         self.third_tag_descs = descriptions.get("third_tag_descriptions", {})
@@ -158,9 +161,27 @@ class ZeroShotClassifier:
 
             print(f"  [Classifier] Training on {len(df)} labeled SKUs...")
             
+            # For market domain: swap in the SetFit fine-tuned encoder if available.
+            # This gives much better BT embeddings for the 1530-class / 6-sample-per-class regime.
+            # Category classifier (15 classes, 600+ samples/class) still uses vanilla bge-m3.
+            from config import MARKET_SETFIT_ENCODER_PATH
+            active_model = self.model
+            if self.domain == "market" and os.path.isdir(MARKET_SETFIT_ENCODER_PATH):
+                try:
+                    from sentence_transformers import SentenceTransformer
+                    active_model = SentenceTransformer(MARKET_SETFIT_ENCODER_PATH)
+                    self._active_model = active_model  # expose for inference-time use in main.py
+                    print(f"  [Classifier] Loaded SetFit fine-tuned encoder from {MARKET_SETFIT_ENCODER_PATH}")
+                except Exception as e:
+                    print(f"  [Classifier] Could not load SetFit encoder ({e}), falling back to bge-m3")
+                    active_model = self.model
+            
             # Optimization: Use centralized cached embedding function
             from embedder import embed_queries
-            X = embed_queries(self.model, queries, domain=self.domain, cache_key="training_queries")
+            # Use a separate cache key when SetFit encoder is active so we don't
+            # mix up embeddings from different encoders.
+            embed_cache_key = "training_queries_setfit" if active_model is not self.model else "training_queries"
+            X = embed_queries(active_model, queries, domain=self.domain, cache_key=embed_cache_key)
 
             # ── BT classifier ──────────────────────────────────
             # NOTE: class_weight="balanced" is intentionally NOT used here.
