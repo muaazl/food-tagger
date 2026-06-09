@@ -45,7 +45,7 @@ RERANKER_MODEL_NAME = "BAAI/bge-reranker-v2-m3"
 
 TOP_K_DENSE = 50
 TOP_K_SPARSE = 50
-TOP_K_FUSED = 20
+TOP_K_FUSED = 10
 
 # Options: "rrf" or "weighted"
 FUSION_METHOD = "rrf"

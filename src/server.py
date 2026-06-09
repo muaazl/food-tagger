@@ -15,7 +15,7 @@ from loader import (
     build_sku_query, load_dictionaries,
     load_bt_gk_map, build_descriptions, build_umbrella_from_training
 )
-from embedder import load_model, load_reranker, embed_dictionary, embed_queries
+from embedder import load_model, load_reranker, embed_dictionary_incremental, embed_queries
 from matcher import tag_all_skus
 from classifier import ZeroShotClassifier
 from qdrant_manager import QdrantManager
@@ -168,7 +168,7 @@ async def sync_dicts(req: SyncRequest):
     for key in ["gk", "bt", third_tag_key]:
         keywords = DICTIONARIES[domain][key]
         curr_hash = get_content_hash(keywords)
-        embs = embed_dictionary(CLASSIFIERS[domain]._active_model, domain, key, keywords)
+        embs = embed_dictionary_incremental(CLASSIFIERS[domain]._active_model, domain, key, keywords)
         EMBEDDINGS_CACHE[domain][key] = {"hash": curr_hash, "embeddings": embs}
         
         if key == "gk":
@@ -250,7 +250,7 @@ async def tag_endpoint(req: TagRequest):
         if key in EMBEDDINGS_CACHE[domain] and EMBEDDINGS_CACHE[domain][key]["hash"] == curr_hash:
             dict_embeddings[key] = EMBEDDINGS_CACHE[domain][key]["embeddings"]
         else:
-            embs = embed_dictionary(classifier._active_model, domain, key, keywords)
+            embs = embed_dictionary_incremental(classifier._active_model, domain, key, keywords)
             EMBEDDINGS_CACHE[domain][key] = {"hash": curr_hash, "embeddings": embs}
             dict_embeddings[key] = embs
 

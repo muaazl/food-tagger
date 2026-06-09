@@ -109,14 +109,23 @@ def match_gk_hybrid(sku_name, description, query_dense, query_sparse, qdrant_man
     reranked_tags = []
     final_conf = 0.0
     
-    if top_candidates and USE_RERANKER and reranker is not None:
+    # Early Exit: If Qdrant's dense search is already very confident, skip the slow reranker.
+    skip_reranker = False
+    if dense_hits and dense_hits[0].score >= 0.85:
+        skip_reranker = True
+    
+    if top_candidates and USE_RERANKER and reranker is not None and not skip_reranker:
         query_text = (sku_name + " " + description).strip()
         pairs = [[query_text, c["tag"]] for c in top_candidates]
         
-        # FlagReranker compute_score
-        scores = reranker.compute_score(pairs)
-        if isinstance(scores, float):
-            scores = [scores]
+        # sentence-transformers CrossEncoder predict
+        raw_scores = reranker.predict(pairs)
+        
+        # Ensure scores is a list of native Python floats to avoid JSON serialization errors
+        if isinstance(raw_scores, float) or hasattr(raw_scores, 'item') and raw_scores.ndim == 0:
+            scores = [float(raw_scores)]
+        else:
+            scores = [float(s) for s in raw_scores]
             
         scored_candidates = []
         for c, score in zip(top_candidates, scores):

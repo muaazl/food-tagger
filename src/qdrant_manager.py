@@ -3,14 +3,23 @@ from qdrant_client import QdrantClient
 from qdrant_client.models import Distance, VectorParams, SparseVectorParams, PointStruct, SparseVector
 from config import QDRANT_STORAGE_PATH
 
+# Singleton QdrantClient — Qdrant's embedded (file-based) storage holds an
+# exclusive lock on its folder, so only ONE QdrantClient instance may open
+# it at a time. All QdrantManager objects share this single client.
+_SHARED_CLIENT: QdrantClient | None = None
+
+def _get_shared_client() -> QdrantClient:
+    global _SHARED_CLIENT
+    if _SHARED_CLIENT is None:
+        os.makedirs(QDRANT_STORAGE_PATH, exist_ok=True)
+        _SHARED_CLIENT = QdrantClient(path=QDRANT_STORAGE_PATH)
+    return _SHARED_CLIENT
+
 class QdrantManager:
     def __init__(self, domain: str):
         self.domain = domain
         self.collection_name = f"{domain}_tags"
-        
-        os.makedirs(QDRANT_STORAGE_PATH, exist_ok=True)
-        self.client = QdrantClient(path=QDRANT_STORAGE_PATH)
-        
+        self.client = _get_shared_client()
         self._ensure_collection()
 
     def _ensure_collection(self):
