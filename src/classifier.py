@@ -42,7 +42,7 @@ class ZeroShotClassifier:
     dataset-specific quirks that the model cannot know from food names alone.
     """
 
-    def __init__(self, model, domain: str, descriptions: dict, cache_dir: str = "cache", training_data_path: str = None):
+    def __init__(self, model, domain: str, descriptions: dict, cache_dir: str = "cache", training_data_path: str = None, force_retrain: bool = False):
         self.model     = model
         self.domain    = domain
         self.cache_dir = cache_dir
@@ -70,7 +70,7 @@ class ZeroShotClassifier:
         )
 
         # Attempt to train sklearn classifiers if labeled data exists
-        self._try_train()
+        self._try_train(force_retrain=force_retrain)
 
     # ── Internal helpers ──────────────────────────────────────
 
@@ -88,16 +88,17 @@ class ZeroShotClassifier:
             except Exception:
                 pass
 
-        embs = self.model.encode(
+        out = self.model.encode(
             texts,
-            normalize_embeddings=True,
-            convert_to_numpy=True,
-            show_progress_bar=False,
+            return_dense=True,
+            return_sparse=False,
+            return_colbert_vecs=False,
         )
+        embs = out['dense_vecs']
         joblib.dump({"fingerprint": fingerprint, "embeddings": embs}, cache_file)
         return embs
 
-    def _try_train(self):
+    def _try_train(self, force_retrain: bool = False):
         """
         If data/training_data.csv exists, train LogisticRegression classifiers
         for BT and Region on top of bge-m3 embeddings.
@@ -132,8 +133,41 @@ class ZeroShotClassifier:
                     return
                 except Exception:
                     pass
+                    
+            import xxhash
 
             df = pd.read_csv(self.TRAINING_DATA, dtype=str).fillna("")
+
+            # Hash Validation
+            from embedder import compute_hashes, load_hashes, save_hashes
+            from config import get_dict_paths
+            
+            paths_to_hash = [self.TRAINING_DATA] + list(get_dict_paths(self.domain).values())
+            current_hashes = compute_hashes(paths_to_hash)
+            stored_hashes = load_hashes()
+            
+            # Create a combined hash for this domain to check if anything changed
+            domain_hash_key = f"{self.domain}_training_state"
+            import json
+            current_domain_state = xxhash.xxh64(json.dumps(current_hashes, sort_keys=True).encode()).hexdigest()
+            
+            if not force_retrain and stored_hashes.get(domain_hash_key) == current_domain_state:
+                if os.path.exists(cache_file):
+                    try:
+                        cached = joblib.load(cache_file)
+                        self._bt_enc = cached["bt_enc"]
+                        self._bt_clf = cached["bt_clf"]
+                        self._third_tag_enc = cached["third_tag_enc"]
+                        self._third_tag_clf = cached["third_tag_clf"]
+                        self._gk_enc = cached.get("gk_enc")
+                        self._gk_clf = cached.get("gk_clf")
+                        self._trained = True
+                        print(f"  [Classifier] ✓ Loaded trained model from cache ({self.domain}) (Hashes match)")
+                        return
+                    except Exception:
+                        pass
+            
+            print(f"  [Classifier] Training required (force_retrain={force_retrain} or hash changed).")
 
             # Drop rows with no BT or Third Tag label
             from config import get_third_tag_col, COL_GK, COL_NAME, COL_DESCRIPTION, COL_INPUT_CATEGORY
@@ -161,27 +195,14 @@ class ZeroShotClassifier:
 
             print(f"  [Classifier] Training on {len(df)} labeled SKUs...")
             
-            # For market domain: swap in the SetFit fine-tuned encoder if available.
-            # This gives much better BT embeddings for the 1530-class / 6-sample-per-class regime.
-            # Category classifier (15 classes, 600+ samples/class) still uses vanilla bge-m3.
-            from config import MARKET_SETFIT_ENCODER_PATH
             active_model = self.model
-            if self.domain == "market" and os.path.isdir(MARKET_SETFIT_ENCODER_PATH):
-                try:
-                    from sentence_transformers import SentenceTransformer
-                    active_model = SentenceTransformer(MARKET_SETFIT_ENCODER_PATH)
-                    self._active_model = active_model  # expose for inference-time use in main.py
-                    print(f"  [Classifier] Loaded SetFit fine-tuned encoder from {MARKET_SETFIT_ENCODER_PATH}")
-                except Exception as e:
-                    print(f"  [Classifier] Could not load SetFit encoder ({e}), falling back to bge-m3")
-                    active_model = self.model
             
             # Optimization: Use centralized cached embedding function
             from embedder import embed_queries
-            # Use a separate cache key when SetFit encoder is active so we don't
-            # mix up embeddings from different encoders.
-            embed_cache_key = "training_queries_setfit" if active_model is not self.model else "training_queries"
-            X = embed_queries(active_model, queries, domain=self.domain, cache_key=embed_cache_key)
+            
+            embed_cache_key = "training_queries"
+            embs = embed_queries(active_model, queries, domain=self.domain, cache_key=embed_cache_key)
+            X = embs["dense"]
 
             # ── BT classifier ──────────────────────────────────
             # NOTE: class_weight="balanced" is intentionally NOT used here.
@@ -229,6 +250,9 @@ class ZeroShotClassifier:
                 "gk_enc": self._gk_enc,
                 "gk_clf": self._gk_clf
             }, cache_file)
+            
+            stored_hashes[domain_hash_key] = current_domain_state
+            save_hashes(stored_hashes)
 
         except Exception as e:
             print(f"  ⚠ Classifier training failed: {e} — using zero-shot")

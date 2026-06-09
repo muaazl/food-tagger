@@ -1,137 +1,95 @@
 # ─────────────────────────────────────────────────────────────
 #  embedder.py  —  Embedding model + dictionary caching
-#
-#  Embeddings for the dictionaries are cached to disk so they
-#  aren't recomputed on every run. The cache auto-invalidates
-#  when the source CSV file is modified (checked via mtime).
 # ─────────────────────────────────────────────────────────────
 
 import os
-import hashlib
+import xxhash
+import json
 import joblib
 import numpy as np
-from sentence_transformers import SentenceTransformer
-from config import MODEL_NAME, CACHE_DIR
+from FlagEmbedding import BGEM3FlagModel, FlagReranker
+from config import MODEL_NAME, CACHE_DIR, HASH_STORAGE_PATH, RERANKER_MODEL_NAME
 
+def _content_fingerprint(content: str) -> str:
+    """Returns a fingerprint (hash) of the content."""
+    return xxhash.xxh64(content.encode()).hexdigest()
 
-def _cache_path(domain: str, dict_key: str) -> str:
-    """Returns the path to the domain-specific dictionary cache file."""
-    return os.path.join(CACHE_DIR, f"{domain}_dict_{dict_key}.pkl")
-
-
-def _content_fingerprint(keywords: list[str]) -> str:
+def compute_hashes(file_paths: list[str]) -> dict:
     """
-    Returns a fingerprint (hash) of the keyword list content.
+    Compute xxhash for a list of file paths.
     """
-    content = "|".join(keywords)
-    return hashlib.md5(content.encode()).hexdigest()
+    hashes = {}
+    for path in file_paths:
+        if os.path.exists(path):
+            with open(path, "rb") as f:
+                hashes[path] = xxhash.xxh64(f.read()).hexdigest()
+        else:
+            hashes[path] = None
+    return hashes
+
+def load_hashes() -> dict:
+    if os.path.exists(HASH_STORAGE_PATH):
+        with open(HASH_STORAGE_PATH, "r") as f:
+            return json.load(f)
+    return {}
+
+def save_hashes(hashes: dict):
+    os.makedirs(os.path.dirname(HASH_STORAGE_PATH), exist_ok=True)
+    with open(HASH_STORAGE_PATH, "w") as f:
+        json.dump(hashes, f, indent=4)
 
 
-def load_model() -> SentenceTransformer:
-    """Download (first time) and load the embedding model."""
-    print(f"  Loading model: {MODEL_NAME}")
-    print("  (First run downloads ~120MB. Cached locally after that.)")
-    model = SentenceTransformer(MODEL_NAME)
-    return model
+# Singletons
+_model_instance = None
+_reranker_instance = None
 
+def load_model() -> BGEM3FlagModel:
+    """Download (first time) and load the BGE-M3 model."""
+    global _model_instance
+    if _model_instance is None:
+        print(f"  Loading BGE-M3 model: {MODEL_NAME}")
+        _model_instance = BGEM3FlagModel(MODEL_NAME, use_fp16=False) # CPU fallback
+    return _model_instance
+
+def load_reranker() -> FlagReranker:
+    """Load the cross-encoder reranker."""
+    global _reranker_instance
+    if _reranker_instance is None:
+        print(f"  Loading Reranker: {RERANKER_MODEL_NAME}")
+        _reranker_instance = FlagReranker(RERANKER_MODEL_NAME, use_fp16=False)
+    return _reranker_instance
+
+
+def embed_texts(model: BGEM3FlagModel, texts: list[str], batch_size: int = 64) -> dict:
+    """
+    Generate Dense and Sparse embeddings using BGE-M3.
+    """
+    if not texts:
+        return {"dense": [], "sparse": []}
+    
+    print(f"  Encoding {len(texts)} items...")
+    # BGE-M3 returns a dict: {'dense_vecs': ndarray, 'lexical_weights': list[dict]}
+    out = model.encode(texts, return_dense=True, return_sparse=True, return_colbert_vecs=False, batch_size=batch_size)
+    
+    return {
+        "dense": out['dense_vecs'],
+        "sparse": out['lexical_weights']
+    }
 
 def embed_dictionary(
-    model: SentenceTransformer,
+    model: BGEM3FlagModel,
     domain: str,
     dict_key: str,
-    keywords: list[str],
-    force_refresh: bool = False,
-) -> np.ndarray:
+    keywords: list[str]
+) -> dict:
     """
-    Embed a list of keywords and cache the result to disk.
-    Caches are domain-isolated (e.g. food_dict_gk.pkl).
-
-    Cache is invalidated automatically when:
-      - the source CSV changes (keyword content differs), OR
-      - a different encoder model is used (model name included in fingerprint)
-    Pass force_refresh=True to re-embed unconditionally.
-
-    Returns a 2D numpy array of shape (n_keywords, embedding_dim).
+    Helper to embed dictionaries, returning dense and sparse.
+    (Caching is now handled by Qdrant incremental updates, but we can return raw vectors here).
     """
-    os.makedirs(CACHE_DIR, exist_ok=True)
-    cache_file = _cache_path(domain, dict_key)
+    return embed_texts(model, keywords)
 
-    # Include model name in fingerprint so switching encoders (e.g. bge-m3 -> SetFit)
-    # automatically invalidates the dict cache.
-    model_name = getattr(model, '_model_card_vars', {}).get('model_name', '') or \
-                 str(getattr(model, 'model_card_data', {}))
-    # Fallback: use the model's config path as identity
-    try:
-        model_id = str(model[0].auto_model.config._name_or_path)
-    except Exception:
-        model_id = repr(type(model))
-    current_fingerprint = _content_fingerprint(keywords) + "|" + hashlib.md5(model_id.encode()).hexdigest()
-
-    # Try to load from cache
-    if not force_refresh and os.path.exists(cache_file):
-        try:
-            cached = joblib.load(cache_file)
-            if cached.get("fingerprint") == current_fingerprint:
-                print(f"  [{dict_key.upper()}] Loaded from cache ({len(keywords)} keywords)")
-                return cached["embeddings"]
-        except Exception:
-            pass
-            
-    print(f"  [{dict_key.upper()}] Cache miss or outdated — re-embedding...")
-
-    # Re-embed
-    print(f"  [{dict_key.upper()}] Embedding {len(keywords)} keywords...")
-    embeddings = model.encode(
-        keywords,
-        batch_size=64,
-        show_progress_bar=True,
-        convert_to_numpy=True,
-        normalize_embeddings=True,   # normalised → dot product == cosine similarity
-    )
-
-    joblib.dump({"fingerprint": current_fingerprint, "embeddings": embeddings}, cache_file)
-    print(f"  [{dict_key.upper()}] Cached to {cache_file}")
-
-    return embeddings
-
-
-def embed_queries(model: SentenceTransformer, queries: list[str], domain: str, cache_key: str = "sku_queries") -> np.ndarray:
+def embed_queries(model: BGEM3FlagModel, queries: list[str], domain: str, cache_key: str = "sku_queries") -> dict:
     """
-    Batch-encode SKU query strings with persistent disk caching.
-    Caches are domain-isolated (e.g. food_sku_queries.pkl).
-    Only encodes unique queries that aren't already in the cache.
+    Batch-encode SKU query strings.
     """
-    os.makedirs(CACHE_DIR, exist_ok=True)
-    cache_file = os.path.join(CACHE_DIR, f"{domain}_{cache_key}.pkl")
-
-    # Load existing cache
-    cache = {}
-    if os.path.exists(cache_file):
-        try:
-            cache = joblib.load(cache_file)
-        except Exception:
-            pass
-
-    # Identify unique queries and which ones need encoding
-    unique_queries = list(set(queries))
-    needed = [q for q in unique_queries if q not in cache]
-
-    if needed:
-        print(f"  [{cache_key.upper()}] Encoding {len(needed)} new unique queries...")
-        new_embs = model.encode(
-            needed,
-            batch_size=64,
-            show_progress_bar=True,
-            convert_to_numpy=True,
-            normalize_embeddings=True,
-        )
-        for q, emb in zip(needed, new_embs):
-            cache[q] = emb
-
-        # Save updated cache
-        joblib.dump(cache, cache_file)
-        print(f"  [{cache_key.upper()}] Updated cache with {len(needed)} new embeddings.")
-
-    # Build final array in the original order
-    # Optimization: using a list comprehension + np.array is efficient for this scale
-    return np.array([cache[q] for q in queries])
+    return embed_texts(model, queries)

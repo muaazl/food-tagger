@@ -15,18 +15,20 @@ from loader import (
     build_sku_query, load_dictionaries,
     load_bt_gk_map, build_descriptions, build_umbrella_from_training
 )
-from embedder import load_model, embed_dictionary, embed_queries
-from matcher import tag_all_skus, _build_bt_gk_index
+from embedder import load_model, load_reranker, embed_dictionary, embed_queries
+from matcher import tag_all_skus
 from classifier import ZeroShotClassifier
+from qdrant_manager import QdrantManager
 
 app = FastAPI(title="PickMe SKU Tagger API")
 
 # --- Persistent State ---
 MODEL = None
+RERANKER = None
 CLASSIFIERS = {}
+QDRANT_MANAGERS = {}
 DICTIONARIES = {} # {domain: {key: [keywords]}}
 EMBEDDINGS_CACHE = {}  # {domain: {dict_key: {"hash": str, "embeddings": np.ndarray}}}
-BT_GK_INDEX_CACHE = {} # {domain: {"hash": str, "index": dict}}
 
 # --- API Security ---
 API_KEY = "bismillah"
@@ -57,10 +59,19 @@ class SyncRequest(BaseModel):
 
 @app.on_event("startup")
 async def startup_event():
-    global MODEL, CLASSIFIERS
+    global MODEL, RERANKER, CLASSIFIERS, QDRANT_MANAGERS
     MODEL = load_model()
+    try:
+        from config import USE_RERANKER
+        if USE_RERANKER:
+            RERANKER = load_reranker()
+    except Exception as e:
+        print(f"Warning: Could not load reranker: {e}")
+        RERANKER = None
+
     for domain in ["food", "market"]:
         try:
+            QDRANT_MANAGERS[domain] = QdrantManager(domain)
             # Try to load local data if available
             bt_gk_map = load_bt_gk_map(get_bt_gk_map_path(domain))
             descriptions = build_descriptions(domain, bt_gk_map=bt_gk_map)
@@ -108,7 +119,7 @@ async def sync_dicts(req: SyncRequest):
     if domain not in ["food", "market"]:
          raise HTTPException(status_code=400, detail="Invalid domain")
 
-    global DICTIONARIES, EMBEDDINGS_CACHE, BT_GK_INDEX_CACHE, CLASSIFIERS
+    global DICTIONARIES, EMBEDDINGS_CACHE, CLASSIFIERS, QDRANT_MANAGERS
 
     third_tag_key = "region" if domain == "food" else "category"
 
@@ -159,17 +170,21 @@ async def sync_dicts(req: SyncRequest):
         curr_hash = get_content_hash(keywords)
         embs = embed_dictionary(CLASSIFIERS[domain]._active_model, domain, key, keywords)
         EMBEDDINGS_CACHE[domain][key] = {"hash": curr_hash, "embeddings": embs}
-
-    # Build BT-GK Index for Matcher
-    bt_gk_index = _build_bt_gk_index(bt_gk_map_dict, req.dict_gk)
-    bt_gk_hash = get_dict_hash(req.bt_gk_map)
-    gk_hash = get_content_hash(req.dict_gk)
-    BT_GK_INDEX_CACHE[domain] = {"hash": f"{bt_gk_hash}_{gk_hash}", "index": bt_gk_index}
+        
+        if key == "gk":
+             QDRANT_MANAGERS[domain].upsert_tags(
+                 tags=keywords,
+                 dense_embs=embs["dense"],
+                 sparse_embs=embs["sparse"],
+                 dict_type="gk"
+             )
 
     return {"message": f"Dictionaries and Classifier for {domain} synced successfully."}
 
 @app.post("/tag")
 async def tag_endpoint(req: TagRequest):
+    global EMBEDDINGS_CACHE, DICTIONARIES, QDRANT_MANAGERS, RERANKER
+
     if req.api_key != API_KEY:
         raise HTTPException(status_code=401, detail="Invalid API Key")
 
@@ -177,23 +192,27 @@ async def tag_endpoint(req: TagRequest):
     if domain not in ["food", "market"]:
         raise HTTPException(status_code=400, detail="Invalid domain")
     
-    if domain not in CLASSIFIERS:
+    if domain not in CLASSIFIERS or domain not in QDRANT_MANAGERS:
         # Try a last minute initialization if possible
         try:
-            bt_gk_map = load_bt_gk_map(get_bt_gk_map_path(domain))
-            descriptions = build_descriptions(domain, bt_gk_map=bt_gk_map)
-            umbrella = build_umbrella_from_training(domain)
-            descriptions["bt_to_gk_umbrella"] = umbrella
-            CLASSIFIERS[domain] = ZeroShotClassifier(
-                MODEL, domain, descriptions,
-                cache_dir="cache",
-                training_data_path=f"data/{domain}/training_data.csv"
-            )
-        except Exception:
-            raise HTTPException(status_code=500, detail=f"Classifier for {domain} not initialized")
+            if domain not in QDRANT_MANAGERS:
+                QDRANT_MANAGERS[domain] = QdrantManager(domain)
+            
+            if domain not in CLASSIFIERS:
+                bt_gk_map = load_bt_gk_map(get_bt_gk_map_path(domain))
+                descriptions = build_descriptions(domain, bt_gk_map=bt_gk_map)
+                umbrella = build_umbrella_from_training(domain)
+                descriptions["bt_to_gk_umbrella"] = umbrella
+                CLASSIFIERS[domain] = ZeroShotClassifier(
+                    MODEL, domain, descriptions,
+                    cache_dir="cache",
+                    training_data_path=f"data/{domain}/training_data.csv"
+                )
+        except Exception as e:
+            print(f"Error initializing classifier or qdrant for {domain}: {e}")
+            raise HTTPException(status_code=500, detail=f"Classifier/Qdrant for {domain} not initialized")
 
     start_time = time.time()
-    global EMBEDDINGS_CACHE, BT_GK_INDEX_CACHE, DICTIONARIES
 
     classifier = CLASSIFIERS[domain]
     third_tag_key = "region" if domain == "food" else "category"
@@ -221,7 +240,7 @@ async def tag_endpoint(req: TagRequest):
             except Exception:
                 raise HTTPException(status_code=400, detail=f"Dictionary '{key}' missing for domain '{domain}'")
 
-    # 2. Process Embeddings
+    # 2. Process Embeddings (Dictionary embeddings cache remains for third tag / bt)
     if domain not in EMBEDDINGS_CACHE:
         EMBEDDINGS_CACHE[domain] = {}
 
@@ -235,34 +254,14 @@ async def tag_endpoint(req: TagRequest):
             EMBEDDINGS_CACHE[domain][key] = {"hash": curr_hash, "embeddings": embs}
             dict_embeddings[key] = embs
 
-    # 3. Resolve BT->GK Index
-    bt_gk_index = None
-    if req.bt_gk_map:
-        bt_gk_hash = get_dict_hash(req.bt_gk_map)
-        gk_hash = get_content_hash(active_dicts["gk"])
-        combined_hash = f"{bt_gk_hash}_{gk_hash}"
-        
-        if domain in BT_GK_INDEX_CACHE and BT_GK_INDEX_CACHE[domain]["hash"] == combined_hash:
-            bt_gk_index = BT_GK_INDEX_CACHE[domain]["index"]
-        else:
-            bt_gk_map_dict = {}
-            for entry in req.bt_gk_map:
-                bt = entry.get("BasicType", entry.get("basictype", "")).strip()
-                gks = entry.get("GenericKeywords", entry.get("generic keywords", "")).strip()
-                if bt and gks:
-                    bt_gk_map_dict[bt] = [k.strip() for k in gks.split(",") if k.strip()]
-            bt_gk_index = _build_bt_gk_index(bt_gk_map_dict, active_dicts["gk"])
-            BT_GK_INDEX_CACHE[domain] = {"hash": combined_hash, "index": bt_gk_index}
-    elif domain in BT_GK_INDEX_CACHE:
-        bt_gk_index = BT_GK_INDEX_CACHE[domain]["index"]
-    else:
-        # Fallback to loading map from disk
-        try:
-            bt_gk_map_dict = load_bt_gk_map(get_bt_gk_map_path(domain))
-            bt_gk_index = _build_bt_gk_index(bt_gk_map_dict, active_dicts["gk"])
-            BT_GK_INDEX_CACHE[domain] = {"hash": "from_disk", "index": bt_gk_index}
-        except Exception:
-            bt_gk_index = {}
+            # Upsert GK to Qdrant if it's new
+            if key == "gk":
+                QDRANT_MANAGERS[domain].upsert_tags(
+                    tags=keywords,
+                    dense_embs=embs["dense"],
+                    sparse_embs=embs["sparse"],
+                    dict_type="gk"
+                )
 
     # 4. Process SKUs
     queries = []
@@ -282,10 +281,16 @@ async def tag_endpoint(req: TagRequest):
     sku_descriptions = [s.description for s in req.skus]
     sku_categories = [s.category for s in req.skus]
 
+    # embed_queries returns {"dense": [...], "sparse": [...]}
+    # Convert to list of dicts for matcher
+    query_embs_list = [{"dense": query_embeddings["dense"][i], "sparse": query_embeddings["sparse"][i]} for i in range(len(req.skus))]
+
     tag_results = tag_all_skus(
-        sku_names, sku_categories,
-        query_embeddings, dict_embeddings, active_dicts,
-        bt_gk_index=bt_gk_index,
+        sku_names=sku_names,
+        sku_categories=sku_categories,
+        query_embeddings=query_embs_list,
+        qdrant_manager=QDRANT_MANAGERS[domain],
+        reranker=RERANKER,
         classifier=classifier,
         sku_descriptions=sku_descriptions
     )

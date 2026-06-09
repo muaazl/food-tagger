@@ -31,11 +31,12 @@ sys.path.insert(0, os.path.dirname(__file__))
 from config import (
     get_sku_input_path, get_output_path, get_bt_gk_map_path, get_third_tag_name,
     CACHE_DIR, COL_NAME, COL_DESCRIPTION, COL_INPUT_CATEGORY,
-    COL_GK, COL_BT
+    COL_GK, COL_BT, USE_RERANKER
 )
 from loader   import load_dictionaries, load_skus, build_sku_query, load_bt_gk_map, is_degenerate_name, build_descriptions, build_umbrella_from_training, augment_bt_gk_map_with_training, mine_umbrella_words_from_training
-from embedder import load_model, embed_dictionary, embed_queries
-from matcher  import tag_all_skus, _build_bt_gk_index
+from embedder import load_model, embed_dictionary, embed_queries, load_reranker
+from qdrant_manager import QdrantManager
+from matcher  import tag_all_skus
 from classifier import ZeroShotClassifier
 
 init(autoreset=True)   # colorama — makes colours work on Windows too
@@ -148,8 +149,7 @@ def main(args):
     bt_gk_map_path = get_bt_gk_map_path(args.domain)
     bt_gk_map   = load_bt_gk_map(bt_gk_map_path)
     bt_gk_map   = augment_bt_gk_map_with_training(args.domain, bt_gk_map, dicts["gk"])
-    bt_gk_index = _build_bt_gk_index(bt_gk_map, dicts["gk"])
-    print(f"  {len(bt_gk_index)} BTs mapped to constrained GK pools")
+    # bt_gk_index is no longer built here, handled dynamically via qdrant/matcher
     for key, kws in dicts.items():
         print(f"  {key.upper():<8} {len(kws)} keywords")
 
@@ -175,21 +175,33 @@ def main(args):
     # LogisticRegression on top of bge-m3 embeddings instead.
     # For market domain with SetFit, _active_model is the fine-tuned encoder.
     print_section("Loading Classifier")
-    classifier = ZeroShotClassifier(model, domain=args.domain, descriptions=descriptions, cache_dir="cache", training_data_path=f"data/{args.domain}/training_data.csv")
+    classifier = ZeroShotClassifier(model, domain=args.domain, descriptions=descriptions, cache_dir="cache", training_data_path=f"data/{args.domain}/training_data.csv", force_retrain=getattr(args, 'force_retrain', False))
 
     # ── Step 6: Embed dictionaries (with caching) ──────────────
     # IMPORTANT: use classifier._active_model (not raw `model`) so that
     # for market domain with SetFit, the GK/BT/third-tag dict embeddings
     # live in the same vector space as the SKU query embeddings.
     # For food domain (or market without SetFit), _active_model == model.
-    print_section("Embedding Dictionaries")
+    print_section("Embedding & Indexing Dictionaries")
     embed_model = classifier._active_model
+    qdrant_manager = QdrantManager(args.domain)
+    
     dict_embeddings = {}
     for key, keywords in dicts.items():
         dict_embeddings[key] = embed_dictionary(
-            embed_model, args.domain, key, keywords,
-            force_refresh=args.refresh
+            embed_model, args.domain, key, keywords
         )
+        qdrant_manager.upsert_tags(
+            tags=keywords,
+            dense_embs=dict_embeddings[key]["dense"],
+            sparse_embs=dict_embeddings[key]["sparse"],
+            dict_type=key
+        )
+        
+    # ── Optional: Load Reranker ────────────────────────────────
+    reranker = None
+    if USE_RERANKER:
+        reranker = load_reranker()
 
     # ── Step 7: Load SKUs ──────────────────────────────────────
     print_section("Loading SKUs")
@@ -220,11 +232,18 @@ def main(args):
     # ── Step 7: Embed all SKU queries (batched) ────────────────
     print_section("Embedding SKUs")
     print(f"  Encoding {len(queries)} queries...")
-    # Use classifier._active_model: for market domain with SetFit, this is the
-    # fine-tuned encoder. For food or untuned market, it's the same as `model`.
-    # Training and inference MUST use the same encoder or predictions break.
+    # Use classifier._active_model
     query_embed_model = classifier._active_model
-    query_embeddings = embed_queries(query_embed_model, queries, domain=args.domain)
+    query_embs_raw = embed_queries(query_embed_model, queries, domain=args.domain)
+    
+    # Format for tag_all_skus: list of {"dense": ..., "sparse": ...}
+    query_embeddings = []
+    if "dense" in query_embs_raw and len(query_embs_raw["dense"]) > 0:
+        for i in range(len(queries)):
+            query_embeddings.append({
+                "dense": query_embs_raw["dense"][i],
+                "sparse": query_embs_raw["sparse"][i]
+            })
 
     # ── Step 8: Match against dictionaries ────────────────────
     print_section("Matching Tags")
@@ -239,11 +258,11 @@ def main(args):
 
     tag_results = tag_all_skus(
         sku_names, sku_categories,
-        query_embeddings, dict_embeddings, dicts,
-        bt_gk_index=bt_gk_index,
+        query_embeddings, 
+        qdrant_manager=qdrant_manager, 
+        reranker=reranker,
         classifier=classifier,
-        sku_descriptions=sku_descs,
-        umbrella_words=umbrella_words
+        sku_descriptions=sku_descs
     )
 
     # ── Step 9: Merge & write output ──────────────────────────
@@ -288,6 +307,11 @@ if __name__ == "__main__":
         "--clean",
         action="store_true",
         help="Delete all cached .pkl files in cache/ before running (fresh start)"
+    )
+    parser.add_argument(
+        "--force-retrain",
+        action="store_true",
+        help="Force retrain the classifier even if hashes match"
     )
     parser.add_argument(
         "--refresh",

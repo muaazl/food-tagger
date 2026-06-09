@@ -9,3 +9,5 @@ __pycache__/
 
 # Test artifacts
 verify_cache.py
+
+/data/qdrant
