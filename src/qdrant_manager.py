@@ -16,11 +16,36 @@ def _get_shared_client() -> QdrantClient:
     return _SHARED_CLIENT
 
 class QdrantManager:
-    def __init__(self, domain: str):
+    def __init__(self, domain: str, client=None):
         self.domain = domain
         self.collection_name = f"{domain}_tags"
-        self.client = _get_shared_client()
+        
+        if client is None:
+            os.makedirs(QDRANT_STORAGE_PATH, exist_ok=True)
+            self.client = QdrantClient(path=QDRANT_STORAGE_PATH, prefer_grpc=False)
+            self._owns_client = True
+        else:
+            self.client = client
+            self._owns_client = False
+        
         self._ensure_collection()
+
+    def close(self):
+        """Close the Qdrant client connection if we own it."""
+        if self._owns_client and self.client:
+            try:
+                self.client.close()
+            except Exception:
+                pass
+            self.client = None
+
+    def __enter__(self):
+        """Context manager entry."""
+        return self
+
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        """Context manager exit."""
+        self.close()
 
     def _ensure_collection(self):
         if not self.client.collection_exists(self.collection_name):

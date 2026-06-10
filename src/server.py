@@ -19,6 +19,7 @@ from embedder import load_model, load_reranker, embed_dictionary_incremental, em
 from matcher import tag_all_skus
 from classifier import ZeroShotClassifier
 from qdrant_manager import QdrantManager
+from qdrant_client import QdrantClient
 
 app = FastAPI(title="PickMe SKU Tagger API")
 
@@ -27,6 +28,7 @@ MODEL = None
 RERANKER = None
 CLASSIFIERS = {}
 QDRANT_MANAGERS = {}
+SHARED_QDRANT_CLIENT = None
 DICTIONARIES = {} # {domain: {key: [keywords]}}
 EMBEDDINGS_CACHE = {}  # {domain: {dict_key: {"hash": str, "embeddings": np.ndarray}}}
 
@@ -59,7 +61,7 @@ class SyncRequest(BaseModel):
 
 @app.on_event("startup")
 async def startup_event():
-    global MODEL, RERANKER, CLASSIFIERS, QDRANT_MANAGERS
+    global MODEL, RERANKER, CLASSIFIERS, QDRANT_MANAGERS, SHARED_QDRANT_CLIENT
     MODEL = load_model()
     try:
         from config import USE_RERANKER
@@ -69,9 +71,14 @@ async def startup_event():
         print(f"Warning: Could not load reranker: {e}")
         RERANKER = None
 
+    # Create shared Qdrant client for all domains
+    from config import QDRANT_STORAGE_PATH
+    os.makedirs(QDRANT_STORAGE_PATH, exist_ok=True)
+    SHARED_QDRANT_CLIENT = QdrantClient(path=QDRANT_STORAGE_PATH, prefer_grpc=False)
+
     for domain in ["food", "market"]:
         try:
-            QDRANT_MANAGERS[domain] = QdrantManager(domain)
+            QDRANT_MANAGERS[domain] = QdrantManager(domain, client=SHARED_QDRANT_CLIENT)
             # Try to load local data if available
             bt_gk_map = load_bt_gk_map(get_bt_gk_map_path(domain))
             descriptions = build_descriptions(domain, bt_gk_map=bt_gk_map)
@@ -91,6 +98,17 @@ async def startup_event():
                 DICTIONARIES[domain] = {}
         except Exception as e:
             print(f"Warning: Could not fully initialize domain '{domain}': {e}")
+
+@app.on_event("shutdown")
+async def shutdown_event():
+    """Properly close the shared Qdrant client on shutdown."""
+    global SHARED_QDRANT_CLIENT
+    if SHARED_QDRANT_CLIENT:
+        try:
+            SHARED_QDRANT_CLIENT.close()
+            print("Closed shared Qdrant client")
+        except Exception as e:
+            print(f"Warning: Error closing Qdrant client: {e}")
 
 def get_content_hash(data: List[str]) -> str:
     return hashlib.md5("|".join(data).encode()).hexdigest()
