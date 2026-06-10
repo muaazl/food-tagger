@@ -5,13 +5,6 @@
 import numpy as np
 from config import AUTO_THRESHOLD, REVIEW_THRESHOLD, GK_MIN_SCORE, GK_MAX_TAGS, TOP_K_FUSED, FUSION_METHOD, ALPHA, RERANKER_THRESHOLD, USE_RERANKER
 
-# Shared stop words for keyword matching and filtering
-STOP_WORDS = {'a', 'an', 'the', 'and', 'with', 'for', 'of'}
-_NORM_TRANS = str.maketrans("-&", "  ", "'")
-
-def _normalise(text: str) -> str:
-    return text.lower().translate(_NORM_TRANS)
-
 def get_status(confidence, has_tags, source=""):
     if not has_tags:
         return "LOW"
