@@ -1,0 +1,211 @@
+Name,RefID,Description,Price,Category,Suggested Category,Individually Sellable,Brands,Categories,Generic keywords,Suggested Generic Keywords,Promotions,Special Properties and Ingredients,Uncategrized,basictype,Suggested Basic Type,dietarypreference,foodstate,mealtime,other,region,Suggested Region
+Smoked Pepper Beef Sandwich,1,,1150.000000,SANDWICH,,Yes,,,"Sandwich, Beef Sandwich, Smoked Beef Sandwich","Beef Sandwich, Black Pepper Beef, Chicken Sandwich, Roast Beef Sandwich, Sandwich, Smoked Beef Sandwich, Smoked Chicken Sandwich",,,,Sandwiches,Sandwiches,,,,,Western,Western
+Chicken Tikka Sandwich,2,,1050.000000,SANDWICH,,Yes,,,"Sandwich, Chicken Sandwich, Chicken Tikka Sandwich","Chicken Sandwich, Chicken Tikka, Chicken Tikka Sandwich, Chicken Tikka Wrap, Sandwich, Teriyaki Chicken Sandwich",,,,Sandwiches,Sandwiches,,,,,Western,Western
+Honey Roasted Chicken Sandwich,3,,890.000000,SANDWICH,,Yes,,,"Sandwich, Chicken Sandwich","Chicken Sandwich, Crispy Chicken Sandwich, Roast Chicken, Roast Chicken Sandwich, Roast Paan Sandwich, Sandwich",,,,Sandwiches,Sandwiches,,,,,Western,Western
+Smoked Chicken Sandwich,4,,790.000000,SANDWICH,,Yes,,,"Sandwich, Chicken Sandwich, Smoked Chicken Sandwich","BBQ Chicken Sandwich, Chicken Sandwich, Sandwich, Smoked Chicken Sandwich",,,,Sandwiches,Sandwiches,,,,,Western,Western
+Tuna & Cucumber Sandwich,5,,790.000000,SANDWICH,,Yes,,,"Sandwich, Tuna Sandwich, Seafood","Chicken Sandwich, Sandwich, Seafood, Tuna Mayo Sandwich, Tuna Sandwich",,,,Sandwiches,Sandwiches,,,,,Western,Western
+Chicken Ham & Cheese Sandwich,6,,790.000000,SANDWICH,,Yes,,,"Sandwich, Ham and Cheese Sandwich","Cheese Sandwich, Chicken Sandwich, Ham and Cheese Sandwich, Sandwich, Short Eats, Teriyaki Chicken Sandwich",,,,Sandwiches,Sandwiches,,,,,Western,Western
+"Pol Sambol, Cheese With Dried Baby Shrimp Sandwich",7,,720.000000,SANDWICH,,Yes,,,Sandwich,"Cheese Sandwich, Pol Sambol, Roast Paan Sandwich, Sandwich, Seafood, Toast",,,,Sandwiches,Sandwiches,,,,,Western,Western
+Nutella Sandwich,8,,750.000000,SANDWICH,,Yes,,,"Sandwich, Nutella Sandwich","Nutella Brownie, Nutella Milkshake, Nutella Pancakes, Nutella Sandwich, Sandwich, Waffle, Waffle with Nutella",,,,Sandwiches,Sandwiches,,,,,Western,Western
+Cheese & Tomato Sandwich,9,,670.000000,SANDWICH,,Yes,,,"Sandwich, Cheese and Tomato Sandwich","Cheese Sandwich, Cheese and Tomato Sandwich, Chicken Sandwich, Ham and Cheese Sandwich, Sandwich",,,,Sandwiches,Sandwiches,,,,,Western,Western
+Egg Salad Sandwich,10,,490.000000,SANDWICH,,Yes,,,"Sandwich, Egg Sandwich","Chicken Sandwich, Egg Salad, Egg Sandwich, Egg and Cheese Sandwich, Egg and Mayo Sandwich, Salad, Sandwich",,,,Sandwiches,Sandwiches,,,,,Western,Western
+Green Masala Sandwich,11,,680.000000,SANDWICH,,Yes,,,Sandwich,"Curry, Sandwich",,,,Sandwiches,Sandwiches,,,,,Western,Western
+Paneer Sandwich,12,,1100.000000,SANDWICH,,Yes,,,Sandwich,"Beef Sandwich, Chicken Sandwich, Egg Sandwich, Pancake, Sandwich, Sandwich Bread, Teriyaki Chicken Sandwich, Vegetable Sandwich",,,,Sandwiches,Sandwiches,,,,,Western,Western
+Smoked Pepper Beef,13,,1450.000000,TOASTED TREAT,,Yes,,,Sandwich,"Black Pepper Beef, Fast Food, Grilled Beef, Pepper Beef, Side Dish",,,,Sandwiches,Sizzling Beef,,,,,Western,
+Pesto Chicken,14,,1450.000000,TOASTED TREAT,,Yes,,,Sandwich,"Chicken Pasta, Chicken Pesto Pasta, Fast Food, Fried Chicken, Grilled Chicken, Pasta, Pesto Chicken Pizza, Pesto Pasta",,,,Sandwiches,Steamed Chicken,,,,,Western,
+Kochchi Chicken,15,,1050.000000,TOASTED TREAT,,Yes,,,"Bagel with Chicken, Bagel, Fast Food","Fast Food, Fried Chicken, Grilled Chicken, Indian, Side Dish",,,,Bagel,Kochchi Bites,,,,,Western,
+BBQ Chicken,16,,1450.000000,TOASTED TREAT,,Yes,,,"Bagel with Chicken, Bagel, Fast Food","BBQ Chicken, Fast Food, Fried Chicken, Grilled Chicken, Roast Chicken, Side Dish",,,,Bagel,Baked Chicken,,,,,Western,Western
+Creamy Prawn,17,,1420.000000,TOASTED TREAT,,Yes,,,"Sandwich, Seafood ","Fast Food, Fried Prawns, Prawn Toast, Seafood, Side Dish",,,,Sandwiches,Baked Prawns,,,,,Sri Lankan,
+Honey Roasted Chicken Ham,18,,1250.000000,TOASTED TREAT,,Yes,,,Sandwich,"Chicken Pastry, Fast Food, Roast Chicken, Roast Chicken Fried Rice, Sandwich, Side Dish",,,,Sandwiches,Honey Chicken,,,,,Sri Lankan,
+Chicken Bolognese,19,,1200.000000,TOASTED TREAT,,Yes,,,Sandwich,"Chicken Bolognese Pasta, Chicken Pasta, Chicken Spaghetti Bolognaise, Fast Food, Fried Chicken, Pasta, Pasta Bolognese, Side Dish",,,,Sandwiches,Baked Chicken,,,,,Sri Lankan,
+Pesto Chicken Bagel,20,,1450.000000,BAGEL,,Yes,,,"Bagel with Chicken, Bagel, Fast Food","Bagel, Bagel with Chicken, Bagel with Cream Cheese, Chicken Pesto Pasta, Pesto Chicken Pizza, Pesto Pasta",,,,Bagel,Bagel,,,,,Western,Italian
+Creamy Prawn Bagel,21,,1420.000000,BAGEL,,Yes,,,"Bagel, Fast Food, Seafood","Bagel, Bagel with Chicken, Bagel with Cream Cheese, Creamy Prawn Pasta, Prawn Burger, Prawn Roll, Seafood, Side Dish",,,,Bagel,Bagel,,,,,Western,Sri Lankan
+Smoked Pepper Beef Bagel,22,,1350.000000,BAGEL,,Yes,,,"Bagel with Beef, Bagel, Fast Food","Bagel, Bagel with Beef, Bagel with Chicken, Black Pepper Beef, Pepper Beef, Side Dish, Smoked Beef Sandwich",,,,Bagel,Bagel,,,,,Western,
+Honey Roasted Chicken Ham Bagel,23,,1250.000000,BAGEL,,Yes,,,"Bagel with Chicken, Bagel, Fast Food","Bagel, Bagel with Chicken, Chinese, Roast Chicken",,,,Bagel,Bagel,,,,,Western,
+Chicken Bolognese Bagel,24,,1250.000000,BAGEL,,Yes,,,"Bagel with Chicken, Bagel, Fast Food","Bagel, Bagel with Chicken, Bagel with Cream Cheese, Chicken Bolognese Pasta, Chicken Spaghetti Bolognaise, Pasta Bolognese, Spaghetti Bolognese, Spaghetti Bolognese Chicken",,,,Bagel,Bagel,,,,,Western,
+BBQ Chicken Bagel,25,,1150.000000,BAGEL,,Yes,,,"Bagel with Chicken, Bagel, Fast Food","BBQ Chicken, BBQ Chicken Burger, Bagel, Bagel with Chicken, Bagel with Cream Cheese, Side Dish",,,,Bagel,Bagel,,,,,Western,Western
+Kochchi Chicken Bagel,26,,1050.000000,BAGEL,,Yes,,,"Bagel with Chicken, Bagel, Fast Food","Bagel, Bagel with Chicken, Kochchi Sausage",,,,Bagel,Bagel,,,,,Western,Sri Lankan
+Tuna & Cucumber Croissant,27,,1050.000000,CROISSANT,,Yes,,,"Croissant, Tuna Croissant, Seafood ","Cheese Croissant, Chicken Croissant, Chocolate Croissant, Croissant, Fast Food, Seafood, Tuna Croissant, Tuna Sandwich",,,,Savoury Croissant,Croissant,,,,,Sri Lankan,Western
+Chicken Ham & Cheese Croissant,28,,1050.000000,CROISSANT,,Yes,,,"Croissant, Chicken Croissant","Bakery, Cheese Croissant, Chicken Croissant, Chocolate Croissant, Croissant, Fast Food, Ham and Cheese Sandwich",,,,Savoury Croissant,Croissant,,,,,Sri Lankan,Western
+Cheese & Tomato Croissant,29,,1050.000000,CROISSANT,,Yes,,,"Croissant, Cheese Croissant","Cafe, Cheese Croissant, Cheese and Tomato Sandwich, Chicken Croissant, Chocolate Croissant, Croissant, Fast Food, Tuna Croissant",,,,Savoury Croissant,Croissant,,,,,Sri Lankan,Western
+Smoked Chicken Croissant,30,,960.000000,CROISSANT,,Yes,,,"Croissant, Chicken Croissant","Bakery, Cheese Croissant, Chicken Croissant, Chicken Sandwich, Croissant, Fast Food, Fried Chicken, Side Dish",,,,Savoury Croissant,,,,,,Sri Lankan,Western
+Egg Salad Croissant,31,,790.000000,CROISSANT,,Yes,,,"Croissant, Egg Croissant","Cheese Croissant, Chocolate Croissant, Croissant, Desserts, Egg Croissant, Egg Salad, Salad",,,,Savoury Croissant,,,,,,Sri Lankan,Sri Lankan
+Nutella Simit,32,,950.000000,SIMIT,,Yes,,,,"Condiments, Desserts, Nutella Milkshake",,,,Simit,Iced Nutella,,,,,Sri Lankan,
+Chicken Ham & Cheese Simit,33,,890.000000,SIMIT,,Yes,,,,"Ham and Cheese Sandwich, Side Dish",,,,Savoury Simit,Steamed Chicken,,,,,Sri Lankan,
+Cheese & Tomato Simit,34,,790.000000,SIMIT,,Yes,,,,"Cheese and Tomato Sandwich, Condiments",,,,Simit,Cheese Rice,,,,,Sri Lankan,
+Lemongrass Rice,35,,1150.000000,RICE,,Yes,,,"Chicken Rice, Chicken Steamed Rice","Chinese, Fried Rice, Lemon Rice, Rice",,,,,Rice,,,,,Sri Lankan,Chinese
+Chilli Rice,36,,1150.000000,RICE,,Yes,,,"Chicken Rice, Chicken Steamed Rice","Chicken Fried Rice, Chilli Chicken, Chinese, Fried Rice, Rice",,,,,Fried Rice,,,,,Sri Lankan,Sri Lankan Chinese
+Thai Chicken Rice,37,,1150.000000,RICE,,Yes,,,"Chicken Rice, Chicken Steamed Rice","Chicken Fried Rice, Chicken Rice, Chicken Rice Bowl, Chicken Rice and Curry, Fried Rice, Rice, Thai Chicken Fried Rice, Thai Fried Rice",,,,,Fried Rice,,,,,Sri Lankan,Thai
+Spicy Chicken Pasta,38,,2100.000000,PASTA,,Yes,,,"Pasta, Chicken Pasta","Chicken Pasta, Creamy Chicken Pasta, Egg Pasta, Pasta",,,,Pasta,Pasta,,,,,Sri Lankan,Italian
+Chicken Lasagna,39,,2400.000000,LASAGNA,,Yes,,,"Lasagna, Chicken Lasagna","Beef Lasagna, Chicken Lasagna, Lasagna",,,,Lasagna ,Lasagna,,,,,Italian ,Italian
+Garlic Bread With Cheese,40,,750.000000,GARLIC BREAD,,Yes,,,"Garlic Bread, Cheesy Garlic Bread","Cheesy Garlic Bread, Cheesy Garlic Bread. Garlic Bread, Cheesy Garlic Toast, Fast Food, Garlic Bread",,,,Garlic Bread,Garlic Bread,,,,,Western,
+Garlic Bread,41,,620.000000,GARLIC BREAD,,Yes,,,Garlic Bread,"Cheesy Garlic Bread, Fast Food, Garlic Bread",,,,Garlic Bread,Garlic Bread,,,,,Western,
+Lunch Deal B (Pasta/lasagna + Coffee),42,,2650.000000,MEAL DEAL,,Yes,,,,"Coffee, Lasagna",,,,,Piccolo,,,,,Sri Lankan,Italian
+Lunch Deal A (Rice + Coffee),43,,1500.000000,MEAL DEAL,,Yes,,,,"Coffee, Rice and Curry",,,,,Rice and Curry,,,,,Sri Lankan,Sri Lankan
+Cake Sensation,44,,1390.000000,EVERYDAY COMBO DEAL,,Yes,,,"Desserts, Cake","Cake, Desserts, Ice Cream",,,,Cakes,Cakes,,,,,Sri Lankan,Sri Lankan
+Breakfast Deal (Sandwich + Coffee),45,,950.000000,MEAL DEAL,,Yes,,,,"Coffee, Milk Coffee, Porridge, Sandwich",,,,,,,,,,Sri Lankan,Western
+Muffin Delight,46,,900.000000,EVERYDAY COMBO DEAL,,Yes,,,"Desserts, Muffin","Chocolate Muffin, Desserts, Muffin",,,,Muffin,Muffin,,,,,Sri Lankan,Sri Lankan
+Brownie Desire,47,,890.000000,EVERYDAY COMBO DEAL,,Yes,,,Desserts,"Assorted Brownie Box, Brownie, Desserts, Ice Cream",,,,Brownie,Brownie,,,,,Sri Lankan,Sri Lankan
+Americano,48,,530.000000,HOT COFFEE,,Yes,,,"Beverage, Coffee, Americano","Americano, Beverage, Cafe, Coffee, Iced Americano",,,,Americano,Americano,,,,,Sri Lankan,Western
+Cappuccino,49,,620.000000,HOT COFFEE,,Yes,,,"Beverage, Coffee, Cappuccino","Beverage, Cafe, Cappuccino, Coffee, Iced Cappuccino",,,,Cappuccino,Cappuccino,,,,,Sri Lankan,Sri Lankan
+Cafe Mocha,50,,750.000000,HOT COFFEE,,Yes,,,"Beverage, Coffee, Cafe Mocha","Beverage, Cafe, Cafe Mocha, Coffee, Iced Mocha, Mocha",,,,Mocha,Mocha,,,,,Sri Lankan,
+Cafe Latte,51,,650.000000,HOT COFFEE,,Yes,,,"Beverage, Coffee, Cafe Latte","Beverage, Cafe, Cafe Latte, Chai Latte, Coffee, Latte",,,,Latte ,Latte,,,,,Sri Lankan,Sri Lankan
+Flat White,53,,650.000000,HOT COFFEE,,Yes,,,"Beverage, Coffee, Flat White","Americano, Beverage, Cafe, Coffee, Flat White, Milk Coffee",,,,Flat White,Flat White,,,,,Sri Lankan,Sri Lankan
+Caramel Macchiato,54,,850.000000,HOT COFFEE,,Yes,,,"Beverage, Coffee, Caramel Macchiato","Beverage, Cafe, Caramel Frappe, Caramel Macchiato, Caramel Milkshake, Coffee, Iced Caramel Macchiato, Iced Macchiato",,,,Macchiato,Macchiato,,,,,Sri Lankan,Sri Lankan
+Nutella Mocha,56,,1050.000000,HOT COFFEE,,Yes,,,"Beverage, Coffee, Mocha","Beverage, Cafe, Cafe Mocha, Coffee, Iced Mocha, Mocha",,,,Mocha,Mocha,,,,,Sri Lankan,Sri Lankan
+Spanish Latte,57,,780.000000,HOT COFFEE,,Yes,,,"Beverage, Coffee, Latte","Americano, Beverage, Cafe, Cafe Latte, Chai Latte, Coffee, Latte",,,,Latte ,Latte,,,,,Sri Lankan,Western
+Hot Chocolate,58,,720.000000,HOT BEVERAGES,,Yes,,,"Beverage, Hot Chocolate","Beverage, Cafe, Hot Chocolate, Iced Chocolate",,,,Hot Chocolate,Hot Chocolate,,,,,Sri Lankan,Sri Lankan
+Dark Hot Chocolate,59,,720.000000,HOT BEVERAGES,,Yes,,,"Beverage, Hot Chocolate","Beverage, Cafe, Hot Chocolate",,,,Hot Chocolate,Hot Chocolate,,,,,Sri Lankan,Sri Lankan
+Hot Matcha,60,,1200.000000,HOT BEVERAGES,,Yes,,,"Beverage, Matcha","Beverage, Cafe, Coffee, Hot Chocolate, Matcha, Mocha Latte",,,,Matcha,Matcha,,,,,Sri Lankan,
+Iced Latte,61,,730.000000,COLD COFFEE,,Yes,,,"Beverage, Coffee, Iced Latte","Beverage, Cafe, Coffee, Iced Coffee, Iced Latte, Latte",,,,Iced Latte,Iced Latte,,,,,Sri Lankan,
+Iced Cafe Mocha,62,,850.000000,COLD COFFEE,,Yes,,,"Beverage, Coffee, Iced Mocha","Beverage, Cafe, Cafe Mocha, Iced Coffee, Iced Latte, Iced Macchiato, Iced Mocha, Mocha",,,,Iced Mocha,Iced Mocha,,,,,Sri Lankan,
+Iced Americano,63,,590.000000,COLD COFFEE,,Yes,,,"Beverage, Coffee, Iced Americano","Americano, Beverage, Cafe, Coffee, Iced Americano, Iced Cappuccino, Iced Coffee, Iced Latte",,,,Iced Americano,Iced Americano,,,,,Sri Lankan,
+Iced Caramel Macchiato,64,,1050.000000,COLD COFFEE,,Yes,,,"Beverage, Coffee, Iced Caramel Macchiato","Beverage, Cafe, Caramel Frappe, Caramel Macchiato, Caramel Milkshake, Coffee, Iced Americano, Iced Cappuccino",,,,Iced Macchiato,Iced Macchiato,,,,,Sri Lankan,Sri Lankan
+Iced Matcha,65,,1500.000000,COLD BEVERAGES,,Yes,,,"Beverage, Coffee, Matcha","Beverage, Cafe, Iced Coffee, Iced Latte, Iced Mocha, Iced Tea, Matcha, Mocha Latte",,,,Matcha,Matcha,,,,,Sri Lankan,
+Oreo Shake,66,,1300.000000,SWEET TORNADOES,,Yes,,,"Beverage, Milkshake, Oreo Milkshake","Beverage, Milkshake, Oreo Milkshake",,,,Milkshake,Milkshake,,,,,Sri Lankan,Western
+Nutella Shake,67,,1390.000000,SWEET TORNADOES,,Yes,,,"Beverage, Milkshake, Nutella Milkshake","Beverage, Milkshake, Nutella Milkshake",,,,Milkshake,Milkshake,,,,,Sri Lankan,Sri Lankan
+Barista Blast,68,,1490.000000,SWEET TORNADOES,,Yes,,,"Beverage, Milkshake, Chocolate Milkshake",Beverage,,,,Milkshake,Fruit Bar,,,,,Sri Lankan,
+Coffee Shake,69,,820.000000,SWEET TORNADOES,,Yes,,,"Beverage, Milkshake, Coffee Milkshake","Beverage, Coffee Milkshake, Frappe, Milkshake, Coffee",,,,Milkshake,Milkshake,,,,,Sri Lankan,Western
+Milo Shake,70,,860.000000,SWEET TORNADOES,,Yes,,,"Beverage, Milkshake, Milo Milkshake","Beverage, Fast Food, Milkshake, Milo Milkshake",,,,Milkshake,Milkshake,,,,,Sri Lankan,Western
+Caramel Frappe,71,,1490.000000,SWEET TORNADOES,,Yes,,,"Beverage, Caramel Frappe","Beverage, Blueberry Frappe, Cafe, Cake, Caramel Frappe, Chocolate Frappe, Frappe",,,,Frappe,Frappe,,,,,Sri Lankan,
+Double Vanilla Frappe,72,,1490.000000,SWEET TORNADOES,,Yes,,,"Beverage, Vanilla Frappe","Beverage, Blueberry Frappe, Cafe, Caramel Frappe, Chocolate Frappe, Frappe, Vanilla Frappe",,,,Frappe ,Frappe,,,,,Sri Lankan,Western
+Swiss Chocolate Shake,73,,920.000000,SWEET TORNADOES,,Yes,,,"Beverage, Milkshake, Chocolate Milkshake","Beverage, Cake, Chocolate Milkshake, Chocolate Swiss Roll, Milkshake, Swiss Roll",,,,Milkshake,Milkshake,,,,,Sri Lankan,Sri Lankan
+White Chocolate Shake,74,,1490.000000,SWEET TORNADOES,,Yes,,,"Beverage, Milkshake, Chocolate Milkshake","Beverage, Chocolate Milkshake, Milkshake",,,,Milkshake,Milkshake,,,,,Sri Lankan,Sri Lankan
+Double Chocolate Frappe,75,,1590.000000,SWEET TORNADOES,,Yes,,,"Beverage, Chocolate Frappe","Beverage, Blueberry Frappe, Cafe, Caramel Frappe, Chocolate Frappe, Frappe",,,,Frappe,Frappe,,,,,Sri Lankan,Western
+White Chocolate Frappe,76,,1600.000000,SWEET TORNADOES,,Yes,,,"Beverage, Chocolate Frappe","Beverage, Blueberry Frappe, Cafe, Cake, Caramel Frappe, Chocolate Frappe, Desserts, Frappe",,,,Frappe,Frappe,,,,,Sri Lankan,Western
+Smooth Black,77,,550.000000,COLD BREW,,Yes,,,"Beverage, Cold Brew","Beverage, Bun, Cafe, Cold Brew, Smoothie",,,,Cold Brew,,,,,,Sri Lankan,Western
+Smooth Milky,78,,580.000000,COLD BREW,,Yes,,,"Beverage, Cold Brew","Beverage, Indian, Smoothie",,,,Cold Brew,Smoothie,,,,,Sri Lankan,Western
+Smooth Sweetened Milk,79,,620.000000,COLD BREW,,Yes,,,"Beverage, Cold Brew","Beverage, Chinese, Smoothie",,,,Cold Brew,Frozen Yoghurt,,,,,Sri Lankan,Chinese
+King Coconut,80,,650.000000,COLD BREW,,Yes,,,"Beverage, Cold Brew","Beverage, King Coconut, Side Dish",,,,Cold Brew,King Coconut,,,,,Sri Lankan,Sri Lankan
+Lime Tonic,81,,650.000000,COLD BREW,,Yes,,,"Beverage, Cold Brew","Beverage, Cold Brew, Iced Tea",,,,Cold Brew,Tonic Water,,,,,Sri Lankan,
+Strawberry Smoothie,82,,1390.000000,FRUIT & FIZZY DRINKS,,Yes,,,"Beverage, Smoothie, Strawberry Smoothie","Beverage, Blueberry Smoothie, Raspberry Smoothie, Smoothie, Strawberry Juice, Strawberry Milkshake, Strawberry Smoothie",,,,Smoothie,Smoothie,,,,,Sri Lankan,Sri Lankan
+Mango Smoothie,83,,1200.000000,FRUIT & FIZZY DRINKS,,Yes,,,"Beverage, Smoothie, Mango Smoothie","Beverage, Mango Juice, Mango Smoothie, Smoothie",,,,Smoothie,Smoothie,,,,,Sri Lankan,Sri Lankan
+Strawberry Mojito,84,,1150.000000,FRUIT & FIZZY DRINKS,,Yes,,,"Beverage, Mojito, Strawberry Mojito","Beverage, Mojito, Strawberry Juice, Strawberry Mojito",,,,Mojito,Mojito,,,,,Sri Lankan,Sri Lankan
+Classic Mojito,85,,770.000000,FRUIT & FIZZY DRINKS,,Yes,,,"Beverage, Mojito","Beverage, Kiwi Mojito, Lime and Mint Mojito, Mojito, Pineapple Mojito",,,,Mojito,Mojito,,,,,Sri Lankan,Sri Lankan
+Red Apple Fizz,86,,580.000000,FRUIT & FIZZY DRINKS,,Yes,,,Beverage,"Apple Juice, Apple Mojito, Beverage, Juice, Red Apple Juice",,,,Beverage,,,,,,Sri Lankan,Sri Lankan
+Green Apple Fizz,87,,580.000000,FRUIT & FIZZY DRINKS,,Yes,,,Beverage,"Apple Iced Tea, Apple Juice, Apple Mojito, Beverage, Green Apple Juice, Green Apple Mojito, Juice",,,,Beverage,Fruit Juice,,,,,Sri Lankan,Sri Lankan
+Lime Juice,88,,650.000000,FRUIT & FIZZY DRINKS,,Yes,,,"Beverage, Juice, Fresh Juice, Fresh Fruit Juice, Lime Juice","Beverage, Fresh Fruit Juice, Fresh Juice, Juice, Lime Juice",,,,Fruit Juice,Fruit Juice,,,,,Sri Lankan,Sri Lankan
+Watermelon Juice,89,,500.000000,FRUIT & FIZZY DRINKS,,Yes,,,"Beverage, Juice, Fresh Juice, Fresh Fruit Juice, Watermelon Juice","Beverage, Fresh Fruit Juice, Fresh Juice, Juice, Watermelon Juice",,,,Fruit Juice,Fruit Juice,,,,,Sri Lankan,Sri Lankan
+English Breakfast,90,,380.000000,HOT TEAS,,Yes,,,"Beverage, Cafe, English Breakfast Tea","Beverage, Cafe, English Breakfast Tea",,,,Tea,Tea,,,,,Sri Lankan,Sri Lankan
+Ceylon Supreme Tea,91,,380.000000,HOT TEAS,,Yes,,,Beverage,"Beverage, Cafe, Milk Tea",,,,Tea,Tea,,,,,Sri Lankan,Sri Lankan
+Green Tea,92,,380.000000,HOT TEAS,,Yes,,,"Beverage, Green Tea","Beverage, Cafe, Green Tea, Iced Green Tea",,,,Tea,Tea,,,,,Sri Lankan,Sri Lankan
+Short Price,93,,0.000000,,,No,,,,,,,,,Chicken Pinches,,,,,,Chinese
+Medium Price,94,,0.000000,,,No,,,,,,,,,Mixed Tempura,,,,,,Chinese
+Tall Price,95,,0.000000,,,No,,,,"Desserts, Mixed Fried Rice, Side Dish",,,,,Sweet Pizza,,,,,,
+Single,96,,0.000000,,,No,,,,Desserts,,,,,Plain Rice,,,,,,
+Cheese Slice,38397_0_875,,0.000000,,,No,,,,"Cheese, Cheese Sandwich, Cheesecake, Desserts, Extra Cheese",,,,,Cheese Rice,,,,,,Western
+Sausage,38397_0_170,,0.000000,,,No,,,,"Black Pepper Sausages, Chicken Sausage, Devilled Sausage, Egg Sausage Burger, Jumbo Sausage, Mini Sausage Pizza, Sausage, Sausage Bun",,,,,Sausage,,,,,,Western
+Boiled Egg,38397_0_340,,0.000000,,,No,,,,"Boiled Egg, Boiled Vegetables, EGg Rice and Curry, Fried Egg, Indian, Side Dish, Side Dish Boiled Egg",,,,,Egg,,,,,,Chinese
+Bread Slice,38397_0_103,,0.000000,,,No,,,,"Bakery, Bread, Bun, Desserts, Indian, Paan",,,,,,,,,,,Western
+Vanilla,38397_0_508,,0.000000,,,No,,,,"Desserts, Ice Cream, Indian, Vanilla Cake, Vanilla Frappe, Vanilla Ice Cream, Vanilla Latte, Vanilla Milkshake",,,,,Hot Vanilla,,,,,,Western
+Hazlenut,38397_0_283,,0.000000,,,No,,,,"Cafe, Condiments, Desserts, Doughnut, Hazelnut Frappe, Hazelnut Latte, Side Dish",,,,,,,,,,,
+Irish,38397_0_498,,0.000000,,,No,,,,,,,,,Brew,,,,,,Western
+Mojito Mint,38397_0_70,,0.000000,,,No,,,,"Beverage, Desserts, Lime Mojito, Lime and Mint Mojito, Mojito, Passion Fruit Mojito, Pineapple Mojito",,,,,Mojito,,,,,,Western
+Espresso Shot,38397_0_905,,0.000000,,,No,,,,"Beverage, Cafe, Coffee, Espresso",,,,,Espresso,,,,,,Western
+Toppings,38397_0_202,,0.000000,,,No,,,,Fast Food,,,,,Sizzling Tofu,,,,,,Western
+Ice Cream,38397_0_192,,0.000000,,,No,,,,"Brownie with Ice Cream, Chocolate Ice Cream, Desserts, Ice Cream",,,,,Ice Cream,,,,,,Sri Lankan
+Spicy Chicken Pasta,38397_0_119,,0.000000,,,No,,,,"Chicken Pasta, Creamy Chicken Pasta, Pasta",,,,,Pasta,,,,,,Italian
+Chicken Lasagna,38397_0_550,,0.000000,,,No,,,,"Beef Lasagna, Chicken Lasagna, Fried Chicken, Lasagna, Vegetarian Lasagna",,,,,Lasagna,,,,,,Italian
+Hot Choc,38397_0_304,,550.000000,HOT BEVERAGES,,Yes,,,"Beverage, Hot Chocolate","Beverage, Cafe, Hot Chocolate",,,,Hot Chocolate,Hot Chocolate,,,,,Sri Lankan,Sri Lankan
+Lemongrass Chicken Rice,38397_0_147,,0.000000,,,No,,,,"Chicken Fried Rice, Chicken Lamprais, Chicken Rice, Chinese, Rice",,,,,Rice,,,,,,Chinese
+Chilli Chicken Rice,38397_0_189,,0.000000,,,No,,,,"Chicken Fried Rice, Chicken Rice, Chicken Rice and Curry, Chilli Chicken, Chinese, Fried Rice, Rice",,,,,Fried Rice,,,,,,Chinese
+Thai Chicken Rice,38397_0_330,,0.000000,,,No,,,,"Chicken Fried Rice, Chicken Rice, Chicken Rice Bowl, Chicken Rice and Curry, Fried Rice, Rice, Rice Bowl, Thai Chicken Fried Rice",,,,,Fried Rice,,,,,,Thai
+Cappuccino,38397_0_18,,0.000000,,,No,,,,"Beverage, Cafe, Cappuccino, Cappuccino Doughnut, Coffee, Desserts, Iced Cappuccino",,,,,Cappuccino,,,,,,Western
+Ice Latte,38397_0_832,,0.000000,,,No,,,,"Beverage, Cafe, Coffee, Desserts, Ice Cream, Iced Latte, Latte",,,,,Iced Latte,,,,,,Sri Lankan
+Cheese and Tomato Sandwich,38397_0_576,,0.000000,,,No,,,,"Cheese Sandwich, Cheese and Tomato Sandwich, Chicken Sandwich, Sandwich",,,,,Sandwiches,,,,,,Western
+Egg Salad Sandwich,38397_0_617,,0.000000,,,No,,,,"Egg Salad, Egg Sandwich, Egg and Cheese Sandwich, Egg and Mayo Sandwich, Salad, Sandwich",,,,,Sandwiches,,,,,,Western
+Mocha Frappe,38397_0_394,,1490.000000,SWEET TORNADOES,,Yes,,,"Beverage, Mocha Frappe","Beverage, Cafe, Chocolate Frappe, Frappe, Mocha, Mocha Frappe",,,,Frappe,Frappe,,,,,Sri Lankan,
+Barista Cookie Crunch,38397_0_895,,1490.000000,SWEET TORNADOES,,Yes,,,"Beverage, Milkshake","Bakery, Cookie",,,,Milkshake,,,,,,Sri Lankan,Sri Lankan
+White Bread,38397_0_281,,0.000000,,,No,,,,"Bakery, Bread, Desserts, Fast Food, Indian, Paan",,,,,Bread,,,,,,Western
+Brown Bread,38397_0_319,,0.000000,,,No,,,,"Bread, Brown Bread, Brown Sandwich Bread, Desserts, Fast Food, Paan, Sandwich Bread",,,,,Butter Bread,,,,,,Western
+Death By Chocolate Cake Slice,124,,790.000000,DESSERTS,,Yes,,,"Cake, Chocolate Cake","Cake, Chocolate Cake, Desserts",,,,Cakes,Cakes,,,,,Sri Lankan,Sri Lankan
+Brownie Cheesecake Slice,125,,990.000000,DESSERTS,,Yes,,,"Desserts, Cheesecake, Brownie Cheesecake","Brownie, Brownie Cheesecake, Cake, Cheesecake, Chocolate Cheesecake, Desserts, New York Cheesecake",,,,Cheesecake,Cheesecake,,,,,Sri Lankan,Sri Lankan
+Cold Blueberry Cheesecake Slice,126,,1250.000000,DESSERTS,,Yes,,,"Desserts, Cheesecake, Blueberry Cheesecake","Blueberry Cheesecake, Blueberry Doughnut, Blueberry Milkshake, Cheesecake, Desserts",,,,Cheesecake,Cheesecake,,,,,Sri Lankan,
+Red Velvet Cake Slice,127,,950.000000,DESSERTS,,Yes,,,Cake,"Cake, Desserts",,,,Cakes,Cakes,,,,,Sri Lankan,
+Chocolate Croissant,129,,590.000000,DESSERTS,,Yes,,,"Desserts, Croissant, Chocolate Croissant","Butter Croissant, Cheese Croissant, Chicken Croissant, Chocolate Croissant, Chocolate Eclair, Chocolate Muffin, Croissant, Desserts",,,,Croissant,Croissant,,,,,Sri Lankan,
+Blueberry Muffin,130,,600.000000,DESSERTS,,Yes,,,"Desserts, Muffin, Blueberry Muffin","Banana Muffin, Blueberry Cheesecake, Blueberry Mojito, Blueberry Muffin, Chocolate Muffin, Desserts, Muffin, Mufin",,,,Muffin,Muffin,,,,,Sri Lankan,Sri Lankan
+Banana Muffin,131,,560.000000,DESSERTS,,Yes,,,"Desserts, Muffin, Banana Muffin","Banana Muffin, Blueberry Muffin, Chocolate Muffin, Desserts, Muffin, Vanilla Muffin",,,,Muffin,Muffin,,,,,Sri Lankan,North Indian
+Chocolate Muffin,132,,520.000000,DESSERTS,,Yes,,,"Desserts, Muffin, Chocolate Muffin","Chocolate Chip Muffin, Chocolate Eclair, Chocolate Muffin, Desserts, Muffin, Vanilla Muffin",,,,Muffin,Muffin,,,,,Sri Lankan,Sri Lankan
+Sticky Brownie,133,,580.000000,DESSERTS,,Yes,,,Desserts,"Brownie, Desserts",,,,Brownie,Brownie,,,,,Sri Lankan,
+Pistachio & Raspberry Fusion,134,,1250.000000,DESSERTS,,Yes,,,Desserts,"Desserts, Indian",,,,,Pistachio Milk,,,,,Sri Lankan,
+Vegetable Quiche,38397_0_664,,580.000000,QUICHE,,Yes,,,"Short Eats, Tart","Bakery, Short Eats, Tart, Vegetable Sandwich",,,,Quiche,Quiche,,,,,Sri Lankan,Sri Lankan
+Chicken Quiche,38397_0_489,,650.000000,QUICHE,,Yes,,,"Short Eats, Tart","Bakery, Chicken Sandwich, Short Eats, Tart",,,,Quiche,Quiche,,,,,Sri Lankan,Sri Lankan
+Seafood Quiche,38397_0_292,,790.000000,QUICHE,,Yes,,,"Short Eats, Tart","Bakery, Quesadilla, Seafood Omelette, Tart",,,,Quiche,Quiche,,,,,Sri Lankan,Sri Lankan
+White Chocolate Cookie,1001,,490.000000,DESSERTS,,Yes,,,"Desserts, Cookie, Chocolate Cookie","Cake, Chocolate Cookie, Chocolate Eclair, Cookie, Desserts",,,,Cookie,Cookie,,,,,Sri Lankan,Sri Lankan
+Chocolate Cookie,1002,,490.000000,DESSERTS,,Yes,,,"Desserts, Cookie, Chocolate Cookie","Cake, Chocolate Cookie, Chocolate Eclair, Cookie, Desserts",,,,Cookie,Cookie,,,,,Sri Lankan,Sri Lankan
+Burnt Cashew,1500,,750.000000,MERCHANDISE,,Yes,,,,"Cashew Nuts, Side Dish",,,,Cashew Nuts,Cashew Chicken,,,,,Sri Lankan,South Indian
+Devilled Cashew,1501,,750.000000,MERCHANDISE,,Yes,,,"Side Dish, Devilled Cashew","Cashew Nuts, Devilled Cashew, Side Dish",,,,Devilled Cashew,Devilled Cashew,,,,,Sri Lankan Chinese,Sri Lankan Chinese
+Pistachios,1502,,690.000000,MERCHANDISE,,Yes,,,,"Beverage, Indian, Rice",,,,,Pistachio Milk,,,,,Sri Lankan,
+Roasted Almonds,1503,,650.000000,MERCHANDISE,,Yes,,,,"Almond Milkshake, Roast Chicken",,,,,Roasted Potatoes,,,,,Sri Lankan,Chinese
+Choco Chip Cookies,1504,,550.000000,MERCHANDISE,,Yes,,,"Desserts, Cookie, Chocolate Cookie","Chocolate Cookie, Cookie, Desserts, Potato Chips",,,,Cookie,Cookie,,,,,Sri Lankan,Western
+White Chip Cookies,1505,,550.000000,MERCHANDISE,,Yes,,,"Desserts, Cookie, Chocolate Cookie","Chocolate Cookie, Cookie, Desserts, Potato Chips",,,,Cookie,Cookie,,,,,Sri Lankan,
+Raisin & Cashew Cookies,1506,,550.000000,MERCHANDISE,,Yes,,,"Desserts, Cookie","Cookie, Oat Cookie",,,,Cookie,Cookie,,,,,Sri Lankan,Sri Lankan
+Golden Milk Cookies,1507,,480.000000,MERCHANDISE,,Yes,,,"Desserts, Cookie","Beverage, Cookie, Sweets",,,,Cookie,Cookie,,,,,Sri Lankan,Sri Lankan
+Creamy Peanut Cookies,1508,,480.000000,MERCHANDISE,,Yes,,,"Desserts, Cookie","Cookie, Desserts",,,,Cookie,Cookie,,,,,Sri Lankan,Sri Lankan
+Dark Chocolate Mocha,1509,,1150.000000,MERCHANDISE,,Yes,,,Desserts,"Beverage, Cafe, Cafe Mocha, Chocolate Doughnut, Chocolate Milkshake, Chocolate Mousse, Iced Mocha, Mocha",,,,Chocolate Bar,Mocha,,,,,Sri Lankan,
+Milk Chocolate With Almond,1510,,1150.000000,MERCHANDISE,,Yes,,,Desserts,"Almond Milkshake, Beverage, Milkshake",,,,Chocolate Bar,Milkshake,,,,,Sri Lankan,Sri Lankan
+White Chocolate Mocha,1511,,1150.000000,MERCHANDISE,,Yes,,,Desserts,"Beverage, Cafe, Cafe Mocha, Chocolate Mousse, Coffee, Iced Mocha, Mocha",,,,Chocolate Bar,Mocha,,,,,Sri Lankan,Western
+Coconut Milk Cappuccino,1512,,1050.000000,COCONUT MILK RANGE HOT COFFEE,,Yes,,,"Beverage, Coffee, Cappuccino","Beverage, Cafe, Cappuccino, Coffee, Latte",,,,Cappuccino,Cappuccino,,,,,Sri Lankan,Sri Lankan
+Coconut Milk Cafe Latte,1513,,1050.000000,COCONUT MILK RANGE HOT COFFEE,,Yes,,,"Beverage, Coffee, Cafe Latte","Beverage, Cafe, Cafe Latte, Coffee, Latte, Milk Coffee",,,,Latte,Latte,,,,,Sri Lankan,Sri Lankan
+Coconut Milk Cafe Mocha,1514,,1250.000000,COCONUT MILK RANGE HOT COFFEE,,Yes,,,"Beverage, Coffee, Mocha","Beverage, Cafe, Cafe Mocha, Coffee, Iced Mocha, Latte, Milk Coffee, Mocha",,,,Mocha ,Mocha,,,,,Sri Lankan,Western
+Coconut Milk Iced Latte,1515,,1200.000000,COCONUT MILK RANGE COLD COFFEE,,Yes,,,"Beverage, Coffee, Iced Latte","Beverage, Cafe, Cafe Latte, Coffee, Iced Latte, Latte",,,,Iced Latte,Iced Latte,,,,,Sri Lankan,Sri Lankan
+Coconut Milk Iced Cafe Mocha,1516,,1350.000000,COCONUT MILK RANGE COLD COFFEE,,Yes,,,"Beverage, Coffee, Iced Mocha","Beverage, Cafe, Cafe Mocha, Coffee, Iced Coffee, Iced Latte, Iced Mocha, Latte",,,,Iced Mocha,Iced Mocha,,,,,Sri Lankan,
+Almond Milk Cappuccino (Short),1517,,1200.000000,ALMOND MILK RANGE HOT COFFEE,,Yes,,,"Beverage, Coffee, Cappuccino","Beverage, Cafe, Cappuccino, Coffee",,,,Cappuccino,Cappuccino,,,,,Sri Lankan,Sri Lankan
+Almond Milk Cafe Latte (Short),1518,,1200.000000,ALMOND MILK RANGE HOT COFFEE,,Yes,,,"Beverage, Coffee, Cafe Latte","Beverage, Cafe, Cafe Latte, Coffee, Latte",,,,Latte,Latte,,,,,Sri Lankan,Sri Lankan
+Almond Milk Cafe Mocha (Short),1519,,1400.000000,ALMOND MILK RANGE HOT COFFEE,,Yes,,,"Beverage, Coffee, Mocha","Beverage, Cafe, Cafe Mocha, Coffee, Iced Mocha, Mocha",,,,Mocha ,Shakes,,,,,Sri Lankan,Western
+Almond Milk Iced Latte,1520,,1550.000000,ALMOND MILK RANGE COLD COFFEE,,Yes,,,"Beverage, Coffee, Iced Latte","Almond Milkshake, Beverage, Cafe, Coffee, Iced Latte, Latte",,,,Latte,Iced Latte,,,,,Sri Lankan,Sri Lankan
+Almond Milk Iced Cafe Mocha,1521,,1750.000000,ALMOND MILK RANGE COLD COFFEE,,Yes,,,"Beverage, Coffee, Iced Mocha","Beverage, Cafe, Cafe Mocha, Coffee, Iced Coffee, Iced Mocha, Mocha, Porridge",,,,Iced Mocha,Iced Mocha,,,,,Sri Lankan,
+Whipped Cream,1522,,0.000000,,,No,,,,"Cafe, Condiments, Desserts",,,,,Butter Bread,,,,,,
+Chocolate Sauce,1523,,0.000000,,,No,,,,"Chocolate Ice Cream, Condiments, Desserts",,,,,Condiments,,,,,,Sri Lankan
+Scoop of Ice Cream,1524,,0.000000,,,No,,,,"Chocolate Ice Cream, Desserts, Ice Cream",,,,,Ice Cream,,,,,,Sri Lankan
+Caramel,1525,,0.000000,,,No,,,,"Cafe, Caramel Doughnut, Caramel Frappe, Caramel Latte, Caramel Macchiato, Caramel Milkshake, Caramel Pudding, Desserts",,,,,,,,,,,
+Hazelnut,1526,,0.000000,,,No,,,,"Desserts, Doughnut, Hazelnut Frappe, Hazelnut Latte, Side Dish, Waffle",,,,,,,,,,,
+Mozarella Cheese,1527,,0.000000,,,No,,,,"Cheese, Cheese Pizza, Mocha, Pizza",,,,,Cheese Rice,,,,,,Western
+Baked Rich Vegetable,1540,,670.000000,PIES,,Yes,,,"Pie, Vegetable Pie","Bakery, Short Eats, Side Dish, Vegetable Pie",,,,Pie,Buttered Vegetables,,,,,Sri Lankan,
+Creamy Chicken & Mushroom,1541,,720.000000,PIES,,Yes,,,"Pie, Chicken Pie","Chicken Pie, Chicken and Mushroom Puff, Creamy Chicken Pasta, Mushroom Curry, Pie, Short Eats",,,,Pie,,,,,,Sri Lankan,Sri Lankan
+Tandoori Chicken with Coriander,1542,,670.000000,PIES,,Yes,,,"Pie, Chicken Pie","Chicken Pie, Chicken Rice, Fried Chicken, Side Dish, Tandoori Chicken, Tandoori Chicken Biriyani, Tandoori Chicken Burger, Tandoori Chicken Puff",,,,Pie,Tandoori Chicken,,,,,Sri Lankan,Thai
+Baked Fish Patty,1543,,500.000000,PATTIES,,Yes,,,"Short Eats, Patty, Patties, Fish Patty","Bakery, Beef Patty, Chicken Patty, Fish Pastry, Fish Patty, Mutton Patty, Patties, Patty",,,,Patty,Patty,,,,,Sri Lankan,Sri Lankan
+Baked Chicken Patty,1544,,500.000000,PATTIES,,Yes,,,"Short Eats, Patty, Patties, Chicken Patty","Bakery, Beef Patty, Chicken Patty, Egg Patty, Mutton Patty, Patties, Patty, Short Eats",,,,Patty,Patty,,,,,Sri Lankan,Sri Lankan
+Chicken Ham & Cheese Simit with a Cappuccino,1545,,1490.000000,SIMIT COMBO,,Yes,,,,"Chicken Biriyani, Chicken Dum Biriyani, Ham and Cheese Sandwich, Sandwich",,,,Savoury Simit,Lemon Mint,,,,,Sri Lankan,
+Nutellla Simit with a Cappuccino,1546,,1490.000000,SIMIT COMBO,,Yes,,,,"Cappuccino, Desserts",,,,Simit,Nutella Bomb,,,,,Sri Lankan,Sri Lankan
+Cheese & Tomato Simit with a Cappuccino,1547,,1490.000000,SIMIT COMBO,,Yes,,,,"Cheese Sandwich, Cheese and Tomato Sandwich",,,,Simit,Lemon Mint,,,,,Sri Lankan,
+Chicken Ham & Cheese Simit with a Iced Latte,1548,,1590.000000,SIMIT COMBO,,Yes,,,,,,,,Savoury Simit,Lemon Mint,,,,,Sri Lankan,
+Nutellla Simit with a Iced Latte,1549,,1590.000000,SIMIT COMBO,,Yes,,,,"Cafe, Iced Latte, Latte",,,,Simit,Iced Nutella,,,,,Sri Lankan,Sri Lankan
+Cheese & Tomato Simit with a Iced Latter,1550,,1590.000000,SIMIT COMBO,,Yes,,,,Cheese and Tomato Sandwich,,,,Simit,Tempered Carrot,,,,,Sri Lankan,
+Piccolo Caramel Macchiato,300,,620.000000,PICCOLO,,Yes,,,"Beverage, Coffee, Caramel Macchiato","Achcharu, Cafe, Caramel Macchiato, Coffee, Desserts, Iced Caramel Macchiato, Iced Macchiato, Macaroni",,,,Macchiato,Macchiato,,,,,Sri Lankan,Italian
+Piccolo Cafe Mocha,301,,560.000000,PICCOLO,,Yes,,,"Beverage, Coffee, Mocha","Beverage, Cafe, Cafe Mocha, Coffee, Desserts, Iced Mocha, Mocha",,,,Mocha,Mocha,,,,,Sri Lankan,
+Piccolo Latte,302,,470.000000,PICCOLO,,Yes,,,"Beverage, Coffee, Cafe Latte","Beverage, Cafe, Cafe Latte, Coffee, Iced Latte, Latte",,,,Latte,Latte,,,,,Sri Lankan,Italian
+Piccolo Cappuccino,303,,440.000000,PICCOLO,,Yes,,,"Beverage, Coffee, Cappuccino","Beverage, Cappuccino, Coffee, Desserts, Iced Cappuccino, Pizza",,,,Cappuccino,Cappuccino,,,,,Sri Lankan,Italian
+Death by Chocolate + Piccolo Cappuccino,304,,1200.000000,PICCOLO,,Yes,,,"Cake, Chocolate Cake","Beverage, Cappuccino, Chocolate Cake, Coffee, Desserts, Pizza",,,,,Piccolo,,,,,Sri Lankan,Italian
+Cheese & Tomato Sandwich + Piccolo Cappuccino,305,,1060.000000,PICCOLO,,Yes,,,"Sandwich, Cheese and Tomato Sandwich","Cheese Sandwich, Cheese and Tomato Sandwich, Chicken Sandwich, Pizza, Sandwich",,,,,Sandwiches,,,,,Sri Lankan,Western
+Brownie + Piccolo Cappuccino,306,,910.000000,PICCOLO,,Yes,,,Desserts,"Assorted Brownie Box, Beverage, Brownie, Cappuccino, Coffee, Desserts",,,,,Brownie,,,,,Sri Lankan,Sri Lankan
+Egg Salad Sandwich + Piccolo Cappuccino,307,,850.000000,PICCOLO,,Yes,,,,"Cappuccino, Desserts, Egg Salad, Egg Sandwich, Egg and Cheese Sandwich, Salad, Sandwich",,,,,Salad,,,,,Sri Lankan,Western
+Smoked Chicken Sandwich + Piccolo Cappuccino,308,,1140.000000,PICCOLO,,Yes,,,,"Cappuccino, Chicken Pizza, Chicken Sandwich, Coffee, Sandwich, Smoked Chicken Sandwich",,,,,Sandwiches,,,,,Sri Lankan,Western
+Ruby Rush,38397_0_81,,1600.000000,SIGNATURE FOUR,,Yes,,,Beverage,Beverage,,,,Beverage,,,,,,Sri Lankan,
+Biscoff Royale,38397_0_811,,1600.000000,SIGNATURE FOUR,,Yes,,,Beverage,Beverage,,,,Beverage,,,,,,Sri Lankan,Western
+Pistachio Cloud,38397_0_166,,1800.000000,SIGNATURE FOUR,,Yes,,,Beverage,Beverage,,,,Beverage,Pistachio Milk,,,,,Sri Lankan,
+Kinder Blender,38397_0_906,,1600.000000,SIGNATURE FOUR,,Yes,,,Beverage,,,,,Beverage,,,,,,Sri Lankan,Japanese
+Iced Cappuccino,38397_0_416,,850.000000,NEWLY INTRODUCED,,Yes,,,"Beverage, Iced Cappuccino","Beverage, Cafe, Cappuccino, Iced Cappuccino",,,,Iced Cappuccino,Iced Cappuccino,,,,,Sri Lankan,Western
+Almond Milk Hot Chocolate (Medium),190,,1700.000000,ALMOND MILK RANGE HOT BEVERAGES,,Yes,,,"Beverage, Hot Chocolate","Badam Milk, Beverage, Cafe, Hot Chocolate",,,,Hot Chocolate,Hot Chocolate,,,,,Sri Lankan,Sri Lankan
+Almond Milk Hot Matcha (Short),191,,2100.000000,ALMOND MILK RANGE HOT BEVERAGES,,Yes,,,"Beverage, Coffee, Matcha","Almond Milkshake, Beverage, Cafe",,,,Matcha,Beverage,,,,,Sri Lankan,Sri Lankan
+Almond Milk Iced Matcha Latte (Medium),192,,2700.000000,ALMOND MILK RANGE COLD BEVERAGES,,Yes,,,"Beverage, Coffee, Iced Latte","Beverage, Cafe, Coffee, Iced Latte, Latte, Matcha",,,,Iced Latte,,,,,,Sri Lankan,
+Coconut Milk Hot Chocolate (Medium),193,,1250.000000,COCONUT MILK RANGE HOT BEVERAGES,,Yes,,,"Beverage, Hot Chocolate","Beverage, Cafe, Hot Chocolate",,,,Hot Chocolate,Hot Chocolate,,,,,Sri Lankan,Sri Lankan
+Coconut Milk Hot Matcha (Short),194,,1600.000000,COCONUT MILK RANGE HOT BEVERAGES,,Yes,,,"Beverage, Matcha","Beverage, Cafe, Latte, King Coconut",,,,Matcha,King Coconut,,,,,Sri Lankan,Sri Lankan
+Coconut Milk Iced Matcha Latte (Med),195,,2100.000000,COCONUT MILK RANGE COLD BEVERAGES,,Yes,,,"Beverage, Coffee, Iced Latte","Beverage, Cafe, Iced Latte, Latte, Mocha Latte",,,,Iced Latte,Iced Latte,,,,,Sri Lankan,Sri Lankan
+Soy Milk Cappuccino (Short),196,,1050.000000,SOY MILK RANGE HOT COFFEE,,Yes,,,"Beverage, Cappuccino","Beverage, Cafe, Cappuccino, Coffee",,,,Cappuccino,Cappuccino,,,,,Sri Lankan,Western
+Soy Milk Cafe Mocha (Short),197,,1250.000000,SOY MILK RANGE HOT COFFEE,,Yes,,,"Beverage, Coffee, Cafe Mocha","Beverage, Cafe, Cafe Mocha, Coffee, Iced Mocha, Mocha",,,,Mocha,,,,,,Sri Lankan,Western
+Soy Milk Cafe Latte (Short),198,,1050.000000,SOY MILK RANGE HOT COFFEE,,Yes,,,"Beverage, Coffee, Latte","Beverage, Cafe, Cafe Latte, Coffee, Latte",,,,Latte,Latte,,,,,Sri Lankan,Western
+Soy Milk Iced Latte (Medium),199,,1300.000000,SOY MILK RANGE COLD COFFEE,,Yes,,,"Beverage, Coffee, Iced Latte","Beverage, Cafe, Coffee, Iced Coffee, Iced Latte, Latte",,,,Iced Latte,,,,,,Sri Lankan,
+Soy Milk Iced Cafe Mocha (Medium),200,,1550.000000,SOY MILK RANGE COLD COFFEE,,Yes,,,"Beverage, Coffee, Cafe Mocha","Beverage, Cafe, Cafe Mocha, Coffee, Iced Coffee, Iced Mocha, Mocha, Porridge",,,,Mocha,Iced Mocha,,,,,Sri Lankan,
+Soy Milk Hot Chocolate (Medium),201,,1500.000000,SOY MILK RANGE HOT BEVERAGES,,Yes,,,"Beverage, Hot Chocolate","Beverage, Hot Chocolate",,,,Hot Chocolate,Hot Chocolate,,,,,Sri Lankan,Western
+Soy Milk Hot Matcha (Short),202,,1950.000000,SOY MILK RANGE HOT BEVERAGES,,Yes,,,"Beverage, Coffee, Matcha","Beverage, Cafe, Matcha",,,,Matcha,Matcha,,,,,Sri Lankan,Sri Lankan
+Soy Milk Iced Matcha Latte (Med),203,,2600.000000,SOY MILK RANGE COLD BEVERAGES,,Yes,,,"Beverage, Coffee, Iced Latte","Beverage, Cafe, Iced Latte, Latte, Mocha Latte",,,,Iced Latte,Iced Latte,,,,,Sri Lankan,
+Oat Milk Cappuccino (Short),204,,1100.000000,OAT MILK RANGE HOT COFFEE,,Yes,,,"Beverage, Coffee, Cappuccino","Beverage, Cafe, Cappuccino, Coffee",,,,Cappuccino,Cappuccino,,,,,Sri Lankan,Western
+Oat Milk Cafe Mocha (Short),205,,1300.000000,OAT MILK RANGE HOT COFFEE,,Yes,,,"Beverage, Coffee, Cafe Mocha","Beverage, Cafe, Cafe Mocha, Coffee, Iced Mocha, Mocha",,,,Mocha,,,,,,Sri Lankan,Western
+Oat Milk Cafe Latte (Short),206,,1100.000000,OAT MILK RANGE HOT COFFEE,,Yes,,,"Beverage, Coffee, Cafe Latte","Beverage, Cafe, Cafe Latte, Coffee, Latte",,,,Latte,Latte,,,,,Sri Lankan,Western
+Oat Milk Iced Latte (Medium),207,,1400.000000,OAT MILK RANGE COLD COFFEE,,Yes,,,"Beverage, Coffee, Iced Latte","Beverage, Cafe, Coffee, Iced Latte, Latte",,,,Iced Latte,Iced Latte,,,,,Sri Lankan,
+Oat Milk Iced Cafe Mocha (Medium),208,,1650.000000,OAT MILK RANGE COLD COFFEE,,Yes,,,"Beverage, Coffee, Iced Mocha","Beverage, Cafe, Cafe Mocha, Coffee, Iced Coffee, Iced Mocha, Mocha, Porridge",,,,Iced Mocha,Iced Mocha,,,,,Sri Lankan,Western
+Oat Milk Hot Chocolate (Medium),209,,1600.000000,OAT MILK RANGE HOT BEVERAGES,,Yes,,,"Beverage, Hot Chocolate","Beverage, Cafe, Hot Chocolate",,,,Hot Chocolate,,,,,,Sri Lankan,Western
+Oat Milk Hot Matcha (Short),210,,2050.000000,OAT MILK RANGE HOT BEVERAGES,,Yes,,,"Beverage, Matcha","Beverage, Cafe",,,,Matcha,Oat Milk,,,,,Sri Lankan,
+Oat Milk Iced Matcha Latte (Medium),211,,2650.000000,OAT MILK RANGE COLD BEVERAGES,,Yes,,,"Beverage, Coffee, Iced Latte","Beverage, Cafe, Coffee, Iced Latte, Latte",,,,Iced Latte,Iced Latte,,,,,Sri Lankan,South Indian
+Cheese Toast,38397_0_915,,670.000000,NEWLY INTRODUCED,,Yes,,,Cheese Toast,"Cheese Toast, Chilli Cheese Toast, Fast Food",,,,Toast,Toast,,,,,Sri Lankan,Western

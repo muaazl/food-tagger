@@ -1,0 +1,485 @@
+# ─────────────────────────────────────────────────────────────
+#  rules.py  —  Rule-based matching for Region, BT, and GK boosts
+# ─────────────────────────────────────────────────────────────
+
+import re
+
+
+# ── Word-boundary helper ──────────────────────────────────────
+# Raw `kw in text` substring matching caused "lassi" to match inside
+# "classic" (c-l-a-s-s-i-c), producing BT=Lassi for cake/mousse/pudding
+# items whose descriptions say "A Classic Dessert".
+# This helper uses regex word boundaries to prevent such false positives.
+
+def _word_match(trigger: str, text: str) -> bool:
+    """Return True if trigger appears as a whole word/phrase in text."""
+    pattern = r'\b' + re.escape(trigger.strip()) + r'\b'
+    return bool(re.search(pattern, text))
+
+
+# ── Region keyword rules ─────────────────────────────────────
+# Checked top-to-bottom against lowercased SKU name. First match wins.
+REGION_KEYWORD_RULES: list[tuple[str, list[str]]] = [
+    ("Italian", [
+        "pizza", "pasta", "lasagna", "lasagne", "risotto", "carbonara",
+        "bruschetta", "tiramisu", "gelato", "calzone", "focaccia",
+        "penne", "fettuccine", "spaghetti", "gnocchi", "ciabatta", "panini",
+    ]),
+    ("Japanese", [
+        "sushi", "ramen", "udon", "tempura", "miso", "matcha",
+        # "bento" removed — "Bento Cake" is a cake format, not Japanese cuisine
+        "teriyaki", "edamame", "yakitori", "tonkatsu", "gyoza",
+    ]),
+    ("Thai", [
+        # "tom yum" removed — dataset tags Tom Yum dishes as Sri Lankan
+        "pad thai", "tom kha",
+        "thai green curry", "thai red curry", "thai basil",
+    ]),
+    ("Korean", [
+        "kimchi", "bibimbap", "bulgogi", "tteok", "kimbap", "japchae",
+    ]),
+
+    # ── North Indian ─────────────────────────────────────────
+    ("North Indian", [
+        "hyderabadi", "hyderabad", "calcutta", "kabuli",
+        "butter chicken", "dal makhani", "rajma", "paneer butter",
+        "badam milk", "badam",
+        # "Chicken 65", "Gobi 65", etc. are North Indian in this dataset
+        "65",
+    ]),
+
+    # ── South Indian ─────────────────────────────────────────
+    ("South Indian", [
+        "chettinad", "kerala", "malabar", "varutha",
+        "kizhi parotta", "rasam", "alfaham",
+        "dosa", "idli", "sambar", "uttapam",
+        # Mandi/Mandhi is tagged South Indian in this dataset
+        "mandhi", "mandi",
+    ]),
+
+    # ── Indian (general) ─────────────────────────────────────
+    ("Indian", [
+        "tandoori", "paneer", "tikka masala", "biryani", "biriyani",
+        "naan", "kadai", "saag", "palak",
+        "chana masala", "channa masala", "pakoda",
+        "laccha", "aloo parata", "pudhinaa", "pesawari",
+        "murthaba", "murtabak",
+        "kaada",
+    ]),
+
+    ("Mexican", [
+        "taco", "burrito", "quesadilla", "enchilada", "nachos",
+        "guacamole", "fajita",
+    ]),
+
+    ("Middle Eastern", [
+        "shawarma", "falafel", "hummus", "kofta",
+        "tabouleh", "baba ganoush",
+        "sheek kebab", "malay kebab", "sheek",
+    ]),
+
+    ("Dutch", [
+        "lamprais",
+    ]),
+
+    # ── Western ──────────────────────────────────────────────
+    ("Western", [
+        "milkshake", "milk shake",
+        "burger",
+        "french fries", "fries",
+        # "brownie" removed — sold at Sri Lankan bakeries, tagged Sri Lankan
+        "waffle",
+        "hot dog",
+        "sandwich",
+        "club sandwich",
+    ]),
+
+    # Sri Lankan Chinese — fried rice is this region in the dataset
+    # "chinese roll" removed — Fish Chinese Roll is tagged Sri Lankan in dataset
+    ("Sri Lankan Chinese", [
+        "fried rice", "chop suey", "chopsuey",
+    ]),
+
+    ("Sri Lankan", [
+        "pol sambol", "seeni sambol", "lunu miris",
+        "kimbula", "string hoppers", "pol roti", "paan",
+        "kurakkan", "pani pol", "watalappam", "kavum", "kokis",
+        "aggala", "kiribath", "faluda", "falooda",
+        "pittu", "hoppers", "kottu", "rice and curry", "yellow rice",
+        "red rice", "roast paan", "pol pani", "devilled",
+        "tom yum",  # Tom Yum dishes are tagged Sri Lankan in this dataset
+    ]),
+]
+
+CATEGORY_REGION_MAP: dict[str, str] = {
+    "PIZZA":          "Italian",
+    "PASTA":          "Italian",
+    "SUSHI":          "Japanese",
+    "JAPANESE":       "Japanese",
+    "INDIAN":         "Indian",
+    "THAI":           "Thai",
+    "KOREAN":         "Korean",
+    "MEXICAN":        "Mexican",
+    "CHINESE":        "Chinese",
+    "MIDDLE EASTERN": "Middle Eastern",
+    "SHAWARMA":       "Middle Eastern",
+}
+
+DEFAULT_REGION = "Sri Lankan"
+
+
+def detect_region(sku_name: str, description: str = "", category: str = "") -> tuple[str, str]:
+    search_text    = (sku_name + " " + description).lower().strip()
+    category_upper = str(category).upper().strip()
+
+    if category_upper in CATEGORY_REGION_MAP:
+        return CATEGORY_REGION_MAP[category_upper], "category"
+
+    for region, keywords in REGION_KEYWORD_RULES:
+        for kw in keywords:
+            if _word_match(kw, search_text):
+                return region, "keyword"
+
+    return DEFAULT_REGION, "default"
+
+
+# ── BT keyword rules ─────────────────────────────────────────
+# Each entry: (bt_value, trigger_phrases, exclude_phrases)
+# Checked top-to-bottom. First match wins.
+# Rules are ordered specific → generic within each food group.
+
+BT_KEYWORD_RULES: list[tuple[str, list[str], list[str]]] = [
+
+    # ── Buns: savoury/sweet variants BEFORE generic bun ──────
+    ("Savoury Bun", [
+        "egg bun", "fish bun", "chicken bun", "omelette bun",
+        "garlic bun", "fish finger bun", "sausage bun", "beef bun",
+        "prawn bun", "meat bun", "savoury bun",
+    ], []),
+    ("Sweet Bun", [
+        "kimbula bun", "cream bun", "tea bun", "jam bun",
+        "coconut bun", "pineapple bun", "chelsea bun", "butter bun",
+        "sweet bun", "coffee bun",
+    ], []),
+
+    # ── Hot Dog: BEFORE Bun — "Hot Dog" descriptions often contain "bun" ──
+    ("Mini Hot Dog", ["hot dog"], []),
+
+    # ── Generic Bun ───────────────────────────────────────────
+    ("Bun", ["dinner bun", "hamburger bun", "hot dog bun", "plain bun", "bun"],
+     ["egg bun", "fish bun", "chicken bun", "omelette bun", "garlic bun",
+      "fish finger bun", "sausage bun", "beef bun", "prawn bun", "meat bun",
+      "savoury bun", "kimbula bun", "cream bun", "tea bun", "jam bun",
+      "coconut bun", "pineapple bun", "chelsea bun", "butter bun",
+      "sweet bun", "coffee bun", "hot dog"]),
+
+    # ── Rolls ─────────────────────────────────────────────────
+    ("Rolls", [
+        "fish roll", "egg roll", "chicken roll", "sausage roll",
+        "spring roll", "vegetable roll", "beef roll", "chinese roll",
+    ], []),
+
+    # ── Puff ──────────────────────────────────────────────────
+    # Exclude "pie" — "Chicken Pie" descriptions often say "crispy puff"
+    ("Puff", ["puff"], ["pie"]),
+
+    # ── Patty ─────────────────────────────────────────────────
+    ("Patty", ["patty", "patties"], []),
+
+    # ── Samosa ────────────────────────────────────────────────
+    ("Samosa", ["samosa"], []),
+
+    # ── Submarine ─────────────────────────────────────────────
+    ("Mini Submarine", ["submarine"], []),
+
+    # ── Baguette ──────────────────────────────────────────────
+    ("Baguette", ["baguette"], []),
+
+    # ── Pizza ─────────────────────────────────────────────────
+    ("Pizza", ["pizza"], []),
+
+    # ── Pie: BEFORE Puff to prevent "Chicken Pie" → Puff ──────
+    ("Pie", ["pie"], []),
+
+    # ── Sandwiches ────────────────────────────────────────────
+    ("Sandwich Bread", ["sandwich bread", "sliced bread"], []),
+    ("Sandwiches", ["sandwich"], ["sandwich bread", "sliced bread"]),
+
+    # ── Shawarma ──────────────────────────────────────────────
+    ("Shawarma", ["shawarma"], []),
+
+    # ── Burger ────────────────────────────────────────────────
+    ("Burger", ["burger"], []),
+
+    # ── Bread: specific named types BEFORE generic bread ──────
+    ("Cheese and Onion Bread", ["cheese & onion bread", "cheese and onion bread"], []),
+    ("Roast Bread", ["roast bread"], []),
+    ("Bread", ["bread"], []),
+
+    # ── Bakery sweets ─────────────────────────────────────────
+    ("Doughnut", ["doughnut", "donut"], []),
+    ("Muffin", ["muffin"], []),
+    ("Pancake", ["pancake"], []),
+
+    # ── Tart ──────────────────────────────────────────────────
+    ("Tart", ["tart"], []),
+
+    # ── Eclair ────────────────────────────────────────────────
+    ("Eclair", ["eclair"], []),
+
+    # ── Cookie ────────────────────────────────────────────────
+    ("Cookie", ["cookies", "cookie"], []),
+
+    # ── Swiss Roll ────────────────────────────────────────────
+    ("Swiss Roll", ["swiss roll"], []),
+
+    # ── Cupcake: BEFORE Cake — word boundary keeps "cupcake" out of "cake" ──
+    ("Cupcake", ["cupcake", "cup cake"], []),
+
+    # ── Cakes (broad): gateau, gateaux, cake ─────────────────
+    # With word-boundary matching, "cake" won't match "cupcake", "pancake",
+    # "fishcake", "crab cake" (separate words handled by specificity filter)
+    ("Cakes", ["gateau", "gateaux", "cake"], []),
+
+    # ── Fries ─────────────────────────────────────────────────
+    ("Fries", ["fries"], []),
+
+    # ── Beverages ─────────────────────────────────────────────
+    # Specific types BEFORE generic; ordering matters!
+
+    ("Milkshake", ["milkshake", "milk shake"], []),
+    ("Lassi", ["lassi"], []),
+    ("Mojito", ["mojito"], []),
+    ("Iced Milo", ["iced milo", "ice milo", "milo"], []),
+    ("Lime Soda", ["lime soda", "lime with soda"], []),
+    ("Iced Coffee", ["iced coffee", "ice coffee"], []),
+    ("Falooda", ["faluda", "falooda"], []),
+
+    # Juices: specific type BEFORE generic
+    ("Fruit Juice", [
+        "lime juice", "mango juice", "watermelon juice", "orange juice",
+        "pineapple juice", "avocado juice", "passion fruit juice",
+        "apple juice", "guava juice", "papaya juice", "ambarella juice",
+        "nelli juice", "beli juice", "narang juice", "dodang juice",
+        "soursop juice", "melon juice", "fruit juice",
+        "water melon juice", "mix fruit juice", "grape juice",
+        "pomegranate juice", "strawberry juice", "mandarin juice",
+    ], []),
+    ("Juice", ["juice"], []),
+
+    # ── Soups ─────────────────────────────────────────────────
+    ("Soup", ["soup", "rasam"], []),
+
+    # ── Salads / Condiments ───────────────────────────────────
+    ("Fruit Salad", ["fruit salad"], []),
+    ("Salad", ["salad", "raitha", "raita"], []),
+
+    # ── Rice / Biryani ────────────────────────────────────────
+    ("String Hopper Biriyani", [
+        "string hopper biriyani", "string hopper biryani",
+    ], []),
+    ("Biriyani", ["biriyani", "biryani"], ["string hopper"]),
+
+    ("Ghee Rice", ["ghee rice"], []),
+    ("Pulao", ["pulao"], []),
+    ("Mandi Rice", ["mandhi", "mandi"], []),
+    ("Nasi Goreng", ["nasi goreng"], []),
+    ("Mongolian Rice", ["mongolian"], ["kottu", "noodles"]),
+    ("Chop Suey Rice", ["chopsuey rice", "chop suey rice"], []),
+    ("Fried Rice", ["fried rice"], []),
+    ("Lamprais", ["lamprais"], []),
+    ("Rice and Curry", ["rice & curry", "rice and curry"], []),
+
+    # ── Noodles / Pasta ───────────────────────────────────────
+    ("Noodles", ["noodles", "meehoon", "mee hoon"], []),
+    ("Pasta", ["macaroni", "pasta"], []),
+
+    # ── Kottu ─────────────────────────────────────────────────
+    ("String Hopper Kottu", ["string hopper kottu"], []),
+    ("Kottu", ["kottu"], ["string hopper"]),
+
+    # ── Indian Flatbreads (Roti group) ────────────────────────
+    ("Kizhi Parotta", ["kizhi parotta"], []),
+    ("Murtabak", ["murthaba", "murtabak"], []),
+    ("Naan", ["naan"], []),
+    ("Roti", [
+        "rotti", "roti",
+        "paratha", "parata", "parotta",
+        "chapathi", "chappathi",
+        "poori",
+        "kulcha",
+    ], ["naan", "sandwich bread", "roast bread", "bread"]),
+
+    # ── BBQ / Grill ───────────────────────────────────────────
+    ("BBQ", ["mix grill", "mixed grill", "bbq"], []),
+
+    # ── Desserts ──────────────────────────────────────────────
+    ("Watalappam", ["watalappam"], []),
+    ("Brownie", ["brownie"], []),
+    ("Mousse", ["mousse"], []),
+    ("Pudding", ["pudding"], []),
+    ("Kulfi", ["kulfi"], []),
+    ("Fresh Fruits", ["fruit platter", "banana platter"], []),
+    ("Curd", ["curd & honey", "curd and honey", "curd"], []),
+    ("Ice Cream", ["ice cream"], [
+        "avocado juice with ice cream", "fruit salad with ice cream",
+        "brownie with ice cream",
+    ]),
+]
+
+
+# ── Compound BT rules (ALL terms must be present) ───────────
+# Used when the key identifier words can be separated by other words in the
+# product name, e.g. "String Hopper Chicken Kottu" (hopper...chicken...kottu).
+# Checked BEFORE the single-phrase rules so specifics win.
+COMPOUND_BT_RULES: list[tuple[str, list[str]]] = [
+    # String Hopper variants — "string hopper" + protein/veg + dish type
+    ("String Hopper Kottu",    ["string hopper", "kottu"]),
+    ("String Hopper Biriyani", ["string hopper", "biriyani"]),
+    ("String Hopper Biriyani", ["string hopper", "biryani"]),
+    # Mongolian Rice — "mongolian" + "rice" (not kottu/noodles)
+    ("Mongolian Rice",         ["mongolian", "rice"]),
+]
+
+
+def detect_bt(sku_name: str, description: str = "") -> tuple[str, str]:
+    """
+    Returns (bt_value, 'keyword') if a rule matches, else ('', '').
+    Uses word-boundary matching to avoid substring false positives
+    (e.g. 'lassi' inside 'classic').
+    Compound rules (all terms present anywhere) are checked first.
+    """
+    search_text = (sku_name + " " + description).lower().strip()
+
+    # Compound AND-rules (all terms must appear, in any position)
+    for bt_value, required_terms in COMPOUND_BT_RULES:
+        if all(_word_match(term, search_text) for term in required_terms):
+            return bt_value, "keyword"
+
+    # Single-phrase rules (first match wins, top-to-bottom)
+    for bt_value, triggers, excludes in BT_KEYWORD_RULES:
+        if any(_word_match(ex, search_text) for ex in excludes):
+            continue
+        if any(_word_match(tr, search_text) for tr in triggers):
+            return bt_value, "keyword"
+
+    return "", ""
+
+
+# ── BT → guaranteed GK tags ──────────────────────────────────
+BT_TO_GK_TAGS: dict[str, list[str]] = {
+    # ── Bakery / Short Eats ────────────────────────────────────
+    "Pizza":                  ["Pizza"],
+    "Rolls":                  ["Rolls", "Short Eats"],
+    "Puff":                   ["Short Eats"],
+    "Patty":                  ["Patty", "Patties", "Short Eats"],
+    "Samosa":                 ["Samosa", "Short Eats"],
+    "Mini Hot Dog":           ["Mini Hot Dog", "Short Eats"],
+    "Baguette":               ["Baguette"],
+    "Sandwich Bread":         ["Sandwich Bread", "White Sandwich Bread", "Bakery"],
+    "Savoury Bun":            ["Bun", "Short Eats"],
+    "Sweet Bun":              ["Bun", "Bakery"],
+    "Bun":                    ["Bun", "Bakery"],
+    "Bread":                  ["Bread", "Bakery"],
+    "Cheese and Onion Bread": ["Bread", "Bakery"],
+    "Roast Bread":            [],
+    "Doughnut":               ["Doughnut", "Desserts"],
+    "Muffin":                 ["Muffin", "Desserts"],
+    "Pancake":                [],
+    "Pie":                    ["Pie", "Short Eats"],
+    "Mini Submarine":         ["Mini Submarine"],
+    "Fries":                  ["Fries"],
+    "Tart":                   ["Tart", "Desserts"],
+    "Eclair":                 ["Eclair", "Desserts"],
+    "Cookie":                 ["Cookie"],
+    "Swiss Roll":             ["Swiss Roll", "Desserts"],
+    "Cupcake":                ["Cupcake", "Desserts"],
+    "Cakes":                  ["Cake", "Desserts"],
+
+    # ── Beverages ──────────────────────────────────────────────
+    "Fruit Juice":            ["Fresh Fruit Juice", "Fresh Juice", "Juice", "Beverage"],
+    "Juice":                  ["Juice", "Beverage"],
+    "Milkshake":              ["Milkshake", "Beverage"],
+    "Lassi":                  ["Lassi", "Beverage"],
+    "Mojito":                 ["Mojito", "Beverage"],
+    "Iced Milo":              ["Iced Milo", "Beverage"],
+    "Lime Soda":              ["Lime Soda", "Beverage"],
+    "Iced Coffee":            ["Iced Coffee", "Beverage", "Coffee"],
+    "Falooda":                ["Falooda", "Beverage"],
+
+    # ── Soups ─────────────────────────────────────────────────
+    "Soup":                   ["Soup"],
+
+    # ── Salads ────────────────────────────────────────────────
+    "Fruit Salad":            ["Fruit Salad", "Desserts"],
+    "Salad":                  [],
+
+    # ── Rice / Biryani ─────────────────────────────────────────
+    "Biriyani":               ["Biriyani"],
+    "String Hopper Biriyani": ["String Hopper Biriyani", "Biriyani"],
+    "Ghee Rice":              ["Ghee Rice", "Rice"],
+    "Pulao":                  ["Pulao"],
+    "Mandi Rice":             ["Mandi Rice", "Rice"],
+    "Nasi Goreng":            ["Nasi Goreng"],
+    "Mongolian Rice":         ["Mongolian Rice"],
+    "Chop Suey Rice":         ["Chop Suey Fried Rice", "Fried Rice"],
+    "Fried Rice":             ["Fried Rice"],
+    "Lamprais":               ["Lamprais"],
+    "Rice and Curry":         ["Rice and Curry"],
+
+    # ── Noodles / Pasta ───────────────────────────────────────
+    "Noodles":                ["Noodles"],
+    "Pasta":                  ["Pasta"],
+
+    # ── Kottu ─────────────────────────────────────────────────
+    "Kottu":                  ["Kottu"],
+    "String Hopper Kottu":    ["String Hopper Kottu", "Kottu"],
+
+    # ── Flatbreads ────────────────────────────────────────────
+    "Naan":                   ["Naan"],
+    "Roti":                   ["Roti"],
+    "Murtabak":               ["Roti"],
+    "Kizhi Parotta":          ["Kizhi Parotta", "Roti"],
+
+    # ── Grills / Sandwiches ───────────────────────────────────
+    "BBQ":                    ["BBQ"],
+    "Sandwiches":             ["Sandwiches"],
+    "Shawarma":               ["Shawarma"],
+    "Burger":                 ["Burger"],
+
+    # ── Desserts ──────────────────────────────────────────────
+    "Watalappam":             ["Watalappam", "Desserts"],
+    "Brownie":                ["Brownie", "Desserts"],
+    "Mousse":                 ["Mousse", "Desserts"],
+    "Pudding":                ["Pudding", "Desserts"],
+    "Kulfi":                  ["Kulfi", "Ice Cream", "Desserts"],
+    "Fresh Fruits":           ["Fresh Fruits"],
+    "Curd":                   ["Curd"],
+    "Ice Cream":              ["Ice Cream", "Desserts"],
+}
+
+
+def get_guaranteed_gk_from_bt(bt: str) -> list[str]:
+    """Return the guaranteed GK tags for a given BT. Returns [] if none defined."""
+    return BT_TO_GK_TAGS.get(bt, [])
+
+
+# ── GK exact boost from name ──────────────────────────────────
+GK_EXACT_BOOST_KEYWORDS: list[tuple[str, str]] = [
+    ("seafood",    "Seafood"),
+    ("avurudu",    "Avurudu"),
+    ("pani pol",   "Avurudu"),
+    ("set menu",   "Set Menu"),
+    ("combo",      "Combo"),
+    ("iftar",      "Iftar"),
+    ("eid",        "Eid"),
+    ("sawan",      "Sawan"),
+    ("biriyani",   "Biriyani"),
+    ("biryani",    "Biriyani"),
+    ("kottu",      "Kottu"),
+]
+
+
+def boost_gk_from_name(sku_name: str, description: str = "", category: str = "") -> list[str]:
+    search_text = (sku_name + " " + description + " " + category).lower()
+    return [tag for kw, tag in GK_EXACT_BOOST_KEYWORDS if kw in search_text]
